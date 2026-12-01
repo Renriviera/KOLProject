@@ -13,7 +13,7 @@ works and what was measured.
 ## Run it
 
 Everything runs on this machine. The first, third and fourth steps are needed once. The third and fourth need
-data that is not in Git: three table folders and two CMS address files. [USAGE.md](USAGE.md) says where each
+data that is not in Git: two CMS address files. [USAGE.md](USAGE.md) says where each
 comes from, and how to install the model server.
 
 ```bash

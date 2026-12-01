@@ -1,0 +1,403 @@
+{
+  "built_at_utc": "2026-11-19T04:47:06Z",
+  "collection_snapshot_date": "2026-11-11",
+  "feature_version": "1.0.0",
+  "source": "CMS Open Payments General Payment detail files",
+  "source_release_date": "2026-06-30",
+  "program_years": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "cohort_path": "Data/processed/2026-10-09/hcps.csv",
+  "cohort_sha256": "ef8849bf974222a998980c5c2ab37dfdcfb7e91f7b86f3d2aeedd1b2eefbe2b8",
+  "match_rule": "Cohort NPI equals covered_recipient_npi; exact string match.",
+  "archives": [
+    {
+      "program_year": 2019,
+      "source_url": "https://download.cms.gov/openpayments/PGYR2019_P06302026_06032026.zip",
+      "retrieved_at_utc": "2026-11-12T03:01:33Z",
+      "http_last_modified": "Thu, 04 Jun 2026 02:39:49 GMT",
+      "http_etag": "\"b2030304e3717ff1f3ec2a5c1bd1212e:1780582405.132854\"",
+      "sha256": "454aaf641a291e3f193813eec818ccda138b51f8b088da356f65477c26df94fd",
+      "bytes": 794934027
+    },
+    {
+      "program_year": 2020,
+      "source_url": "https://download.cms.gov/openpayments/PGYR2020_P06302026_06032026.zip",
+      "retrieved_at_utc": "2026-11-12T03:01:20Z",
+      "http_last_modified": "Thu, 04 Jun 2026 02:30:46 GMT",
+      "http_etag": "\"fa2ca95d38d37517a30b048bf95ff258:1780582455.978966\"",
+      "sha256": "f6392d4edf1c37abbdcf3a8b591b5ca4feac1761f89f5c94227a66a7df5122b1",
+      "bytes": 460285436
+    },
+    {
+      "program_year": 2021,
+      "source_url": "https://download.cms.gov/openpayments/PGYR2021_P06302026_06032026.zip",
+      "retrieved_at_utc": "2026-11-12T03:01:50Z",
+      "http_last_modified": "Thu, 04 Jun 2026 02:40:47 GMT",
+      "http_etag": "\"3d9b1c9008f4f1e226a11139faf2b90b:1780582328.987507\"",
+      "sha256": "831d2864534454e22493ef820fa1729f5465d8be58b2deb112d4576255b67308",
+      "bytes": 865578764
+    },
+    {
+      "program_year": 2022,
+      "source_url": "https://download.cms.gov/openpayments/PGYR2022_P06302026_06032026.zip",
+      "retrieved_at_utc": "2026-11-12T03:01:53Z",
+      "http_last_modified": "Thu, 04 Jun 2026 02:44:27 GMT",
+      "http_etag": "\"a6c9828c151ea00f3791a9625fd104ee:1780582237.526952\"",
+      "sha256": "1eedaf2615f19ef0ef5d420951ca0694e53502082a9824e28e461b9066ffcecc",
+      "bytes": 993075127
+    },
+    {
+      "program_year": 2023,
+      "source_url": "https://download.cms.gov/openpayments/PGYR2023_P06302026_06032026.zip",
+      "retrieved_at_utc": "2026-11-12T03:02:42Z",
+      "http_last_modified": "Thu, 04 Jun 2026 03:06:51 GMT",
+      "http_etag": "\"cfbb50c57139def143cf24f8a7f75f95:1780582145.905823\"",
+      "sha256": "868934ce3deeafcd0a1e533a6bd7b0ad938d6aef8f802b1bb04c4899a51e50e7",
+      "bytes": 1108145853
+    },
+    {
+      "program_year": 2024,
+      "source_url": "https://download.cms.gov/openpayments/PGYR2024_P06302026_06032026.zip",
+      "retrieved_at_utc": "2026-11-12T03:02:30Z",
+      "http_last_modified": "Thu, 04 Jun 2026 03:08:26 GMT",
+      "http_etag": "\"fb61d494bdd2699bbdb2189df5492a0b:1780582042.617736\"",
+      "sha256": "6d73c39493ef70ef5655921526cb9f9888101b7543c0d9d807202a9511a7dbd5",
+      "bytes": 1146832771
+    },
+    {
+      "program_year": 2025,
+      "source_url": "https://download.cms.gov/openpayments/PGYR2025_P06302026_06032026.zip",
+      "retrieved_at_utc": "2026-11-12T03:02:21Z",
+      "http_last_modified": "Thu, 04 Jun 2026 03:09:46 GMT",
+      "http_etag": "\"3542f93a6d15e6907e1831d6008bf778:1780581730.706959\"",
+      "sha256": "03e143773654b26380c240f4111ed69b7834d4cbc7c6f4e29a22c76fd701f4de",
+      "bytes": 1204513778
+    }
+  ],
+  "scans": [
+    {
+      "program_year": 2019,
+      "member": "OP_DTL_GNRL_PGYR2019_P06302026_06032026.csv",
+      "member_bytes": 5951024439,
+      "member_crc32": "86bd44ca",
+      "columns": 91,
+      "rows_scanned": 10558933,
+      "rows_kept": 9064,
+      "rows_sha256": "214749be00ab32173b335b6f87bd8fbd8457be65607435bd34b9e5eb4a586006"
+    },
+    {
+      "program_year": 2020,
+      "member": "OP_DTL_GNRL_PGYR2020_P06302026_06032026.csv",
+      "member_bytes": 3284739477,
+      "member_crc32": "9d526e04",
+      "columns": 91,
+      "rows_scanned": 5851438,
+      "rows_kept": 3435,
+      "rows_sha256": "44e73c0d84e7f0fb7f59c8b62ddd9e5981c3541d1bba8ec1be4019388c8155d6"
+    },
+    {
+      "program_year": 2021,
+      "member": "OP_DTL_GNRL_PGYR2021_P06302026_06032026.csv",
+      "member_bytes": 6463248098,
+      "member_crc32": "a5a0b53c",
+      "columns": 91,
+      "rows_scanned": 11558469,
+      "rows_kept": 3428,
+      "rows_sha256": "b2a39b992b9076f9566a2171b158f0a637892598cbf08df94639bb9ee6a1f23f"
+    },
+    {
+      "program_year": 2022,
+      "member": "OP_DTL_GNRL_PGYR2022_P06302026_06032026.csv",
+      "member_bytes": 7439205273,
+      "member_crc32": "953eeb79",
+      "columns": 91,
+      "rows_scanned": 13322266,
+      "rows_kept": 5117,
+      "rows_sha256": "651b6a11774b8e07703c7cc627409e714de070fe35643f4d37b73b2ea2b61866"
+    },
+    {
+      "program_year": 2023,
+      "member": "OP_DTL_GNRL_PGYR2023_P06302026_06032026.csv",
+      "member_bytes": 8231891293,
+      "member_crc32": "0aac8c93",
+      "columns": 91,
+      "rows_scanned": 14734121,
+      "rows_kept": 6621,
+      "rows_sha256": "c0c8fa790cbc117f2a98c98bcd472884fa5a73c4d99595776f107d4bfd8a447a"
+    },
+    {
+      "program_year": 2024,
+      "member": "OP_DTL_GNRL_PGYR2024_P06302026_06032026.csv",
+      "member_bytes": 8970316799,
+      "member_crc32": "9fa5593b",
+      "columns": 91,
+      "rows_scanned": 15498687,
+      "rows_kept": 6445,
+      "rows_sha256": "5e337681632f309e93d94fa24cb6cd1c781e0e550af59756d0d2d8bc6d1366d7"
+    },
+    {
+      "program_year": 2025,
+      "member": "OP_DTL_GNRL_PGYR2025_P06302026_06032026.csv",
+      "member_bytes": 9227000332,
+      "member_crc32": "29e8fc09",
+      "columns": 91,
+      "rows_scanned": 16131856,
+      "rows_kept": 7512,
+      "rows_sha256": "9c1cbff1177efbc8103593e44b42c2cf9cc563f7172c99681eb5fa5d8e2f5545"
+    }
+  ],
+  "tables": {
+    "general_payments_2019_2025": 41622,
+    "hcp_general_payments_by_year": 3500,
+    "hcp_general_payment_features": 500
+  },
+  "total_usd": 59462775.62,
+  "hcps_with_records": 478,
+  "by_program_year": {
+    "2019": {
+      "rows": 9064,
+      "usd": 7803642.15
+    },
+    "2020": {
+      "rows": 3435,
+      "usd": 5156271.88
+    },
+    "2021": {
+      "rows": 3428,
+      "usd": 7552213.66
+    },
+    "2022": {
+      "rows": 5117,
+      "usd": 6810006.94
+    },
+    "2023": {
+      "rows": 6621,
+      "usd": 7481006.81
+    },
+    "2024": {
+      "rows": 6445,
+      "usd": 7961811.48
+    },
+    "2025": {
+      "rows": 7512,
+      "usd": 16697822.7
+    }
+  },
+  "by_nature_group": {
+    "consulting": {
+      "rows": 8725,
+      "usd": 28010706.05
+    },
+    "grant": {
+      "rows": 39,
+      "usd": 309673.58
+    },
+    "honoraria": {
+      "rows": 462,
+      "usd": 1273404.65
+    },
+    "hospitality": {
+      "rows": 26888,
+      "usd": 5454749.93
+    },
+    "medical_education": {
+      "rows": 593,
+      "usd": 203325.87
+    },
+    "other": {
+      "rows": 6,
+      "usd": 10099602.89
+    },
+    "speaking_non_cme": {
+      "rows": 4909,
+      "usd": 14111312.65
+    }
+  },
+  "nature_groups": {
+    "Consulting Fee": "consulting",
+    "Honoraria": "honoraria",
+    "Compensation for services other than consulting, including serving as faculty or as a speaker at a venue other than a continuing education program": "speaking_non_cme",
+    "Compensation for serving as faculty or as a speaker for a medical education program": "medical_education",
+    "Compensation for serving as faculty or as a speaker for a non-accredited and noncertified continuing education program": "medical_education",
+    "Compensation for serving as faculty or as a speaker for an accredited or certified continuing education program": "medical_education",
+    "Education": "medical_education",
+    "Grant": "grant",
+    "Food and Beverage": "hospitality",
+    "Travel and Lodging": "hospitality",
+    "Gift": "hospitality",
+    "Entertainment": "hospitality"
+  },
+  "advisory_groups": [
+    "consulting",
+    "grant",
+    "honoraria",
+    "medical_education"
+  ],
+  "ungrouped_natures": {
+    "Acquisitions": 5,
+    "Royalty or License": 1
+  },
+  "cart": {
+    "rows": 5871,
+    "usd": 6374654.72,
+    "hcps_with_records": 300,
+    "by_program_year": {
+      "2019": {
+        "rows": 1659,
+        "usd": 1566275.04
+      },
+      "2020": {
+        "rows": 502,
+        "usd": 612488.06
+      },
+      "2021": {
+        "rows": 370,
+        "usd": 595778.56
+      },
+      "2022": {
+        "rows": 675,
+        "usd": 825079.0
+      },
+      "2023": {
+        "rows": 755,
+        "usd": 662518.29
+      },
+      "2024": {
+        "rows": 713,
+        "usd": 792906.25
+      },
+      "2025": {
+        "rows": 1197,
+        "usd": 1319609.52
+      }
+    },
+    "by_nature_group": {
+      "consulting": {
+        "rows": 982,
+        "usd": 3452903.65
+      },
+      "honoraria": {
+        "rows": 1,
+        "usd": 2333.0
+      },
+      "hospitality": {
+        "rows": 4194,
+        "usd": 778986.28
+      },
+      "medical_education": {
+        "rows": 38,
+        "usd": 14491.44
+      },
+      "speaking_non_cme": {
+        "rows": 656,
+        "usd": 2125940.35
+      }
+    },
+    "rows_by_product": {
+      "YESCARTA": 3457,
+      "KYMRIAH": 934,
+      "CARVYKTI": 631,
+      "TECARTUS": 378,
+      "BREYANZI": 370,
+      "ABECMA": 101
+    },
+    "by_manufacturer": {
+      "Celgene Corporation": {
+        "rows": 308,
+        "usd": 270771.79
+      },
+      "E.R. Squibb & Sons, L.L.C.": {
+        "rows": 163,
+        "usd": 260818.12
+      },
+      "Gilead Sciences, Inc.": {
+        "rows": 315,
+        "usd": 527716.61
+      },
+      "Janssen Biotech, Inc.": {
+        "rows": 310,
+        "usd": 276206.11
+      },
+      "Janssen Global Services, LLC": {
+        "rows": 129,
+        "usd": 91655.3
+      },
+      "Janssen Research & Development, LLC": {
+        "rows": 44,
+        "usd": 87575.09
+      },
+      "Janssen Scientific Affairs, LLC": {
+        "rows": 37,
+        "usd": 14706.02
+      },
+      "Johnson & Johnson Health Care Systems Inc.": {
+        "rows": 1,
+        "usd": 105.43
+      },
+      "Kite Pharma, Inc.": {
+        "rows": 3520,
+        "usd": 4047679.89
+      },
+      "Legend Biotech USA Inc.": {
+        "rows": 110,
+        "usd": 77219.48
+      },
+      "NOVARTIS PHARMACEUTICALS CORPORATION": {
+        "rows": 82,
+        "usd": 91387.39
+      },
+      "Novartis Pharma AG": {
+        "rows": 46,
+        "usd": 56611.31
+      },
+      "Novartis Pharmaceuticals Corporation": {
+        "rows": 806,
+        "usd": 572202.18
+      }
+    },
+    "product_patterns": {
+      "YESCARTA": "yescarta|axicabtagene|axi[- ]?cel|kte[- ]?c19",
+      "TECARTUS": "tecartus|brexucabtagene|brexu[- ]?cel|kte[- ]?x19",
+      "KYMRIAH": "kymriah|tisagenlecleucel|tisa[- ]?cel|ctl[- ]?019",
+      "BREYANZI": "breyanzi|lisocabtagene|liso[- ]?cel|jcar[- ]?017",
+      "ABECMA": "abecma|idecabtagene|ide[- ]?cel|bb[- ]?2121",
+      "CARVYKTI": "carvykti|ciltacabtagene|cilta[- ]?cel|jnj[- ]?(6828)?4528|lcar[- ]?b38m",
+      "AUCATZYL": "aucatzyl|obecabtagene|obe[- ]?cel|auto1\\b"
+    },
+    "legacy_lymphoma_pattern": "yescarta|kymriah|breyanzi|tecartus|axicabtagene|tisagenlecleucel|lisocabtagene|brexucabtagene"
+  },
+  "reconciliation_2024": {
+    "api_table": "Data/processed/2026-10-09/general_payments_2024.csv",
+    "api_rows": 6445,
+    "bulk_rows": 6445,
+    "shared_record_ids": 6445,
+    "only_in_api": 0,
+    "only_in_bulk": 0,
+    "amount_mismatches": 0,
+    "field_mismatches": {
+      "npi": 0,
+      "payment_date": 0,
+      "manufacturer": 0,
+      "payment_nature": 0,
+      "payment_form": 0,
+      "products": 0
+    },
+    "legacy_lymphoma_flag_mismatches": 0
+  },
+  "limitations": [
+    "General payments are transfers of value reported by manufacturers. They do not record Medical Science Liaison contact, which usually involves no transfer of value beyond a meal.",
+    "nature_group and the advisory grouping are this project's reading of CMS categories; CMS does not label a payment as medical-affairs or commercial.",
+    "Speaking compensation outside continuing education is kept apart from the advisory groups because it covers promotional speaker programs.",
+    "cart_product_mentioned reads the five product-name slots. Manufacturers often leave products blank on consulting fees, so CAR-T totals are a floor.",
+    "lymphoma_cart_product_mentioned keeps the 2026-10-09 pattern (brand and generic names of four lymphoma products) for comparability with general_payments_2024.csv.",
+    "Zero rows in a scanned year is an observed count for this publication, not proof of no relationship; CMS revises records at each refresh.",
+    "CMS category names changed in program year 2021 when the two continuing-education categories were merged; nature_group maps old and new names together."
+  ]
+}

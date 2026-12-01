@@ -16,7 +16,7 @@ co-authorship communities the clinicians form.
 | Computer | The tool was built and timed on an Apple M5 Pro laptop. No other machine has been tested; a slower one gives slower answers. |
 | Software | [uv](https://docs.astral.sh/uv/getting-started/installation/), which installs Python 3.12 for the project; a model server, either [MTPLX](https://www.mtplx.com/models/qwen3.5-9b/) (the default, Apple Silicon Macs only) or [Ollama](https://ollama.com/download); a current web browser. |
 | Internet | For the downloads below, and the first time the page opens, because it loads two libraries (MapLibre GL and D3) from cdnjs. Questions and answers stay on your machine. |
-| Disk space | 8.7 GB for the model (6.6 GB with Ollama), about 350 MB for the built data pack, 231 MB for the three table folders, and 900 MB more if you build the map locations yourself. |
+| Disk space | 8.7 GB for the model (6.6 GB with Ollama), about 350 MB for the built data pack, about 400 MB for the repository with its tables, and 900 MB more if you build the map locations yourself. |
 
 ## Set up
 
@@ -75,13 +75,14 @@ uv run kolproject-agent-serve --engine ollama
 ## Get the data
 
 The tool reads one set of local files, the data pack in `agent/pack/`. The pack is built from the project's
-published tables under `Data/processed/`, and three of those table folders are not in this repository yet.
+published tables under `Data/processed/`, which are all in this repository, and from two address files that are
+not.
 
 | What | In this repository | Size | How to get it |
 |---|---|---|---|
 | Tables of 2026-10-09, 2026-10-15 and 2026-10-24: the 500 core clinicians, their papers, the 173 centers, the 17,510 clinicians with division labels, shared-patient flows | Yes | | Nothing to do |
 | The 13 named communities with their colours, and the CAR-T product reference | Yes, in `docs/data/site.json` and [`reference/`](reference/) | | Nothing to do |
-| Tables of 2026-11-11, 2026-11-19 and 2026-11-20: payments, claims, disclosed ties, co-authorship beyond the core 500, shared-patient links | **No** | 231 MB | Copy or rebuild, see below |
+| Tables of 2026-11-11, 2026-11-19 and 2026-11-20: payments, claims, disclosed ties, co-authorship beyond the core 500, shared-patient links | Yes | 231 MB | Nothing to do |
 | Two address files from the Centers for Medicare & Medicaid Services (CMS) | No | 900 MB and 2.5 MB | Download, see below |
 | State and ZIP outlines, and the location of each address | No | 67 MB | The geography step downloads them |
 | The model | No | 8.7 GB | The model server downloads it, see "The model server" |
@@ -92,17 +93,10 @@ If someone on the project already runs the tool, copy their whole `agent/pack/` 
 skip the geography and pack steps and start the tool directly. The pack is kept out of Git because it holds
 address-level coordinates, so pass it on privately and not through a public link.
 
-The pack alone is enough to run the tool. The project's own table check is a separate matter: until the three
-table folders below are in place, `uv run kolproject-evaluate` reports the 2026-11-19 and 2026-11-20 snapshots as
-missing, and so does the one test that runs it (`tests/test_evaluate.py`).
+### Rebuilding the newest table folders
 
-### The three table folders
-
-Copy `Data/processed/2026-11-11`, `Data/processed/2026-11-19` and `Data/processed/2026-11-20` from the project's
-working folder into the same places in your clone. This is the only route that works for all three today. They
-have no download address yet; ask whoever maintains the project.
-
-Each folder also has a command that rebuilds it from its sources, but only the first can run in a fresh clone:
+You do not need to rebuild anything: the tables are in the repository. Each of the three newest folders has a
+command that rebuilds it from its sources, but only the first can run in a fresh clone:
 
 | Folder | Size | Rebuild command | What the rebuild needs |
 |---|---|---|---|
@@ -225,10 +219,9 @@ validated.
 
 | What you see | What to do |
 |---|---|
-| "The pack is built from published tables that are not on this machine" | Copy the three table folders, see "Get the data". |
+| "The pack is built from published tables that are not on this machine" | A folder under `Data/processed/` is missing or empty. Restore it from the repository (`git checkout -- Data/processed`). |
 | "The geography step needs two CMS address files" | Download or copy the two files, see "The two address files". |
 | "The data pack is missing. Build it first" | Run `uv run kolproject-agent-pack`. |
-| `kolproject-evaluate` fails with `volume_billing_snapshot_missing, extensions_snapshot_missing` | The three table folders are not in place, see "Get the data". |
 | "The model server is not answering" | Start the model server: the `mtplx serve` command under "The model server", or Ollama together with `--engine ollama`. |
 | The port is already in use | Start the tool on another port: `uv run kolproject-agent-serve --port 8795`. |
 | "The model server could not take this question" | MTPLX had no free memory. Close other apps, or restart it with `--allow-swap --memory-limit 12G`; see "The model server". |
@@ -242,13 +235,8 @@ uv run pytest tests/test_agent_*.py          # the tool's tests; they need no mo
 uv run kolproject-agent-pack --check         # re-run the pack's own checks on the built file
 uv run kolproject-agent-eval --check         # the test questions name only skills, queries and ids that exist (needs the pack)
 uv run kolproject-agent-eval                 # ask the 106 working questions with the model and score them, about 15 minutes
-uv run kolproject-evaluate                   # the project's check of every published table (needs the three table folders)
+uv run kolproject-evaluate                   # the project's check of every published table
 ```
-
-In a clone without the three table folders, `uv run pytest` runs 582 tests, skips 28 that need the tables or the
-pack, and fails one: `tests/test_evaluate.py::test_published_tables_pass_without_source_caches`, for the reason
-given under "Shortest route". With the folders in place no test fails: 606 pass and 5 that need development
-files are skipped.
 
 ## Terms of use
 

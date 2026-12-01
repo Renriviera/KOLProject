@@ -1,0 +1,700 @@
+pmid,pubmed_record_status,pubmed_record_type,pubmed_author_count,coi_statement_present,coi_cart_manufacturers,coi_cart_manufacturer_count,coi_no_conflict_wording,coi_names_authors,industry_affiliation_authors,industry_coauthorship,industry_affiliation_groups,source_id,pubmed_url,pubmed_date_revised,retrieved_at_utc
+40811818,returned,journal_article,45,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Legend Biotech;Autolus;bluebird bio/2seventy bio,7,1,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/40811818/,2026-09-20,2026-11-20T21:21:25Z
+40811825,returned,journal_article,22,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/40811825/,2026-08-13,2026-11-20T21:21:25Z
+41026973,returned,journal_article,19,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41026973/,2026-09-20,2026-11-20T21:21:25Z
+41052404,returned,journal_article,48,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Autolus,5,1,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41052404/,2026-02-01,2026-11-20T21:21:25Z
+41124653,returned,journal_article,30,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41124653/,2026-09-20,2026-11-20T21:21:25Z
+41124666,returned,journal_article,35,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Autolus,5,1,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41124666/,2026-08-13,2026-11-20T21:21:25Z
+41124667,returned,journal_article,34,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41124667/,2026-01-26,2026-11-20T21:21:25Z
+41133959,returned,journal_article,16,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41133959/,2026-07-14,2026-11-20T21:21:25Z
+41143460,returned,journal_article,6,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41143460/,2026-09-18,2026-11-20T21:21:25Z
+41160777,returned,journal_article,26,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Autolus,5,1,1,6,1,Kite/Gilead,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41160777/,2026-10-28,2026-11-20T21:21:25Z
+41201393,returned,journal_article,7,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Legend Biotech;bluebird bio/2seventy bio,6,1,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41201393/,2026-08-13,2026-11-20T21:21:25Z
+41201962,returned,journal_article,30,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41201962/,2026-02-08,2026-11-20T21:21:25Z
+41231109,returned,journal_article,14,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Legend Biotech;Autolus;bluebird bio/2seventy bio,7,1,1,6,1,Kite/Gilead,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41231109/,2026-08-13,2026-11-20T21:21:25Z
+41231114,returned,journal_article,28,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41231114/,2026-01-18,2026-11-20T21:21:25Z
+41263639,returned,journal_article,1,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41263639/,2026-07-14,2026-11-20T21:21:25Z
+41288531,returned,journal_article,17,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41288531/,2026-10-28,2026-11-20T21:21:25Z
+41311365,returned,journal_article,8,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41311365/,2026-01-27,2026-11-20T21:21:25Z
+41364878,returned,journal_article,17,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41364878/,2026-08-13,2026-11-20T21:21:25Z
+41411524,returned,journal_article,17,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41411524/,2026-08-13,2026-11-20T21:21:25Z
+41483380,returned,journal_article,15,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41483380/,2026-10-10,2026-11-20T21:21:25Z
+41489404,returned,journal_article,43,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41489404/,2026-10-28,2026-11-20T21:21:25Z
+41490516,returned,journal_article,61,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41490516/,2026-10-28,2026-11-20T21:21:25Z
+41492094,returned,journal_article,15,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,0,1,7,1,Kite/Gilead,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41492094/,2026-08-13,2026-11-20T21:21:25Z
+41492445,returned,journal_article,6,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41492445/,2026-01-08,2026-11-20T21:21:25Z
+41498114,returned,journal_article,4,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41498114/,2026-09-19,2026-11-20T21:21:25Z
+41498261,returned,journal_article,6,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41498261/,2026-06-13,2026-11-20T21:21:25Z
+41504990,returned,journal_article,11,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis,3,1,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41504990/,2026-11-03,2026-11-20T21:21:25Z
+41505298,returned,journal_article,10,0,,,,,1,1,Kite/Gilead,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41505298/,2026-06-25,2026-11-20T21:21:25Z
+41507382,returned,journal_article,26,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,0,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41507382/,2026-08-13,2026-11-20T21:21:25Z
+41508112,returned,journal_article,18,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,0,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41508112/,2026-11-04,2026-11-20T21:21:25Z
+41510841,returned,journal_article,9,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41510841/,2026-07-07,2026-11-20T21:21:25Z
+41511674,returned,journal_article,4,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41511674/,2026-11-05,2026-11-20T21:21:25Z
+41512176,returned,journal_article,28,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41512176/,2026-08-13,2026-11-20T21:21:25Z
+41512222,returned,journal_article,23,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Janssen/Johnson & Johnson,3,1,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41512222/,2026-09-21,2026-11-20T21:21:25Z
+41521479,returned,journal_article,3,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41521479/,2026-09-17,2026-11-20T21:21:25Z
+41521615,returned,journal_article,17,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41521615/,2026-06-26,2026-11-20T21:21:25Z
+41525947,returned,journal_article,21,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Legend Biotech;Autolus;bluebird bio/2seventy bio,7,1,1,8,1,Kite/Gilead,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41525947/,2026-10-13,2026-11-20T21:21:25Z
+41530773,returned,journal_article,19,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Legend Biotech;bluebird bio/2seventy bio,6,1,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41530773/,2026-05-13,2026-11-20T21:21:25Z
+41538977,returned,journal_article,6,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41538977/,2026-06-26,2026-11-20T21:21:25Z
+41544221,returned,journal_article,17,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41544221/,2026-08-13,2026-11-20T21:21:25Z
+41545665,returned,journal_article,28,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;bluebird bio/2seventy bio,5,1,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41545665/,2026-08-13,2026-11-20T21:21:25Z
+41559042,returned,journal_article,15,1,,0,1,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41559042/,2026-06-30,2026-11-20T21:21:25Z
+41568231,returned,journal_article,8,1,,0,0,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41568231/,2026-01-24,2026-11-20T21:21:25Z
+41574447,returned,journal_article,21,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41574447/,2026-07-02,2026-11-20T21:21:25Z
+41582602,returned,journal_article,23,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41582602/,2026-08-13,2026-11-20T21:21:25Z
+41584298,returned,journal_article,5,1,,0,0,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41584298/,2026-01-28,2026-11-20T21:21:25Z
+41587420,returned,journal_article,8,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41587420/,2026-09-21,2026-11-20T21:21:25Z
+41589322,returned,journal_article,13,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41589322/,2026-07-01,2026-11-20T21:21:25Z
+41592257,returned,journal_article,4,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41592257/,2026-01-29,2026-11-20T21:21:25Z
+41596451,returned,journal_article,7,1,,0,0,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41596451/,2026-07-01,2026-11-20T21:21:25Z
+41596518,returned,journal_article,12,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41596518/,2026-07-01,2026-11-20T21:21:25Z
+41601175,returned,journal_article,2,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41601175/,2026-07-01,2026-11-20T21:21:25Z
+41605906,returned,journal_article,21,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41605906/,2026-07-13,2026-11-20T21:21:25Z
+41606040,returned,journal_article,10,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41606040/,2026-01-31,2026-11-20T21:21:25Z
+41608436,returned,journal_article,12,1,,0,0,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41608436/,2026-01-31,2026-11-20T21:21:25Z
+41608764,returned,journal_article,7,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41608764/,2026-07-24,2026-11-20T21:21:25Z
+41614438,returned,journal_article,12,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41614438/,2026-07-01,2026-11-20T21:21:25Z
+41614603,returned,journal_article,26,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41614603/,2026-07-26,2026-11-20T21:21:25Z
+41623548,returned,journal_article,10,1,Kite/Gilead;Janssen/Johnson & Johnson,2,1,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41623548/,2026-09-26,2026-11-20T21:21:25Z
+41627211,returned,journal_article,21,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Janssen/Johnson & Johnson,3,1,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41627211/,2026-09-21,2026-11-20T21:21:25Z
+41629209,returned,journal_article,3,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41629209/,2026-09-25,2026-11-20T21:21:25Z
+41631494,returned,journal_article,13,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41631494/,2026-08-13,2026-11-20T21:21:25Z
+41634395,returned,journal_article,20,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,0,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41634395/,2026-07-06,2026-11-20T21:21:25Z
+41637061,returned,journal_article,10,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41637061/,2026-03-19,2026-11-20T21:21:25Z
+41639434,returned,journal_article,6,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41639434/,2026-09-20,2026-11-20T21:21:25Z
+41641106,returned,journal_article,6,1,,0,0,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41641106/,2026-02-07,2026-11-20T21:21:25Z
+41642613,returned,journal_article,7,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41642613/,2026-02-05,2026-11-20T21:21:25Z
+41651312,returned,journal_article,4,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41651312/,2026-07-07,2026-11-20T21:21:25Z
+41651792,returned,journal_article,7,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,0,1,3,1,Bristol Myers Squibb/Celgene/Juno,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41651792/,2026-08-13,2026-11-20T21:21:25Z
+41654318,returned,journal_article,3,1,Bristol Myers Squibb/Celgene/Juno;Janssen/Johnson & Johnson,2,0,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41654318/,2026-09-27,2026-11-20T21:21:25Z
+41654478,returned,journal_article,2,1,Janssen/Johnson & Johnson,1,1,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41654478/,2026-07-07,2026-11-20T21:21:25Z
+41658475,returned,journal_article,7,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41658475/,2026-02-11,2026-11-20T21:21:25Z
+41660615,returned,journal_article,7,1,,0,0,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41660615/,2026-11-05,2026-11-20T21:21:25Z
+41664759,returned,journal_article,8,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41664759/,2026-02-12,2026-11-20T21:21:25Z
+41667304,returned,journal_article,2,1,Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,3,0,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41667304/,2026-07-11,2026-11-20T21:21:25Z
+41667465,returned,journal_article,19,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41667465/,2026-02-13,2026-11-20T21:21:25Z
+41667882,returned,journal_article,5,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41667882/,2026-09-20,2026-11-20T21:21:25Z
+41675027,returned,journal_article,5,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41675027/,2026-02-14,2026-11-20T21:21:25Z
+41676895,returned,journal_article,16,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41676895/,2026-09-01,2026-11-20T21:21:25Z
+41676905,returned,journal_article,21,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41676905/,2026-07-21,2026-11-20T21:21:25Z
+41680040,returned,journal_article,11,0,,,,,7,1,Janssen/Johnson & Johnson;Legend Biotech,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41680040/,2026-07-07,2026-11-20T21:21:25Z
+41680140,returned,journal_article,14,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41680140/,2026-07-07,2026-11-20T21:21:25Z
+41680300,returned,journal_article,14,1,Janssen/Johnson & Johnson,1,1,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41680300/,2026-08-13,2026-11-20T21:21:25Z
+41681048,returned,journal_article,24,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41681048/,2026-07-07,2026-11-20T21:21:25Z
+41681868,returned,journal_article,6,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41681868/,2026-06-26,2026-11-20T21:21:25Z
+41686452,returned,journal_article,12,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;bluebird bio/2seventy bio,4,1,1,5,1,Kite/Gilead,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41686452/,2026-11-09,2026-11-20T21:21:25Z
+41691094,returned,journal_article,23,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41691094/,2026-11-03,2026-11-20T21:21:25Z
+41692020,returned,journal_article,30,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Legend Biotech;bluebird bio/2seventy bio,6,1,1,9,1,Bristol Myers Squibb/Celgene/Juno,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41692020/,2026-09-24,2026-11-20T21:21:25Z
+41698482,returned,journal_article,14,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41698482/,2026-10-13,2026-11-20T21:21:25Z
+41701615,returned,journal_article,4,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41701615/,2026-07-27,2026-11-20T21:21:25Z
+41701867,returned,journal_article,1,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41701867/,2026-11-09,2026-11-20T21:21:25Z
+41701973,returned,journal_article,23,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41701973/,2026-10-28,2026-11-20T21:21:25Z
+41705912,returned,journal_article,10,0,,,,,4,1,Kite/Gilead,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41705912/,2026-07-08,2026-11-20T21:21:25Z
+41707107,returned,journal_article,19,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Legend Biotech;Autolus;bluebird bio/2seventy bio,7,1,1,2,1,Bristol Myers Squibb/Celgene/Juno,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41707107/,2026-08-13,2026-11-20T21:21:25Z
+41707852,returned,journal_article,9,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41707852/,2026-10-13,2026-11-20T21:21:25Z
+41716012,returned,journal_article,14,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41716012/,2026-02-23,2026-11-20T21:21:25Z
+41716106,returned,journal_article,2,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41716106/,2026-07-24,2026-11-20T21:21:25Z
+41716107,returned,journal_article,2,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41716107/,2026-07-08,2026-11-20T21:21:25Z
+41716108,returned,journal_article,1,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41716108/,2026-07-08,2026-11-20T21:21:25Z
+41716109,returned,journal_article,2,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41716109/,2026-07-08,2026-11-20T21:21:25Z
+41716110,returned,journal_article,1,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41716110/,2026-07-17,2026-11-20T21:21:25Z
+41716111,returned,journal_article,3,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41716111/,2026-07-08,2026-11-20T21:21:25Z
+41719389,returned,journal_article,18,1,,0,1,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41719389/,2026-09-20,2026-11-20T21:21:25Z
+41727499,returned,journal_article,7,1,,0,0,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41727499/,2026-08-13,2026-11-20T21:21:25Z
+41732101,returned,journal_article,6,1,Kite/Gilead,1,0,1,1,1,Kite/Gilead,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41732101/,2026-08-13,2026-11-20T21:21:25Z
+41733597,returned,journal_article,12,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41733597/,2026-07-08,2026-11-20T21:21:25Z
+41735224,returned,journal_article,6,1,Kite/Gilead,1,0,0,6,1,Kite/Gilead,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41735224/,2026-08-13,2026-11-20T21:21:25Z
+41738558,returned,journal_article,16,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41738558/,2026-09-12,2026-11-20T21:21:25Z
+41740850,returned,journal_article,31,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41740850/,2026-10-13,2026-11-20T21:21:25Z
+41743266,returned,journal_article,48,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Autolus,5,1,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41743266/,2026-08-13,2026-11-20T21:21:25Z
+41743953,returned,journal_article,12,1,,0,0,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41743953/,2026-08-13,2026-11-20T21:21:25Z
+41744849,returned,journal_article,16,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,0,1,7,1,Kite/Gilead,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41744849/,2026-08-13,2026-11-20T21:21:25Z
+41747197,returned,journal_article,29,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis,3,1,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41747197/,2026-09-15,2026-11-20T21:21:25Z
+41748023,returned,journal_article,12,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41748023/,2026-10-13,2026-11-20T21:21:25Z
+41751197,returned,journal_article,7,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41751197/,2026-08-13,2026-11-20T21:21:25Z
+41758412,returned,journal_article,1,1,,0,1,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41758412/,2026-11-03,2026-11-20T21:21:25Z
+41762956,returned,journal_article,12,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41762956/,2026-07-09,2026-11-20T21:21:25Z
+41762962,returned,journal_article,8,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41762962/,2026-07-27,2026-11-20T21:21:25Z
+41763314,returned,journal_article,18,0,,,,,3,1,Kite/Gilead,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41763314/,2026-07-09,2026-11-20T21:21:25Z
+41765136,returned,journal_article,31,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,0,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41765136/,2026-10-13,2026-11-20T21:21:25Z
+41765468,returned,journal_article,15,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41765468/,2026-08-13,2026-11-20T21:21:25Z
+41766881,returned,journal_article,6,1,,0,0,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41766881/,2026-08-13,2026-11-20T21:21:25Z
+41770377,returned,journal_article,2,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41770377/,2026-08-13,2026-11-20T21:21:25Z
+41772123,returned,journal_article,26,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41772123/,2026-04-10,2026-11-20T21:21:25Z
+41774434,returned,journal_article,17,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41774434/,2026-11-15,2026-11-20T21:21:25Z
+41774517,returned,journal_article,26,0,,,,,3,1,Bristol Myers Squibb/Celgene/Juno,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41774517/,2026-10-28,2026-11-20T21:21:25Z
+41774783,returned,journal_article,21,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41774783/,2026-07-10,2026-11-20T21:21:25Z
+41775430,returned,journal_article,17,1,Bristol Myers Squibb/Celgene/Juno;Janssen/Johnson & Johnson,2,1,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41775430/,2026-08-13,2026-11-20T21:21:25Z
+41777880,returned,journal_article,14,1,,0,0,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41777880/,2026-08-13,2026-11-20T21:21:25Z
+41779968,returned,journal_article,23,1,Kite/Gilead;Novartis;Janssen/Johnson & Johnson,3,1,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41779968/,2026-09-15,2026-11-20T21:21:25Z
+41783442,returned,journal_article,7,1,,0,0,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41783442/,2026-08-13,2026-11-20T21:21:25Z
+41789075,returned,journal_article,12,1,,0,0,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41789075/,2026-08-13,2026-11-20T21:21:25Z
+41790173,returned,journal_article,4,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41790173/,2026-08-13,2026-11-20T21:21:25Z
+41791174,returned,journal_article,4,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41791174/,2026-07-10,2026-11-20T21:21:25Z
+41792111,returned,journal_article,18,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41792111/,2026-09-26,2026-11-20T21:21:25Z
+41793237,returned,journal_article,13,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41793237/,2026-08-13,2026-11-20T21:21:25Z
+41794420,returned,journal_article,3,1,,0,1,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41794420/,2026-03-07,2026-11-20T21:21:25Z
+41795113,returned,journal_article,10,1,,0,0,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41795113/,2026-09-01,2026-11-20T21:21:25Z
+41796018,returned,journal_article,29,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Autolus,5,0,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41796018/,2026-08-13,2026-11-20T21:21:25Z
+41799248,returned,journal_article,23,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41799248/,2026-08-13,2026-11-20T21:21:25Z
+41799502,returned,journal_article,9,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41799502/,2026-08-13,2026-11-20T21:21:25Z
+41800035,returned,journal_article,3,1,,0,0,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41800035/,2026-08-13,2026-11-20T21:21:25Z
+41802468,returned,journal_article,1,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41802468/,2026-08-24,2026-11-20T21:21:25Z
+41803085,returned,journal_article,2,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno,2,0,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41803085/,2026-08-13,2026-11-20T21:21:25Z
+41804087,returned,journal_article,11,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41804087/,2026-08-05,2026-11-20T21:21:25Z
+41806461,returned,journal_article,13,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41806461/,2026-07-10,2026-11-20T21:21:25Z
+41809369,returned,journal_article,21,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41809369/,2026-08-13,2026-11-20T21:21:25Z
+41810345,returned,journal_article,10,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41810345/,2026-08-13,2026-11-20T21:21:25Z
+41816336,returned,journal_article,7,1,,0,0,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41816336/,2026-08-25,2026-11-20T21:21:25Z
+41816813,returned,journal_article,1,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41816813/,2026-08-20,2026-11-20T21:21:25Z
+41822852,returned,journal_article,3,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41822852/,2026-08-13,2026-11-20T21:21:25Z
+41825137,returned,journal_article,37,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41825137/,2026-09-03,2026-11-20T21:21:25Z
+41826193,returned,journal_article,3,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41826193/,2026-07-11,2026-11-20T21:21:25Z
+41831087,returned,journal_article,4,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41831087/,2026-09-20,2026-11-20T21:21:25Z
+41835636,returned,journal_article,4,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41835636/,2026-08-13,2026-11-20T21:21:25Z
+41836029,returned,journal_article,11,1,,0,1,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41836029/,2026-08-13,2026-11-20T21:21:25Z
+41836222,returned,journal_article,11,1,,0,0,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41836222/,2026-08-13,2026-11-20T21:21:25Z
+41839634,returned,journal_article,6,1,,0,0,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41839634/,2026-08-13,2026-11-20T21:21:25Z
+41841007,returned,journal_article,14,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41841007/,2026-11-16,2026-11-20T21:21:25Z
+41844687,returned,journal_article,6,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41844687/,2026-11-06,2026-11-20T21:21:25Z
+41845899,returned,journal_article,20,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41845899/,2026-08-06,2026-11-20T21:21:25Z
+41845985,returned,journal_article,7,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41845985/,2026-07-11,2026-11-20T21:21:25Z
+41847725,returned,journal_article,10,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41847725/,2026-07-11,2026-11-20T21:21:25Z
+41850221,returned,journal_article,7,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41850221/,2026-08-13,2026-11-20T21:21:25Z
+41852340,returned,journal_article,15,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41852340/,2026-09-03,2026-11-20T21:21:25Z
+41853262,returned,journal_article,7,1,,0,0,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41853262/,2026-08-13,2026-11-20T21:21:25Z
+41853416,returned,journal_article,11,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41853416/,2026-08-13,2026-11-20T21:21:25Z
+41855504,returned,journal_article,29,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Legend Biotech,5,1,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41855504/,2026-09-03,2026-11-20T21:21:25Z
+41855506,returned,journal_article,23,1,Kite/Gilead,1,1,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41855506/,2026-09-03,2026-11-20T21:21:25Z
+41855630,returned,journal_article,15,1,,0,1,0,9,1,Janssen/Johnson & Johnson;Legend Biotech,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41855630/,2026-08-02,2026-11-20T21:21:25Z
+41856668,returned,journal_article,30,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41856668/,2026-07-09,2026-11-20T21:21:25Z
+41857725,returned,journal_article,10,1,,0,0,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41857725/,2026-08-31,2026-11-20T21:21:25Z
+41857785,returned,journal_article,9,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41857785/,2026-08-13,2026-11-20T21:21:25Z
+41864428,returned,journal_article,5,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41864428/,2026-07-14,2026-11-20T21:21:25Z
+41866225,returned,journal_article,15,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41866225/,2026-07-01,2026-11-20T21:21:25Z
+41866227,returned,journal_article,4,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41866227/,2026-11-16,2026-11-20T21:21:25Z
+41867085,returned,journal_article,3,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41867085/,2026-07-13,2026-11-20T21:21:25Z
+41870590,returned,journal_article,6,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41870590/,2026-09-20,2026-11-20T21:21:25Z
+41871044,returned,journal_article,2,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41871044/,2026-10-28,2026-11-20T21:21:25Z
+41874671,returned,journal_article,11,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41874671/,2026-08-13,2026-11-20T21:21:25Z
+41878452,returned,journal_article,7,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41878452/,2026-06-08,2026-11-20T21:21:25Z
+41890967,returned,journal_article,9,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41890967/,2026-08-13,2026-11-20T21:21:25Z
+41894687,returned,journal_article,30,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Autolus,5,1,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41894687/,2026-09-03,2026-11-20T21:21:25Z
+41896206,returned,journal_article,18,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41896206/,2026-08-13,2026-11-20T21:21:25Z
+41914977,returned,journal_article,6,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41914977/,2026-07-01,2026-11-20T21:21:25Z
+41916982,returned,journal_article,32,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41916982/,2026-08-13,2026-11-20T21:21:25Z
+41917088,returned,journal_article,6,1,,0,1,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41917088/,2026-08-13,2026-11-20T21:21:25Z
+41917971,returned,journal_article,14,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41917971/,2026-08-13,2026-11-20T21:21:25Z
+41920459,returned,journal_article,6,1,Bristol Myers Squibb/Celgene/Juno;Janssen/Johnson & Johnson,2,1,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41920459/,2026-08-06,2026-11-20T21:21:25Z
+41924913,returned,journal_article,12,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41924913/,2026-10-03,2026-11-20T21:21:25Z
+41929621,returned,journal_article,6,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41929621/,2026-08-13,2026-11-20T21:21:25Z
+41931723,returned,journal_article,14,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41931723/,2026-08-12,2026-11-20T21:21:25Z
+41932713,returned,journal_article,4,1,,0,0,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41932713/,2026-08-18,2026-11-20T21:21:25Z
+41935576,returned,journal_article,13,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41935576/,2026-10-30,2026-11-20T21:21:25Z
+41938476,returned,journal_article,2,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41938476/,2026-08-13,2026-11-20T21:21:25Z
+41939252,returned,journal_article,0,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41939252/,2026-04-06,2026-11-20T21:21:25Z
+41939901,returned,journal_article,5,1,,0,0,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41939901/,2026-08-13,2026-11-20T21:21:25Z
+41940327,returned,journal_article,5,1,,0,1,0,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41940327/,2026-08-13,2026-11-20T21:21:25Z
+41942005,returned,journal_article,31,0,,,,,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41942005/,2026-10-13,2026-11-20T21:21:25Z
+41942453,returned,journal_article,12,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno,2,1,1,0,0,,industry:f88196f5cd09cea2fde2b6f3,https://pubmed.ncbi.nlm.nih.gov/41942453/,2026-08-13,2026-11-20T21:21:25Z
+41948499,returned,journal_article,10,1,,0,0,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/41948499/,2026-08-13,2026-11-20T21:21:26Z
+41951224,returned,journal_article,3,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/41951224/,2026-07-27,2026-11-20T21:21:26Z
+41952624,returned,journal_article,17,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/41952624/,2026-11-05,2026-11-20T21:21:26Z
+41953008,returned,journal_article,6,1,,0,0,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/41953008/,2026-08-13,2026-11-20T21:21:26Z
+41955632,returned,journal_article,16,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/41955632/,2026-07-14,2026-11-20T21:21:26Z
+41958667,returned,journal_article,13,1,,0,0,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/41958667/,2026-08-13,2026-11-20T21:21:26Z
+41960655,returned,journal_article,22,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/41960655/,2026-06-10,2026-11-20T21:21:26Z
+41961024,returned,journal_article,2,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/41961024/,2026-06-06,2026-11-20T21:21:26Z
+41963752,returned,journal_article,6,1,,0,1,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/41963752/,2026-08-13,2026-11-20T21:21:26Z
+41964291,returned,journal_article,15,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;bluebird bio/2seventy bio,5,1,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/41964291/,2026-08-13,2026-11-20T21:21:26Z
+41968224,returned,journal_article,15,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis,3,1,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/41968224/,2026-10-10,2026-11-20T21:21:26Z
+41972172,returned,journal_article,13,1,,0,0,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/41972172/,2026-08-13,2026-11-20T21:21:26Z
+41977300,returned,journal_article,20,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/41977300/,2026-08-13,2026-11-20T21:21:26Z
+41981078,returned,journal_article,13,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/41981078/,2026-10-10,2026-11-20T21:21:26Z
+41986280,returned,journal_article,22,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/41986280/,2026-08-13,2026-11-20T21:21:26Z
+41986386,returned,journal_article,16,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/41986386/,2026-08-13,2026-11-20T21:21:26Z
+41986622,returned,journal_article,8,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,0,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/41986622/,2026-09-26,2026-11-20T21:21:26Z
+41990270,returned,journal_article,18,1,,0,1,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/41990270/,2026-10-28,2026-11-20T21:21:26Z
+41991030,returned,journal_article,4,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/41991030/,2026-04-30,2026-11-20T21:21:26Z
+41993181,returned,journal_article,2,1,,0,0,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/41993181/,2026-08-13,2026-11-20T21:21:26Z
+41995697,returned,journal_article,17,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Autolus,4,1,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/41995697/,2026-11-05,2026-11-20T21:21:26Z
+41996826,returned,journal_article,3,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/41996826/,2026-11-03,2026-11-20T21:21:26Z
+42001436,returned,journal_article,19,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42001436/,2026-07-15,2026-11-20T21:21:26Z
+42002230,returned,journal_article,20,0,,,,,1,1,Kite/Gilead,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42002230/,2026-10-09,2026-11-20T21:21:26Z
+42003701,returned,journal_article,11,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis,3,1,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42003701/,2026-08-13,2026-11-20T21:21:26Z
+42004063,returned,journal_article,10,1,,0,0,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42004063/,2026-09-26,2026-11-20T21:21:26Z
+42011548,returned,journal_article,15,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42011548/,2026-07-07,2026-11-20T21:21:26Z
+42013422,returned,journal_article,12,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42013422/,2026-07-15,2026-11-20T21:21:26Z
+42014477,returned,journal_article,7,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42014477/,2026-09-21,2026-11-20T21:21:26Z
+42018609,returned,journal_article,24,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42018609/,2026-09-01,2026-11-20T21:21:26Z
+42023212,returned,journal_article,3,1,,0,0,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42023212/,2026-08-13,2026-11-20T21:21:26Z
+42023243,returned,journal_article,7,1,,0,0,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42023243/,2026-08-13,2026-11-20T21:21:26Z
+42028025,returned,journal_article,7,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42028025/,2026-08-13,2026-11-20T21:21:26Z
+42035265,returned,journal_article,16,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42035265/,2026-06-05,2026-11-20T21:21:26Z
+42036693,returned,journal_article,22,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Legend Biotech;Autolus;bluebird bio/2seventy bio,7,1,1,6,1,Kite/Gilead,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42036693/,2026-11-04,2026-11-20T21:21:26Z
+42044466,returned,journal_article,24,1,,0,0,0,8,1,Bristol Myers Squibb/Celgene/Juno,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42044466/,2026-09-22,2026-11-20T21:21:26Z
+42046736,returned,journal_article,7,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42046736/,2026-08-13,2026-11-20T21:21:26Z
+42050853,returned,journal_article,17,0,,,,,8,1,Bristol Myers Squibb/Celgene/Juno,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42050853/,2026-11-16,2026-11-20T21:21:26Z
+42052989,returned,journal_article,10,0,,,,,4,1,Bristol Myers Squibb/Celgene/Juno,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42052989/,2026-11-16,2026-11-20T21:21:26Z
+42053782,returned,journal_article,5,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42053782/,2026-09-21,2026-11-20T21:21:26Z
+42060326,returned,journal_article,0,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42060326/,2026-10-28,2026-11-20T21:21:26Z
+42060919,returned,journal_article,8,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42060919/,2026-07-15,2026-11-20T21:21:26Z
+42064783,returned,journal_article,6,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42064783/,2026-08-13,2026-11-20T21:21:26Z
+42070769,returned,journal_article,8,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42070769/,2026-08-13,2026-11-20T21:21:26Z
+42077190,returned,journal_article,13,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42077190/,2026-08-13,2026-11-20T21:21:26Z
+42085626,returned,journal_article,28,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Legend Biotech;Autolus,6,1,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42085626/,2026-09-02,2026-11-20T21:21:26Z
+42085893,returned,journal_article,8,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42085893/,2026-08-14,2026-11-20T21:21:26Z
+42086512,returned,journal_article,11,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42086512/,2026-07-17,2026-11-20T21:21:26Z
+42092292,returned,journal_article,4,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42092292/,2026-06-10,2026-11-20T21:21:26Z
+42093732,returned,journal_article,8,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42093732/,2026-08-13,2026-11-20T21:21:26Z
+42093982,returned,journal_article,6,1,Kite/Gilead;Janssen/Johnson & Johnson,2,0,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42093982/,2026-08-13,2026-11-20T21:21:26Z
+42096665,returned,journal_article,4,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42096665/,2026-07-16,2026-11-20T21:21:26Z
+42097205,returned,journal_article,20,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42097205/,2026-10-13,2026-11-20T21:21:26Z
+42097661,returned,journal_article,5,1,Kite/Gilead;Novartis;Janssen/Johnson & Johnson,3,0,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42097661/,2026-08-17,2026-11-20T21:21:26Z
+42099636,returned,journal_article,19,1,,0,0,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42099636/,2026-08-13,2026-11-20T21:21:26Z
+42099680,returned,journal_article,38,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42099680/,2026-08-13,2026-11-20T21:21:26Z
+42101810,returned,journal_article,6,1,Kite/Gilead,1,1,1,1,1,Kite/Gilead,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42101810/,2026-11-05,2026-11-20T21:21:26Z
+42109668,returned,journal_article,13,1,,0,0,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42109668/,2026-08-13,2026-11-20T21:21:26Z
+42110638,returned,journal_article,5,1,Kite/Gilead,1,1,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42110638/,2026-08-13,2026-11-20T21:21:26Z
+42112708,returned,journal_article,17,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Autolus,5,1,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42112708/,2026-09-30,2026-11-20T21:21:26Z
+42114808,returned,journal_article,10,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42114808/,2026-05-27,2026-11-20T21:21:26Z
+42118323,returned,journal_article,8,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42118323/,2026-08-13,2026-11-20T21:21:26Z
+42118449,returned,journal_article,14,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42118449/,2026-10-08,2026-11-20T21:21:26Z
+42119568,returned,journal_article,19,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42119568/,2026-09-06,2026-11-20T21:21:26Z
+42122154,returned,journal_article,2,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42122154/,2026-08-13,2026-11-20T21:21:26Z
+42130710,returned,journal_article,1,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42130710/,2026-08-13,2026-11-20T21:21:26Z
+42131676,returned,journal_article,7,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42131676/,2026-08-13,2026-11-20T21:21:26Z
+42131938,returned,journal_article,63,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42131938/,2026-05-14,2026-11-20T21:21:26Z
+42134094,returned,journal_article,31,1,Novartis;Janssen/Johnson & Johnson,2,1,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42134094/,2026-07-06,2026-11-20T21:21:26Z
+42134593,returned,journal_article,12,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42134593/,2026-10-13,2026-11-20T21:21:26Z
+42137288,returned,journal_article,24,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Autolus,5,0,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42137288/,2026-09-21,2026-11-20T21:21:26Z
+42137294,returned,journal_article,10,1,Kite/Gilead,1,0,1,10,1,Kite/Gilead,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42137294/,2026-09-21,2026-11-20T21:21:26Z
+42138782,returned,journal_article,8,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,0,1,3,1,Bristol Myers Squibb/Celgene/Juno,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42138782/,2026-08-13,2026-11-20T21:21:26Z
+42140458,returned,journal_article,7,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42140458/,2026-06-14,2026-11-20T21:21:26Z
+42140916,returned,journal_article,2,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42140916/,2026-08-13,2026-11-20T21:21:26Z
+42140929,returned,journal_article,31,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Legend Biotech,5,1,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42140929/,2026-09-18,2026-11-20T21:21:26Z
+42141155,returned,journal_article,8,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42141155/,2026-09-22,2026-11-20T21:21:26Z
+42141731,returned,journal_article,2,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,0,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42141731/,2026-08-13,2026-11-20T21:21:26Z
+42142971,returned,journal_article,3,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42142971/,2026-07-01,2026-11-20T21:21:26Z
+42144172,returned,journal_article,4,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42144172/,2026-06-24,2026-11-20T21:21:26Z
+42144261,returned,journal_article,24,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42144261/,2026-08-19,2026-11-20T21:21:26Z
+42144288,returned,journal_article,20,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42144288/,2026-07-03,2026-11-20T21:21:26Z
+42147078,returned,journal_article,4,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42147078/,2026-08-13,2026-11-20T21:21:26Z
+42148107,returned,journal_article,14,1,,0,0,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42148107/,2026-08-13,2026-11-20T21:21:26Z
+42150100,returned,journal_article,11,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42150100/,2026-05-18,2026-11-20T21:21:26Z
+42154229,returned,journal_article,4,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42154229/,2026-11-16,2026-11-20T21:21:26Z
+42159874,returned,journal_article,12,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42159874/,2026-08-13,2026-11-20T21:21:26Z
+42160849,returned,journal_article,7,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42160849/,2026-06-12,2026-11-20T21:21:26Z
+42161404,returned,journal_article,18,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42161404/,2026-08-13,2026-11-20T21:21:26Z
+42163719,returned,journal_article,23,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42163719/,2026-05-21,2026-11-20T21:21:26Z
+42163764,returned,journal_article,10,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42163764/,2026-10-22,2026-11-20T21:21:26Z
+42169662,returned,journal_article,17,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42169662/,2026-11-09,2026-11-20T21:21:26Z
+42172029,returned,journal_article,9,1,Janssen/Johnson & Johnson,1,1,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42172029/,2026-08-24,2026-11-20T21:21:26Z
+42173255,returned,journal_article,11,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42173255/,2026-10-13,2026-11-20T21:21:26Z
+42176091,returned,journal_article,5,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42176091/,2026-08-13,2026-11-20T21:21:26Z
+42180105,returned,journal_article,3,1,,0,0,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42180105/,2026-08-13,2026-11-20T21:21:26Z
+42183280,returned,journal_article,4,1,,0,0,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42183280/,2026-08-18,2026-11-20T21:21:26Z
+42184607,returned,journal_article,12,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42184607/,2026-07-01,2026-11-20T21:21:26Z
+42185808,returned,journal_article,4,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42185808/,2026-08-18,2026-11-20T21:21:26Z
+42187802,returned,journal_article,7,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42187802/,2026-08-13,2026-11-20T21:21:26Z
+42189068,returned,journal_article,3,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42189068/,2026-08-13,2026-11-20T21:21:26Z
+42192954,returned,journal_article,6,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42192954/,2026-08-13,2026-11-20T21:21:26Z
+42198346,returned,journal_article,18,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42198346/,2026-08-13,2026-11-20T21:21:26Z
+42200445,returned,journal_article,9,1,,0,1,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42200445/,2026-08-13,2026-11-20T21:21:26Z
+42207978,returned,journal_article,11,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42207978/,2026-07-06,2026-11-20T21:21:26Z
+42209392,returned,journal_article,5,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42209392/,2026-07-01,2026-11-20T21:21:26Z
+42212152,returned,journal_article,9,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno,2,0,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42212152/,2026-08-13,2026-11-20T21:21:26Z
+42217135,returned,journal_article,6,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Legend Biotech;bluebird bio/2seventy bio,6,0,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42217135/,2026-06-19,2026-11-20T21:21:26Z
+42225561,returned,journal_article,1,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42225561/,2026-09-06,2026-11-20T21:21:26Z
+42226261,returned,journal_article,5,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42226261/,2026-08-13,2026-11-20T21:21:26Z
+42229585,returned,journal_article,12,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42229585/,2026-10-13,2026-11-20T21:21:26Z
+42231134,returned,journal_article,6,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42231134/,2026-09-01,2026-11-20T21:21:26Z
+42233022,returned,journal_article,2,1,,0,0,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42233022/,2026-08-13,2026-11-20T21:21:26Z
+42233607,returned,journal_article,3,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42233607/,2026-09-01,2026-11-20T21:21:26Z
+42234934,returned,journal_article,9,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Legend Biotech;Autolus,5,1,1,3,1,Kite/Gilead,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42234934/,2026-08-26,2026-11-20T21:21:26Z
+42237652,returned,journal_article,19,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Legend Biotech;bluebird bio/2seventy bio,6,1,1,5,1,Bristol Myers Squibb/Celgene/Juno,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42237652/,2026-11-12,2026-11-20T21:21:26Z
+42242005,returned,journal_article,5,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42242005/,2026-09-01,2026-11-20T21:21:26Z
+42242517,returned,journal_article,15,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42242517/,2026-10-13,2026-11-20T21:21:26Z
+42244006,returned,journal_article,15,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42244006/,2026-08-26,2026-11-20T21:21:26Z
+42246910,returned,journal_article,25,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42246910/,2026-07-14,2026-11-20T21:21:26Z
+42248607,returned,journal_article,26,1,,0,0,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42248607/,2026-08-13,2026-11-20T21:21:26Z
+42250638,returned,journal_article,11,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42250638/,2026-11-04,2026-11-20T21:21:26Z
+42250759,returned,journal_article,3,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42250759/,2026-08-24,2026-11-20T21:21:26Z
+42251173,returned,journal_article,23,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42251173/,2026-11-05,2026-11-20T21:21:26Z
+42251370,returned,journal_article,8,1,,0,0,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42251370/,2026-08-24,2026-11-20T21:21:26Z
+42253631,returned,journal_article,7,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Janssen/Johnson & Johnson,3,1,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42253631/,2026-09-22,2026-11-20T21:21:26Z
+42255257,returned,journal_article,17,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42255257/,2026-08-13,2026-11-20T21:21:26Z
+42255949,returned,journal_article,7,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis,3,1,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42255949/,2026-08-13,2026-11-20T21:21:26Z
+42256546,returned,journal_article,42,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Janssen/Johnson & Johnson,3,1,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42256546/,2026-09-22,2026-11-20T21:21:26Z
+42256547,returned,journal_article,35,1,Kite/Gilead;Novartis,2,1,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42256547/,2026-08-13,2026-11-20T21:21:26Z
+42261402,returned,journal_article,4,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42261402/,2026-08-13,2026-11-20T21:21:26Z
+42261517,returned,journal_article,3,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42261517/,2026-08-13,2026-11-20T21:21:26Z
+42265975,returned,journal_article,4,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42265975/,2026-08-13,2026-11-20T21:21:26Z
+42269079,returned,journal_article,17,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Autolus,5,1,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42269079/,2026-08-26,2026-11-20T21:21:26Z
+42269871,returned,journal_article,19,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42269871/,2026-10-09,2026-11-20T21:21:26Z
+42273007,returned,journal_article,9,1,,0,1,0,1,1,Novartis,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42273007/,2026-08-13,2026-11-20T21:21:26Z
+42273948,returned,journal_article,16,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42273948/,2026-06-11,2026-11-20T21:21:26Z
+42276230,returned,journal_article,1,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42276230/,2026-10-09,2026-11-20T21:21:26Z
+42284198,returned,journal_article,20,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42284198/,2026-10-28,2026-11-20T21:21:26Z
+42285114,returned,journal_article,21,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42285114/,2026-07-15,2026-11-20T21:21:26Z
+42285354,returned,journal_article,23,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42285354/,2026-10-19,2026-11-20T21:21:26Z
+42286378,returned,journal_article,1,1,Janssen/Johnson & Johnson,1,0,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42286378/,2026-08-13,2026-11-20T21:21:26Z
+42289300,returned,journal_article,2,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42289300/,2026-09-14,2026-11-20T21:21:26Z
+42292380,returned,journal_article,4,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42292380/,2026-06-23,2026-11-20T21:21:26Z
+42292427,returned,journal_article,6,1,,0,0,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42292427/,2026-08-13,2026-11-20T21:21:26Z
+42293725,returned,journal_article,1,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42293725/,2026-08-13,2026-11-20T21:21:26Z
+42295978,returned,journal_article,21,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42295978/,2026-08-03,2026-11-20T21:21:26Z
+42302353,returned,journal_article,24,1,Kite/Gilead;Novartis;Janssen/Johnson & Johnson,3,1,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42302353/,2026-09-04,2026-11-20T21:21:26Z
+42304919,returned,journal_article,3,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42304919/,2026-06-17,2026-11-20T21:21:26Z
+42305450,returned,journal_article,8,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42305450/,2026-08-13,2026-11-20T21:21:26Z
+42309461,returned,journal_article,18,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42309461/,2026-09-23,2026-11-20T21:21:26Z
+42312318,returned,journal_article,6,1,Janssen/Johnson & Johnson,1,0,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42312318/,2026-08-13,2026-11-20T21:21:26Z
+42312897,returned,journal_article,4,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42312897/,2026-08-13,2026-11-20T21:21:26Z
+42314038,returned,journal_article,5,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42314038/,2026-09-18,2026-11-20T21:21:26Z
+42315023,returned,journal_article,12,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42315023/,2026-11-05,2026-11-20T21:21:26Z
+42315502,returned,journal_article,14,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis,3,0,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42315502/,2026-08-13,2026-11-20T21:21:26Z
+42317374,returned,journal_article,14,1,,0,0,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42317374/,2026-08-13,2026-11-20T21:21:26Z
+42317600,returned,journal_article,12,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Janssen/Johnson & Johnson;Autolus,4,1,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42317600/,2026-09-11,2026-11-20T21:21:26Z
+42317792,returned,journal_article,39,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Autolus,5,1,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42317792/,2026-08-13,2026-11-20T21:21:26Z
+42319489,returned,journal_article,8,1,Kite/Gilead,1,0,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42319489/,2026-09-23,2026-11-20T21:21:26Z
+42321403,returned,journal_article,24,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Autolus,5,0,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42321403/,2026-11-05,2026-11-20T21:21:26Z
+42325639,returned,journal_article,6,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42325639/,2026-08-13,2026-11-20T21:21:26Z
+42332219,returned,journal_article,6,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42332219/,2026-11-05,2026-11-20T21:21:26Z
+42333073,returned,journal_article,8,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42333073/,2026-06-23,2026-11-20T21:21:26Z
+42336688,returned,journal_article,19,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42336688/,2026-08-24,2026-11-20T21:21:26Z
+42340653,returned,journal_article,1,1,,0,0,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42340653/,2026-06-24,2026-11-20T21:21:26Z
+42340791,returned,journal_article,25,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42340791/,2026-06-25,2026-11-20T21:21:26Z
+42341086,returned,journal_article,27,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Legend Biotech,5,1,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42341086/,2026-10-01,2026-11-20T21:21:26Z
+42341302,returned,journal_article,20,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42341302/,2026-10-25,2026-11-20T21:21:26Z
+42341321,returned,journal_article,16,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Autolus,5,1,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42341321/,2026-09-23,2026-11-20T21:21:26Z
+42341925,returned,journal_article,15,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42341925/,2026-10-26,2026-11-20T21:21:26Z
+42341926,returned,journal_article,39,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Legend Biotech,5,0,1,1,1,Bristol Myers Squibb/Celgene/Juno,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42341926/,2026-11-07,2026-11-20T21:21:26Z
+42345736,returned,journal_article,14,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42345736/,2026-08-13,2026-11-20T21:21:26Z
+42346266,returned,journal_article,18,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42346266/,2026-08-13,2026-11-20T21:21:26Z
+42350362,returned,journal_article,12,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42350362/,2026-09-12,2026-11-20T21:21:26Z
+42351369,returned,journal_article,11,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,0,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42351369/,2026-09-08,2026-11-20T21:21:26Z
+42359427,returned,journal_article,4,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42359427/,2026-08-13,2026-11-20T21:21:26Z
+42359923,returned,journal_article,6,1,,0,1,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42359923/,2026-08-13,2026-11-20T21:21:26Z
+42360330,returned,journal_article,9,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42360330/,2026-10-29,2026-11-20T21:21:26Z
+42360480,returned,journal_article,10,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42360480/,2026-10-10,2026-11-20T21:21:26Z
+42363110,returned,journal_article,17,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42363110/,2026-09-18,2026-11-20T21:21:26Z
+42363202,returned,journal_article,4,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42363202/,2026-08-13,2026-11-20T21:21:26Z
+42367781,returned,journal_article,3,1,,0,0,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42367781/,2026-09-22,2026-11-20T21:21:26Z
+42367785,returned,journal_article,2,1,,0,0,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42367785/,2026-09-22,2026-11-20T21:21:26Z
+42379984,returned,journal_article,5,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Janssen/Johnson & Johnson;Legend Biotech,4,0,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42379984/,2026-08-28,2026-11-20T21:21:26Z
+42382044,returned,journal_article,5,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42382044/,2026-08-13,2026-11-20T21:21:26Z
+42382755,returned,journal_article,11,1,,0,0,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42382755/,2026-08-13,2026-11-20T21:21:26Z
+42386499,returned,journal_article,8,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42386499/,2026-10-07,2026-11-20T21:21:26Z
+42388725,returned,journal_article,7,1,Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,3,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42388725/,2026-08-13,2026-11-20T21:21:26Z
+42389816,returned,journal_article,10,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42389816/,2026-07-02,2026-11-20T21:21:26Z
+42389828,returned,journal_article,16,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42389828/,2026-07-02,2026-11-20T21:21:26Z
+42390800,returned,journal_article,13,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42390800/,2026-09-25,2026-11-20T21:21:26Z
+42393723,returned,journal_article,24,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42393723/,2026-11-02,2026-11-20T21:21:26Z
+42394163,returned,journal_article,9,1,,0,0,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42394163/,2026-08-13,2026-11-20T21:21:26Z
+42397071,returned,journal_article,19,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Autolus,5,0,1,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42397071/,2026-09-14,2026-11-20T21:21:26Z
+42400551,returned,journal_article,14,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42400551/,2026-09-07,2026-11-20T21:21:26Z
+42401099,returned,journal_article,5,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42401099/,2026-10-09,2026-11-20T21:21:26Z
+42402404,returned,journal_article,10,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42402404/,2026-07-05,2026-11-20T21:21:26Z
+42403594,returned,journal_article,2,1,,0,1,0,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42403594/,2026-08-13,2026-11-20T21:21:26Z
+42406743,returned,journal_article,2,0,,,,,0,0,,industry:5344bd96d9e22c8c0ae9919c,https://pubmed.ncbi.nlm.nih.gov/42406743/,2026-10-28,2026-11-20T21:21:26Z
+42409737,returned,journal_article,9,1,,0,0,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42409737/,2026-08-13,2026-11-20T21:21:28Z
+42409740,returned,journal_article,4,1,,0,0,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42409740/,2026-07-31,2026-11-20T21:21:28Z
+42410301,returned,journal_article,18,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42410301/,2026-09-14,2026-11-20T21:21:28Z
+42416925,returned,journal_article,22,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42416925/,2026-09-22,2026-11-20T21:21:28Z
+42418709,returned,journal_article,11,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42418709/,2026-09-03,2026-11-20T21:21:28Z
+42419880,returned,journal_article,7,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42419880/,2026-08-13,2026-11-20T21:21:28Z
+42420469,returned,journal_article,15,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Autolus,5,1,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42420469/,2026-09-18,2026-11-20T21:21:28Z
+42420673,returned,journal_article,13,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42420673/,2026-09-23,2026-11-20T21:21:28Z
+42421752,returned,journal_article,17,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,0,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42421752/,2026-08-13,2026-11-20T21:21:28Z
+42421955,returned,journal_article,2,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis,3,0,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42421955/,2026-08-13,2026-11-20T21:21:28Z
+42424568,returned,journal_article,20,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42424568/,2026-07-09,2026-11-20T21:21:28Z
+42426348,returned,journal_article,7,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Janssen/Johnson & Johnson,3,1,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42426348/,2026-08-28,2026-11-20T21:21:28Z
+42428526,returned,journal_article,6,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42428526/,2026-08-14,2026-11-20T21:21:28Z
+42431476,returned,journal_article,2,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42431476/,2026-08-18,2026-11-20T21:21:28Z
+42439665,returned,journal_article,16,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42439665/,2026-08-13,2026-11-20T21:21:28Z
+42440458,returned,journal_article,14,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42440458/,2026-08-13,2026-11-20T21:21:28Z
+42442615,returned,journal_article,9,1,,0,0,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42442615/,2026-09-18,2026-11-20T21:21:28Z
+42446920,returned,journal_article,33,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42446920/,2026-09-09,2026-11-20T21:21:28Z
+42449282,returned,journal_article,19,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42449282/,2026-10-22,2026-11-20T21:21:28Z
+42449578,returned,journal_article,7,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42449578/,2026-08-13,2026-11-20T21:21:28Z
+42449653,returned,journal_article,6,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42449653/,2026-08-13,2026-11-20T21:21:28Z
+42453534,returned,journal_article,19,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42453534/,2026-08-13,2026-11-20T21:21:28Z
+42454035,returned,journal_article,7,1,,0,0,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42454035/,2026-11-02,2026-11-20T21:21:28Z
+42460098,returned,journal_article,9,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42460098/,2026-08-13,2026-11-20T21:21:28Z
+42460533,returned,journal_article,12,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42460533/,2026-07-16,2026-11-20T21:21:28Z
+42461671,returned,journal_article,1,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42461671/,2026-10-28,2026-11-20T21:21:28Z
+42461700,returned,journal_article,8,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42461700/,2026-11-17,2026-11-20T21:21:28Z
+42461711,returned,journal_article,2,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42461711/,2026-08-27,2026-11-20T21:21:28Z
+42462111,returned,journal_article,24,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Autolus;bluebird bio/2seventy bio,6,1,1,6,1,Bristol Myers Squibb/Celgene/Juno,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42462111/,2026-11-08,2026-11-20T21:21:28Z
+42462170,returned,journal_article,9,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42462170/,2026-10-27,2026-11-20T21:21:28Z
+42463852,returned,journal_article,25,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Autolus,5,1,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42463852/,2026-09-23,2026-11-20T21:21:28Z
+42466094,returned,journal_article,17,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,0,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42466094/,2026-08-13,2026-11-20T21:21:28Z
+42468825,returned,journal_article,12,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42468825/,2026-11-05,2026-11-20T21:21:28Z
+42469394,returned,journal_article,28,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Legend Biotech;Autolus;bluebird bio/2seventy bio,7,1,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42469394/,2026-10-12,2026-11-20T21:21:28Z
+42470101,returned,journal_article,10,1,Bristol Myers Squibb/Celgene/Juno,1,0,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42470101/,2026-10-09,2026-11-20T21:21:28Z
+42472032,returned,journal_article,30,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,0,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42472032/,2026-08-13,2026-11-20T21:21:28Z
+42480604,returned,journal_article,7,1,,0,1,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42480604/,2026-08-13,2026-11-20T21:21:28Z
+42482164,returned,journal_article,5,1,Kite/Gilead,1,0,1,3,1,Kite/Gilead,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42482164/,2026-09-28,2026-11-20T21:21:28Z
+42482559,returned,journal_article,4,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42482559/,2026-10-07,2026-11-20T21:21:28Z
+42482747,returned,journal_article,8,1,,0,0,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42482747/,2026-08-13,2026-11-20T21:21:28Z
+42484013,returned,journal_article,7,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42484013/,2026-10-24,2026-11-20T21:21:28Z
+42484477,returned,journal_article,10,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42484477/,2026-11-06,2026-11-20T21:21:28Z
+42485107,returned,journal_article,26,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42485107/,2026-10-06,2026-11-20T21:21:28Z
+42485357,returned,journal_article,22,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42485357/,2026-10-05,2026-11-20T21:21:28Z
+42485767,returned,journal_article,30,0,,,,,1,1,Kite/Gilead,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42485767/,2026-11-12,2026-11-20T21:21:28Z
+42486353,returned,journal_article,16,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42486353/,2026-08-25,2026-11-20T21:21:28Z
+42486916,returned,journal_article,13,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno,2,0,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42486916/,2026-11-05,2026-11-20T21:21:28Z
+42487493,returned,journal_article,16,1,Novartis;Janssen/Johnson & Johnson,2,1,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42487493/,2026-09-26,2026-11-20T21:21:28Z
+42487909,returned,journal_article,4,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42487909/,2026-08-13,2026-11-20T21:21:28Z
+42489098,returned,journal_article,3,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42489098/,2026-07-23,2026-11-20T21:21:28Z
+42489952,returned,journal_article,16,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42489952/,2026-11-05,2026-11-20T21:21:28Z
+42490071,returned,journal_article,27,1,,0,1,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42490071/,2026-11-12,2026-11-20T21:21:28Z
+42493214,returned,journal_article,13,1,,0,0,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42493214/,2026-10-16,2026-11-20T21:21:28Z
+42495620,returned,journal_article,8,1,,0,0,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42495620/,2026-08-13,2026-11-20T21:21:28Z
+42496442,returned,journal_article,7,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42496442/,2026-08-13,2026-11-20T21:21:28Z
+42497245,returned,journal_article,31,0,,,,,5,1,Kite/Gilead,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42497245/,2026-07-24,2026-11-20T21:21:28Z
+42501071,returned,journal_article,19,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42501071/,2026-11-05,2026-11-20T21:21:28Z
+42501867,returned,journal_article,17,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42501867/,2026-10-23,2026-11-20T21:21:28Z
+42502392,returned,journal_article,20,1,Bristol Myers Squibb/Celgene/Juno,1,0,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42502392/,2026-08-13,2026-11-20T21:21:28Z
+42507490,returned,journal_article,8,0,,,,,2,1,Kite/Gilead,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42507490/,2026-11-17,2026-11-20T21:21:28Z
+42510792,returned,journal_article,4,1,,0,1,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42510792/,2026-08-25,2026-11-20T21:21:28Z
+42511735,returned,journal_article,9,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42511735/,2026-08-13,2026-11-20T21:21:28Z
+42512352,returned,journal_article,9,1,,0,1,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42512352/,2026-08-13,2026-11-20T21:21:28Z
+42513473,returned,journal_article,11,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42513473/,2026-08-13,2026-11-20T21:21:28Z
+42520199,returned,journal_article,39,0,,,,,14,1,Bristol Myers Squibb/Celgene/Juno,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42520199/,2026-11-13,2026-11-20T21:21:28Z
+42523532,returned,journal_article,2,1,,0,0,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42523532/,2026-08-13,2026-11-20T21:21:28Z
+42527400,returned,journal_article,20,1,,0,1,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42527400/,2026-08-21,2026-11-20T21:21:28Z
+42527721,returned,journal_article,2,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42527721/,2026-11-05,2026-11-20T21:21:28Z
+42528053,returned,journal_article,7,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42528053/,2026-08-26,2026-11-20T21:21:28Z
+42528230,returned,journal_article,16,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42528230/,2026-11-14,2026-11-20T21:21:28Z
+42528814,returned,journal_article,8,1,,0,0,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42528814/,2026-11-03,2026-11-20T21:21:28Z
+42529470,returned,journal_article,8,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42529470/,2026-09-03,2026-11-20T21:21:28Z
+42537846,returned,journal_article,8,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42537846/,2026-10-26,2026-11-20T21:21:28Z
+42538564,returned,journal_article,13,1,Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,3,1,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42538564/,2026-08-13,2026-11-20T21:21:28Z
+42539439,returned,journal_article,9,1,,0,0,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42539439/,2026-08-13,2026-11-20T21:21:28Z
+42543646,returned,journal_article,1,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42543646/,2026-08-03,2026-11-20T21:21:28Z
+42543761,returned,journal_article,3,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42543761/,2026-08-13,2026-11-20T21:21:28Z
+42544658,returned,journal_article,6,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42544658/,2026-08-03,2026-11-20T21:21:28Z
+42551701,returned,journal_article,23,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42551701/,2026-08-25,2026-11-20T21:21:28Z
+42551936,returned,journal_article,2,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42551936/,2026-08-24,2026-11-20T21:21:28Z
+42553351,returned,journal_article,6,1,,0,0,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42553351/,2026-08-13,2026-11-20T21:21:28Z
+42556536,returned,journal_article,7,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42556536/,2026-11-05,2026-11-20T21:21:28Z
+42558540,returned,journal_article,4,1,,0,0,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42558540/,2026-08-13,2026-11-20T21:21:28Z
+42562324,returned,journal_article,8,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42562324/,2026-09-07,2026-11-20T21:21:28Z
+42564502,returned,journal_article,3,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42564502/,2026-08-13,2026-11-20T21:21:28Z
+42567965,returned,journal_article,11,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42567965/,2026-11-05,2026-11-20T21:21:28Z
+42568509,returned,journal_article,5,1,,0,0,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42568509/,2026-08-13,2026-11-20T21:21:28Z
+42573271,returned,journal_article,2,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42573271/,2026-09-03,2026-11-20T21:21:28Z
+42573282,returned,journal_article,2,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42573282/,2026-09-03,2026-11-20T21:21:28Z
+42575986,returned,journal_article,37,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Legend Biotech,4,1,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42575986/,2026-11-02,2026-11-20T21:21:28Z
+42578983,returned,journal_article,14,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42578983/,2026-11-03,2026-11-20T21:21:28Z
+42579307,returned,journal_article,17,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42579307/,2026-11-03,2026-11-20T21:21:28Z
+42581349,returned,journal_article,12,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42581349/,2026-11-09,2026-11-20T21:21:28Z
+42588728,returned,journal_article,8,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42588728/,2026-08-15,2026-11-20T21:21:28Z
+42592119,returned,journal_article,29,1,Kite/Gilead;Novartis;Janssen/Johnson & Johnson,3,1,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42592119/,2026-10-10,2026-11-20T21:21:28Z
+42595627,returned,journal_article,4,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42595627/,2026-11-07,2026-11-20T21:21:28Z
+42596901,returned,journal_article,9,0,,,,,2,1,Kite/Gilead,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42596901/,2026-08-14,2026-11-20T21:21:28Z
+42598543,returned,journal_article,1,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42598543/,2026-09-02,2026-11-20T21:21:28Z
+42601310,returned,journal_article,4,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42601310/,2026-09-03,2026-11-20T21:21:28Z
+42602195,returned,journal_article,8,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42602195/,2026-11-12,2026-11-20T21:21:28Z
+42602990,returned,journal_article,6,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42602990/,2026-08-16,2026-11-20T21:21:28Z
+42603590,returned,journal_article,18,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42603590/,2026-09-17,2026-11-20T21:21:28Z
+42604568,returned,journal_article,6,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42604568/,2026-08-16,2026-11-20T21:21:28Z
+42604777,returned,journal_article,1,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42604777/,2026-08-26,2026-11-20T21:21:28Z
+42605304,returned,journal_article,5,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42605304/,2026-08-18,2026-11-20T21:21:28Z
+42608453,returned,journal_article,19,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Autolus,5,0,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42608453/,2026-11-10,2026-11-20T21:21:28Z
+42609468,returned,journal_article,5,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42609468/,2026-09-26,2026-11-20T21:21:28Z
+42610412,returned,journal_article,31,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42610412/,2026-08-18,2026-11-20T21:21:28Z
+42610418,returned,journal_article,37,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42610418/,2026-10-26,2026-11-20T21:21:28Z
+42610426,returned,journal_article,15,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42610426/,2026-08-18,2026-11-20T21:21:28Z
+42618274,returned,journal_article,19,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42618274/,2026-08-19,2026-11-20T21:21:28Z
+42621160,returned,journal_article,13,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42621160/,2026-08-21,2026-11-20T21:21:28Z
+42621663,returned,journal_article,15,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42621663/,2026-08-21,2026-11-20T21:21:28Z
+42623673,returned,journal_article,2,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42623673/,2026-10-23,2026-11-20T21:21:28Z
+42623675,returned,journal_article,29,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42623675/,2026-11-13,2026-11-20T21:21:28Z
+42624179,returned,journal_article,2,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42624179/,2026-10-27,2026-11-20T21:21:28Z
+42629429,returned,journal_article,35,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42629429/,2026-11-12,2026-11-20T21:21:28Z
+42632195,returned,journal_article,7,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42632195/,2026-09-16,2026-11-20T21:21:28Z
+42633171,returned,journal_article,7,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42633171/,2026-08-24,2026-11-20T21:21:28Z
+42634099,returned,journal_article,13,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42634099/,2026-10-20,2026-11-20T21:21:28Z
+42640449,returned,journal_article,10,1,Kite/Gilead;Janssen/Johnson & Johnson,2,1,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42640449/,2026-08-25,2026-11-20T21:21:28Z
+42642819,returned,journal_article,18,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42642819/,2026-08-28,2026-11-20T21:21:28Z
+42643336,returned,journal_article,10,1,,0,0,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42643336/,2026-08-27,2026-11-20T21:21:28Z
+42645356,returned,journal_article,11,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42645356/,2026-09-02,2026-11-20T21:21:28Z
+42645791,returned,journal_article,4,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno,2,1,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42645791/,2026-08-28,2026-11-20T21:21:28Z
+42649991,returned,journal_article,3,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42649991/,2026-08-29,2026-11-20T21:21:28Z
+42653360,returned,journal_article,6,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42653360/,2026-08-29,2026-11-20T21:21:28Z
+42660131,returned,journal_article,20,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42660131/,2026-09-02,2026-11-20T21:21:28Z
+42663433,returned,journal_article,11,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42663433/,2026-11-05,2026-11-20T21:21:28Z
+42666332,returned,journal_article,7,1,,0,0,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42666332/,2026-08-30,2026-11-20T21:21:28Z
+42666775,returned,journal_article,4,1,,0,0,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42666775/,2026-08-30,2026-11-20T21:21:28Z
+42669548,returned,journal_article,18,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42669548/,2026-11-14,2026-11-20T21:21:28Z
+42669939,returned,journal_article,30,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42669939/,2026-11-12,2026-11-20T21:21:28Z
+42671869,returned,journal_article,4,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42671869/,2026-09-17,2026-11-20T21:21:28Z
+42671910,returned,journal_article,35,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42671910/,2026-11-03,2026-11-20T21:21:28Z
+42671976,returned,journal_article,5,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,0,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42671976/,2026-10-28,2026-11-20T21:21:28Z
+42672518,returned,book,0,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42672518/,not_reported,2026-11-20T21:21:28Z
+42680810,returned,journal_article,31,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,0,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42680810/,2026-09-02,2026-11-20T21:21:28Z
+42685545,returned,journal_article,22,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42685545/,2026-09-09,2026-11-20T21:21:28Z
+42686451,returned,journal_article,13,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42686451/,2026-10-01,2026-11-20T21:21:28Z
+42687063,returned,journal_article,7,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42687063/,2026-11-05,2026-11-20T21:21:28Z
+42688613,returned,journal_article,8,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42688613/,2026-09-04,2026-11-20T21:21:28Z
+42694666,returned,journal_article,10,1,,0,0,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42694666/,2026-09-05,2026-11-20T21:21:28Z
+42699253,returned,journal_article,9,1,,0,0,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42699253/,2026-11-02,2026-11-20T21:21:28Z
+42699265,returned,journal_article,8,1,,0,0,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42699265/,2026-11-02,2026-11-20T21:21:28Z
+42704001,returned,journal_article,18,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42704001/,2026-09-07,2026-11-20T21:21:28Z
+42706171,returned,journal_article,7,1,,0,0,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42706171/,2026-09-17,2026-11-20T21:21:28Z
+42706179,returned,journal_article,5,1,,0,0,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42706179/,2026-09-17,2026-11-20T21:21:28Z
+42706182,returned,journal_article,3,1,,0,0,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42706182/,2026-09-17,2026-11-20T21:21:28Z
+42707328,returned,journal_article,13,1,,0,0,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42707328/,2026-09-09,2026-11-20T21:21:28Z
+42707812,returned,journal_article,4,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42707812/,2026-09-09,2026-11-20T21:21:28Z
+42709238,returned,journal_article,25,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Legend Biotech;bluebird bio/2seventy bio,6,0,1,1,1,Kite/Gilead,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42709238/,2026-10-19,2026-11-20T21:21:28Z
+42716341,returned,journal_article,8,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42716341/,2026-10-22,2026-11-20T21:21:28Z
+42718772,returned,journal_article,5,1,,0,0,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42718772/,2026-09-11,2026-11-20T21:21:28Z
+42720912,returned,journal_article,11,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42720912/,2026-10-26,2026-11-20T21:21:28Z
+42722392,returned,journal_article,17,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42722392/,2026-09-10,2026-11-20T21:21:28Z
+42724625,returned,journal_article,4,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42724625/,2026-09-12,2026-11-20T21:21:28Z
+42726020,returned,journal_article,4,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42726020/,2026-09-11,2026-11-20T21:21:28Z
+42731241,returned,journal_article,3,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42731241/,2026-09-12,2026-11-20T21:21:28Z
+42731913,returned,journal_article,6,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Legend Biotech;Autolus,6,0,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42731913/,2026-09-12,2026-11-20T21:21:28Z
+42745632,returned,journal_article,3,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Autolus,5,1,1,1,1,Kite/Gilead,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42745632/,2026-10-23,2026-11-20T21:21:28Z
+42746886,returned,journal_article,8,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42746886/,2026-11-16,2026-11-20T21:21:28Z
+42747070,returned,journal_article,12,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42747070/,2026-09-16,2026-11-20T21:21:28Z
+42750481,returned,journal_article,4,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42750481/,2026-09-24,2026-11-20T21:21:28Z
+42750591,returned,journal_article,8,1,,0,1,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42750591/,2026-09-24,2026-11-20T21:21:28Z
+42752612,returned,journal_article,13,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42752612/,2026-09-23,2026-11-20T21:21:28Z
+42754227,returned,journal_article,11,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42754227/,2026-10-08,2026-11-20T21:21:28Z
+42757517,returned,journal_article,3,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42757517/,2026-10-13,2026-11-20T21:21:28Z
+42757854,returned,journal_article,27,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Legend Biotech;bluebird bio/2seventy bio,6,1,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42757854/,2026-11-03,2026-11-20T21:21:28Z
+42758055,returned,journal_article,34,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42758055/,2026-09-23,2026-11-20T21:21:28Z
+42759142,returned,journal_article,65,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42759142/,2026-11-16,2026-11-20T21:21:28Z
+42759664,returned,journal_article,1,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42759664/,2026-10-15,2026-11-20T21:21:28Z
+42763309,returned,journal_article,12,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42763309/,2026-09-19,2026-11-20T21:21:28Z
+42765421,returned,journal_article,14,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42765421/,2026-09-25,2026-11-20T21:21:28Z
+42770797,returned,journal_article,1,1,Kite/Gilead,1,1,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42770797/,2026-11-12,2026-11-20T21:21:28Z
+42774885,returned,journal_article,30,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42774885/,2026-09-24,2026-11-20T21:21:28Z
+42777835,returned,journal_article,16,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42777835/,2026-10-22,2026-11-20T21:21:28Z
+42779302,returned,journal_article,27,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42779302/,2026-09-24,2026-11-20T21:21:28Z
+42779337,returned,journal_article,20,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42779337/,2026-09-24,2026-11-20T21:21:28Z
+42782760,returned,journal_article,9,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42782760/,2026-09-26,2026-11-20T21:21:28Z
+42788887,returned,journal_article,12,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42788887/,2026-10-28,2026-11-20T21:21:28Z
+42798844,returned,journal_article,5,1,,0,0,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42798844/,2026-09-28,2026-11-20T21:21:28Z
+42800585,returned,journal_article,7,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42800585/,2026-10-19,2026-11-20T21:21:28Z
+42801949,returned,journal_article,16,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42801949/,2026-10-14,2026-11-20T21:21:28Z
+42801991,returned,journal_article,34,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,0,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42801991/,2026-10-18,2026-11-20T21:21:28Z
+42803908,returned,journal_article,5,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42803908/,2026-11-05,2026-11-20T21:21:28Z
+42805064,returned,journal_article,3,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42805064/,2026-11-05,2026-11-20T21:21:28Z
+42805113,returned,journal_article,3,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42805113/,2026-10-09,2026-11-20T21:21:28Z
+42807827,returned,journal_article,10,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,0,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42807827/,2026-09-30,2026-11-20T21:21:28Z
+42808549,returned,journal_article,9,1,Kite/Gilead,1,1,0,5,1,Kite/Gilead,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42808549/,2026-10-05,2026-11-20T21:21:28Z
+42810712,returned,journal_article,16,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42810712/,2026-10-23,2026-11-20T21:21:28Z
+42812805,returned,journal_article,10,1,Novartis;Janssen/Johnson & Johnson,2,1,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42812805/,2026-10-01,2026-11-20T21:21:28Z
+42814177,returned,journal_article,7,1,,0,1,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42814177/,2026-10-10,2026-11-20T21:21:28Z
+42816140,returned,journal_article,16,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42816140/,2026-09-30,2026-11-20T21:21:28Z
+42816413,returned,journal_article,11,1,Kite/Gilead,1,1,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42816413/,2026-11-14,2026-11-20T21:21:28Z
+42816487,returned,journal_article,33,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Legend Biotech;bluebird bio/2seventy bio,6,1,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42816487/,2026-10-06,2026-11-20T21:21:28Z
+42817852,returned,journal_article,16,0,,,,,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42817852/,2026-10-01,2026-11-20T21:21:28Z
+42819140,returned,journal_article,9,1,,0,0,0,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42819140/,2026-10-02,2026-11-20T21:21:28Z
+42823506,returned,journal_article,10,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Janssen/Johnson & Johnson,3,1,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42823506/,2026-10-01,2026-11-20T21:21:28Z
+42823558,returned,journal_article,6,1,Kite/Gilead,1,0,1,0,0,,industry:04e8339c31010cac433146c9,https://pubmed.ncbi.nlm.nih.gov/42823558/,2026-10-04,2026-11-20T21:21:28Z
+42826379,returned,journal_article,15,0,,,,,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42826379/,2026-10-02,2026-11-20T21:21:29Z
+42826706,returned,journal_article,12,0,,,,,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42826706/,2026-10-02,2026-11-20T21:21:29Z
+42831097,returned,journal_article,9,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;bluebird bio/2seventy bio,4,1,1,3,1,Bristol Myers Squibb/Celgene/Juno,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42831097/,2026-10-06,2026-11-20T21:21:29Z
+42840206,returned,journal_article,11,1,,0,1,0,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42840206/,2026-10-08,2026-11-20T21:21:29Z
+42840466,returned,journal_article,14,1,Kite/Gilead;Novartis,2,1,1,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42840466/,2026-10-08,2026-11-20T21:21:29Z
+42842182,returned,journal_article,11,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,0,1,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42842182/,2026-10-07,2026-11-20T21:21:29Z
+42844780,returned,journal_article,4,0,,,,,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42844780/,2026-10-08,2026-11-20T21:21:29Z
+42847201,returned,journal_article,8,1,,0,1,1,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42847201/,2026-11-06,2026-11-20T21:21:29Z
+42847438,returned,journal_article,5,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42847438/,2026-10-10,2026-11-20T21:21:29Z
+42849369,returned,journal_article,4,1,,0,1,0,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42849369/,2026-11-05,2026-11-20T21:21:29Z
+42851179,returned,journal_article,7,1,,0,0,0,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42851179/,2026-10-17,2026-11-20T21:21:29Z
+42851188,returned,journal_article,5,1,,0,0,0,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42851188/,2026-10-17,2026-11-20T21:21:29Z
+42855222,returned,journal_article,2,0,,,,,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42855222/,2026-10-09,2026-11-20T21:21:29Z
+42858189,returned,journal_article,11,1,,0,1,0,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42858189/,2026-11-18,2026-11-20T21:21:29Z
+42859877,returned,journal_article,3,0,,,,,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42859877/,2026-10-11,2026-11-20T21:21:29Z
+42860153,returned,journal_article,4,0,,,,,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42860153/,2026-11-02,2026-11-20T21:21:29Z
+42862024,returned,journal_article,2,0,,,,,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42862024/,2026-11-03,2026-11-20T21:21:29Z
+42863677,returned,journal_article,28,0,,,,,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42863677/,2026-10-26,2026-11-20T21:21:29Z
+42864416,returned,journal_article,18,1,Kite/Gilead;Janssen/Johnson & Johnson,2,1,1,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42864416/,2026-10-12,2026-11-20T21:21:29Z
+42869018,returned,journal_article,20,1,,0,0,1,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42869018/,2026-10-13,2026-11-20T21:21:29Z
+42872344,returned,journal_article,10,0,,,,,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42872344/,2026-10-24,2026-11-20T21:21:29Z
+42875607,returned,journal_article,9,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,0,1,4,1,Bristol Myers Squibb/Celgene/Juno,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42875607/,2026-10-14,2026-11-20T21:21:29Z
+42876292,returned,journal_article,20,0,,,,,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42876292/,2026-10-15,2026-11-20T21:21:29Z
+42885507,returned,journal_article,8,0,,,,,1,1,Kite/Gilead,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42885507/,2026-10-16,2026-11-20T21:21:29Z
+42889281,returned,journal_article,6,1,,0,1,0,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42889281/,2026-10-19,2026-11-20T21:21:29Z
+42889486,returned,journal_article,9,1,,0,0,0,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42889486/,2026-10-19,2026-11-20T21:21:29Z
+42896405,returned,journal_article,13,1,,0,0,0,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42896405/,2026-10-26,2026-11-20T21:21:29Z
+42896626,returned,journal_article,14,0,,,,,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42896626/,2026-11-05,2026-11-20T21:21:29Z
+42897159,returned,journal_article,26,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42897159/,2026-11-02,2026-11-20T21:21:29Z
+42898331,returned,journal_article,12,1,,0,1,0,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42898331/,2026-10-22,2026-11-20T21:21:29Z
+42898883,returned,journal_article,7,1,,0,0,0,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42898883/,2026-11-16,2026-11-20T21:21:29Z
+42903357,returned,journal_article,18,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Autolus,5,0,1,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42903357/,2026-10-23,2026-11-20T21:21:29Z
+42904142,returned,journal_article,6,1,,0,1,0,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42904142/,2026-10-22,2026-11-20T21:21:29Z
+42906410,returned,journal_article,15,1,,0,0,0,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42906410/,2026-10-22,2026-11-20T21:21:29Z
+42906792,returned,journal_article,14,0,,,,,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42906792/,2026-11-14,2026-11-20T21:21:29Z
+42906902,returned,journal_article,10,0,,,,,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42906902/,2026-10-22,2026-11-20T21:21:29Z
+42908725,returned,journal_article,1,1,,0,0,0,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42908725/,2026-10-24,2026-11-20T21:21:29Z
+42909844,returned,journal_article,6,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno,2,0,1,2,1,Bristol Myers Squibb/Celgene/Juno,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42909844/,2026-10-23,2026-11-20T21:21:29Z
+42913488,returned,journal_article,25,0,,,,,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42913488/,2026-10-28,2026-11-20T21:21:29Z
+42913791,returned,journal_article,12,0,,,,,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42913791/,2026-11-16,2026-11-20T21:21:29Z
+42919964,returned,journal_article,18,1,Kite/Gilead,1,0,1,16,1,Kite/Gilead,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42919964/,2026-10-23,2026-11-20T21:21:29Z
+42930590,returned,journal_article,7,1,,0,1,0,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42930590/,2026-10-28,2026-11-20T21:21:29Z
+42931850,returned,journal_article,14,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42931850/,2026-10-29,2026-11-20T21:21:29Z
+42933440,returned,journal_article,31,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Autolus,5,1,1,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42933440/,2026-10-27,2026-11-20T21:21:29Z
+42938902,returned,journal_article,6,1,,0,1,0,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42938902/,2026-10-28,2026-11-20T21:21:29Z
+42938906,returned,journal_article,11,1,,0,1,0,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42938906/,2026-10-28,2026-11-20T21:21:29Z
+42938923,returned,journal_article,2,1,,0,1,0,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42938923/,2026-10-28,2026-11-20T21:21:29Z
+42942996,returned,journal_article,5,1,,0,0,0,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42942996/,2026-10-28,2026-11-20T21:21:29Z
+42945698,returned,journal_article,11,1,,0,1,0,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42945698/,2026-10-27,2026-11-20T21:21:29Z
+42946679,returned,journal_article,1,0,,,,,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42946679/,2026-10-27,2026-11-20T21:21:29Z
+42948385,returned,journal_article,4,1,,0,1,0,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42948385/,2026-10-29,2026-11-20T21:21:29Z
+42950083,returned,journal_article,17,0,,,,,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42950083/,2026-10-28,2026-11-20T21:21:29Z
+42950111,returned,journal_article,10,0,,,,,4,1,Bristol Myers Squibb/Celgene/Juno,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42950111/,2026-10-28,2026-11-20T21:21:29Z
+42950247,returned,journal_article,11,0,,,,,3,1,Bristol Myers Squibb/Celgene/Juno,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42950247/,2026-10-28,2026-11-20T21:21:29Z
+42951635,returned,journal_article,1,0,,,,,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42951635/,2026-10-28,2026-11-20T21:21:29Z
+42951636,returned,journal_article,1,0,,,,,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42951636/,2026-10-28,2026-11-20T21:21:29Z
+42955341,returned,journal_article,7,1,,0,1,0,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42955341/,2026-11-06,2026-11-20T21:21:29Z
+42955527,returned,journal_article,2,1,,0,1,0,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42955527/,2026-11-01,2026-11-20T21:21:29Z
+42957590,returned,journal_article,4,0,,,,,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42957590/,2026-10-29,2026-11-20T21:21:29Z
+42957647,returned,journal_article,16,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;bluebird bio/2seventy bio,5,1,1,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42957647/,2026-11-01,2026-11-20T21:21:29Z
+42959460,returned,journal_article,22,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,0,1,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42959460/,2026-10-31,2026-11-20T21:21:29Z
+42962270,returned,journal_article,35,0,,,,,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42962270/,2026-10-30,2026-11-20T21:21:29Z
+42967598,returned,journal_article,14,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Autolus,5,0,1,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42967598/,2026-11-03,2026-11-20T21:21:29Z
+42967966,returned,journal_article,7,1,,0,1,0,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42967966/,2026-11-06,2026-11-20T21:21:29Z
+42968286,returned,journal_article,9,0,,,,,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42968286/,2026-11-01,2026-11-20T21:21:29Z
+42969556,returned,journal_article,11,1,,0,0,0,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42969556/,2026-11-05,2026-11-20T21:21:29Z
+42979173,returned,journal_article,4,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42979173/,2026-11-05,2026-11-20T21:21:29Z
+42979424,returned,journal_article,9,1,,0,1,0,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42979424/,2026-11-05,2026-11-20T21:21:29Z
+42983026,returned,journal_article,2,0,,,,,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42983026/,2026-11-04,2026-11-20T21:21:29Z
+42985785,returned,journal_article,17,0,,,,,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42985785/,2026-11-05,2026-11-20T21:21:29Z
+42987486,returned,journal_article,11,1,,0,1,0,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42987486/,2026-11-05,2026-11-20T21:21:29Z
+42995238,returned,journal_article,14,1,,0,1,0,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42995238/,2026-11-06,2026-11-20T21:21:29Z
+42995488,returned,journal_article,10,0,,,,,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42995488/,2026-11-07,2026-11-20T21:21:29Z
+42996212,returned,journal_article,9,1,,0,0,0,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/42996212/,2026-11-08,2026-11-20T21:21:29Z
+43000021,returned,journal_article,9,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/43000021/,2026-11-08,2026-11-20T21:21:29Z
+43003888,returned,journal_article,23,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,0,1,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/43003888/,2026-11-09,2026-11-20T21:21:29Z
+43007455,returned,journal_article,5,1,,0,1,0,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/43007455/,2026-11-16,2026-11-20T21:21:29Z
+43007726,returned,journal_article,6,0,,,,,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/43007726/,2026-11-10,2026-11-20T21:21:29Z
+43009022,returned,journal_article,9,1,,0,0,0,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/43009022/,2026-11-10,2026-11-20T21:21:29Z
+43009990,returned,journal_article,10,1,,0,1,0,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/43009990/,2026-11-12,2026-11-20T21:21:29Z
+43014043,returned,journal_article,11,1,,0,1,0,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/43014043/,2026-11-11,2026-11-20T21:21:29Z
+43016691,returned,journal_article,8,1,,0,0,0,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/43016691/,2026-11-12,2026-11-20T21:21:29Z
+43019500,returned,journal_article,25,0,,,,,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/43019500/,2026-11-12,2026-11-20T21:21:29Z
+43020058,returned,journal_article,22,1,,0,0,1,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/43020058/,2026-11-12,2026-11-20T21:21:29Z
+43026080,returned,journal_article,6,1,,0,1,0,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/43026080/,2026-11-13,2026-11-20T21:21:29Z
+43026256,returned,journal_article,34,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,0,1,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/43026256/,2026-11-13,2026-11-20T21:21:29Z
+43026848,returned,journal_article,7,1,,0,1,0,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/43026848/,2026-11-14,2026-11-20T21:21:29Z
+43027836,returned,journal_article,4,1,,0,1,0,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/43027836/,2026-11-14,2026-11-20T21:21:29Z
+43033914,returned,journal_article,8,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Janssen/Johnson & Johnson,3,1,1,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/43033914/,2026-11-14,2026-11-20T21:21:29Z
+43036390,returned,journal_article,18,1,,0,1,0,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/43036390/,2026-11-16,2026-11-20T21:21:29Z
+43036775,returned,journal_article,22,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;bluebird bio/2seventy bio,5,1,1,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/43036775/,2026-11-16,2026-11-20T21:21:29Z
+43040076,returned,journal_article,13,1,,0,1,0,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/43040076/,2026-11-18,2026-11-20T21:21:29Z
+43051164,returned,journal_article,8,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Autolus,5,0,1,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/43051164/,2026-11-18,2026-11-20T21:21:29Z
+43053701,returned,journal_article,40,0,,,,,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/43053701/,2026-11-19,2026-11-20T21:21:29Z
+43053709,returned,journal_article,28,0,,,,,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/43053709/,2026-11-19,2026-11-20T21:21:29Z
+43055855,returned,journal_article,5,1,,0,1,0,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/43055855/,2026-11-19,2026-11-20T21:21:29Z
+43057424,returned,journal_article,14,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson,4,1,1,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/43057424/,2026-11-19,2026-11-20T21:21:29Z
+43058005,returned,journal_article,22,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno,2,0,1,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/43058005/,2026-11-19,2026-11-20T21:21:29Z
+43058221,returned,journal_article,37,1,Kite/Gilead;Bristol Myers Squibb/Celgene/Juno;Novartis;Janssen/Johnson & Johnson;Legend Biotech;bluebird bio/2seventy bio,6,1,1,0,0,,industry:e4422a5cce33586e70211c9c,https://pubmed.ncbi.nlm.nih.gov/43058221/,2026-11-19,2026-11-20T21:21:29Z

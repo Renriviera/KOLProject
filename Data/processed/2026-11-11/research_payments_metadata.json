@@ -1,0 +1,234 @@
+{
+  "built_at_utc": "2026-11-12T03:05:11Z",
+  "collection_snapshot_date": "2026-11-11",
+  "feature_version": "1.0.0",
+  "source": "CMS Open Payments Research Payment detail files",
+  "source_release_date": "2026-06-30",
+  "program_years": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "cohort_path": "Data/processed/2026-10-09/hcps.csv",
+  "cohort_sha256": "ef8849bf974222a998980c5c2ab37dfdcfb7e91f7b86f3d2aeedd1b2eefbe2b8",
+  "match_rule": "Cohort NPI equals principal_investigator_{1..5}_npi or covered_recipient_npi; exact string match.",
+  "archives": [
+    {
+      "program_year": 2019,
+      "source_url": "https://download.cms.gov/openpayments/PGYR2019_P06302026_06032026.zip",
+      "retrieved_at_utc": "2026-11-12T03:01:33Z",
+      "http_last_modified": "Thu, 04 Jun 2026 02:39:49 GMT",
+      "http_etag": "\"b2030304e3717ff1f3ec2a5c1bd1212e:1780582405.132854\"",
+      "sha256": "454aaf641a291e3f193813eec818ccda138b51f8b088da356f65477c26df94fd",
+      "bytes": 794934027
+    },
+    {
+      "program_year": 2020,
+      "source_url": "https://download.cms.gov/openpayments/PGYR2020_P06302026_06032026.zip",
+      "retrieved_at_utc": "2026-11-12T03:01:20Z",
+      "http_last_modified": "Thu, 04 Jun 2026 02:30:46 GMT",
+      "http_etag": "\"fa2ca95d38d37517a30b048bf95ff258:1780582455.978966\"",
+      "sha256": "f6392d4edf1c37abbdcf3a8b591b5ca4feac1761f89f5c94227a66a7df5122b1",
+      "bytes": 460285436
+    },
+    {
+      "program_year": 2021,
+      "source_url": "https://download.cms.gov/openpayments/PGYR2021_P06302026_06032026.zip",
+      "retrieved_at_utc": "2026-11-12T03:01:50Z",
+      "http_last_modified": "Thu, 04 Jun 2026 02:40:47 GMT",
+      "http_etag": "\"3d9b1c9008f4f1e226a11139faf2b90b:1780582328.987507\"",
+      "sha256": "831d2864534454e22493ef820fa1729f5465d8be58b2deb112d4576255b67308",
+      "bytes": 865578764
+    },
+    {
+      "program_year": 2022,
+      "source_url": "https://download.cms.gov/openpayments/PGYR2022_P06302026_06032026.zip",
+      "retrieved_at_utc": "2026-11-12T03:01:53Z",
+      "http_last_modified": "Thu, 04 Jun 2026 02:44:27 GMT",
+      "http_etag": "\"a6c9828c151ea00f3791a9625fd104ee:1780582237.526952\"",
+      "sha256": "1eedaf2615f19ef0ef5d420951ca0694e53502082a9824e28e461b9066ffcecc",
+      "bytes": 993075127
+    },
+    {
+      "program_year": 2023,
+      "source_url": "https://download.cms.gov/openpayments/PGYR2023_P06302026_06032026.zip",
+      "retrieved_at_utc": "2026-11-12T03:02:42Z",
+      "http_last_modified": "Thu, 04 Jun 2026 03:06:51 GMT",
+      "http_etag": "\"cfbb50c57139def143cf24f8a7f75f95:1780582145.905823\"",
+      "sha256": "868934ce3deeafcd0a1e533a6bd7b0ad938d6aef8f802b1bb04c4899a51e50e7",
+      "bytes": 1108145853
+    },
+    {
+      "program_year": 2024,
+      "source_url": "https://download.cms.gov/openpayments/PGYR2024_P06302026_06032026.zip",
+      "retrieved_at_utc": "2026-11-12T03:02:30Z",
+      "http_last_modified": "Thu, 04 Jun 2026 03:08:26 GMT",
+      "http_etag": "\"fb61d494bdd2699bbdb2189df5492a0b:1780582042.617736\"",
+      "sha256": "6d73c39493ef70ef5655921526cb9f9888101b7543c0d9d807202a9511a7dbd5",
+      "bytes": 1146832771
+    },
+    {
+      "program_year": 2025,
+      "source_url": "https://download.cms.gov/openpayments/PGYR2025_P06302026_06032026.zip",
+      "retrieved_at_utc": "2026-11-12T03:02:21Z",
+      "http_last_modified": "Thu, 04 Jun 2026 03:09:46 GMT",
+      "http_etag": "\"3542f93a6d15e6907e1831d6008bf778:1780581730.706959\"",
+      "sha256": "03e143773654b26380c240f4111ed69b7834d4cbc7c6f4e29a22c76fd701f4de",
+      "bytes": 1204513778
+    }
+  ],
+  "datastore_dataset_ids": {
+    "2019": "713a6016-1930-4a0c-b7c2-3e3de4f244c5",
+    "2020": "9c248e7e-7c7f-478b-ab84-ce0919d72c1c",
+    "2021": "ce1d28dd-0094-5060-a036-580329439600",
+    "2022": "fdc3c773-018a-412c-8a81-d7b8a13a037b",
+    "2023": "ec9521bf-9d97-4603-814c-f4132d34bc4f",
+    "2024": "2f15cb85-8887-4dcc-a318-1f8ec1d815b3",
+    "2025": "f0d1de67-6852-4093-a036-c9328c256a05"
+  },
+  "scans": [
+    {
+      "program_year": 2019,
+      "member": "OP_DTL_RSRCH_PGYR2019_P06302026_06032026.csv",
+      "member_bytes": 762959011,
+      "member_crc32": "c96eb712",
+      "columns": 252,
+      "rows_scanned": 807295,
+      "rows_kept": 8815,
+      "pi_entries": 759737,
+      "pi_entries_without_npi": 269,
+      "rows_sha256": "fb6e4e981aba83a33864f2a500599ea46d1614bb33551439ddf38a8c197d2a4d"
+    },
+    {
+      "program_year": 2020,
+      "member": "OP_DTL_RSRCH_PGYR2020_P06302026_06032026.csv",
+      "member_bytes": 723157559,
+      "member_crc32": "01e45dac",
+      "columns": 252,
+      "rows_scanned": 760295,
+      "rows_kept": 9349,
+      "pi_entries": 725140,
+      "pi_entries_without_npi": 177,
+      "rows_sha256": "60022fd63fbbff42d4c679cbf448b3ce1ba23478dcf2c8c38222829f2557ed0a"
+    },
+    {
+      "program_year": 2021,
+      "member": "OP_DTL_RSRCH_PGYR2021_P06302026_06032026.csv",
+      "member_bytes": 871858558,
+      "member_crc32": "06bac053",
+      "columns": 252,
+      "rows_scanned": 894317,
+      "rows_kept": 9022,
+      "pi_entries": 1128107,
+      "pi_entries_without_npi": 341,
+      "rows_sha256": "113ffbd94f6582830708b2a5673d16d201c6847e39c702a51009d3e1fbb79fd9"
+    },
+    {
+      "program_year": 2022,
+      "member": "OP_DTL_RSRCH_PGYR2022_P06302026_06032026.csv",
+      "member_bytes": 956306630,
+      "member_crc32": "2898edfe",
+      "columns": 252,
+      "rows_scanned": 1011616,
+      "rows_kept": 9416,
+      "pi_entries": 985419,
+      "pi_entries_without_npi": 134,
+      "rows_sha256": "b60509491d5b86a99dfcf7ac95f688e756ee7cac8da74d2c521a3eb676dc902b"
+    },
+    {
+      "program_year": 2023,
+      "member": "OP_DTL_RSRCH_PGYR2023_P06302026_06032026.csv",
+      "member_bytes": 1046409521,
+      "member_crc32": "1f047068",
+      "columns": 252,
+      "rows_scanned": 1092474,
+      "rows_kept": 11758,
+      "pi_entries": 1059916,
+      "pi_entries_without_npi": 109,
+      "rows_sha256": "fdd37de44cfc147cce0e1df1d6f863462e148ad76e0bfb14efd6c3c019f9a766"
+    },
+    {
+      "program_year": 2024,
+      "member": "OP_DTL_RSRCH_PGYR2024_P06302026_06032026.csv",
+      "member_bytes": 787357633,
+      "member_crc32": "65bd7df7",
+      "columns": 252,
+      "rows_scanned": 817215,
+      "rows_kept": 12932,
+      "pi_entries": 785518,
+      "pi_entries_without_npi": 49,
+      "rows_sha256": "b2354d1f66767fd28bc315b0a922f86f411da68e4b0cf51750ea1e8322357907"
+    },
+    {
+      "program_year": 2025,
+      "member": "OP_DTL_RSRCH_PGYR2025_P06302026_06032026.csv",
+      "member_bytes": 897481081,
+      "member_crc32": "eff5025e",
+      "columns": 252,
+      "rows_scanned": 931959,
+      "rows_kept": 12719,
+      "pi_entries": 901802,
+      "pi_entries_without_npi": 18,
+      "rows_sha256": "ba3bf6ca761159477029e4be89463c2c10e971dcef8547b17c2ebfb221079288"
+    }
+  ],
+  "tables": {
+    "research_payments_2019_2025": 74094,
+    "hcp_research_payment_features": 500
+  },
+  "distinct_records": 74011,
+  "distinct_record_usd": 1623508031.62,
+  "hcps_with_records": 420,
+  "rows_by_program_year": {
+    "2019": 8820,
+    "2020": 9362,
+    "2021": 9044,
+    "2022": 9441,
+    "2023": 11773,
+    "2024": 12932,
+    "2025": 12722
+  },
+  "records_by_recipient_type": {
+    "Non-covered Recipient Entity": 41095,
+    "Covered Recipient Teaching Hospital": 30771,
+    "Covered Recipient Physician": 2144,
+    "Non-covered Recipient Individual": 1
+  },
+  "cart": {
+    "distinct_records": 11735,
+    "distinct_record_usd": 319111325.21,
+    "hcps_with_records": 247,
+    "records_by_product": {
+      "YESCARTA": 6970,
+      "TECARTUS": 2033,
+      "CARVYKTI": 1023,
+      "BREYANZI": 931,
+      "KYMRIAH": 725,
+      "ABECMA": 227,
+      "AUCATZYL": 79
+    },
+    "product_patterns": {
+      "YESCARTA": "yescarta|axicabtagene|axi[- ]?cel|kte[- ]?c19",
+      "TECARTUS": "tecartus|brexucabtagene|brexu[- ]?cel|kte[- ]?x19",
+      "KYMRIAH": "kymriah|tisagenlecleucel|tisa[- ]?cel|ctl[- ]?019",
+      "BREYANZI": "breyanzi|lisocabtagene|liso[- ]?cel|jcar[- ]?017",
+      "ABECMA": "abecma|idecabtagene|ide[- ]?cel|bb[- ]?2121",
+      "CARVYKTI": "carvykti|ciltacabtagene|cilta[- ]?cel|jnj[- ]?(6828)?4528|lcar[- ]?b38m",
+      "AUCATZYL": "aucatzyl|obecabtagene|obe[- ]?cel|auto1\\b"
+    },
+    "text_pattern": "chimeric antigen receptor|\\bcar[- ]?t\\b|\\bcart\\b|\\bcar t[- ]cell"
+  },
+  "limitations": [
+    "Research payments are transfers of value reported by manufacturers for research on which the HCP is a named principal investigator; most are paid to institutions, not to the physician.",
+    "amount_usd is the whole record. It is repeated on every HCP row of a multi-investigator record and must not be summed across HCPs or read as personal income.",
+    "CMS allows publication of research payments to be delayed up to four years for products in development, so recent program years are a floor and zero rows is not evidence of no research relationship.",
+    "Records naming an investigator without an NPI cannot be matched; fewer than 0.05% of investigator entries lack an NPI in each scanned year (counts under scans).",
+    "cart_product_mentioned reads the five product-name slots; cart_text_match is a text heuristic over study name and research context. Neither confirms the trial intervention.",
+    "Open Payments does not observe Medical Science Liaison contact. These rows evidence a sponsor-investigator relationship, not scientific-exchange visits.",
+    "The source is the 2026-06-30 publication; CMS revises records at each refresh."
+  ]
+}

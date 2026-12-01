@@ -1,0 +1,3821 @@
+{
+  "built_at_utc": "2026-11-20T22:15:16Z",
+  "collection_snapshot_date": "2026-11-20",
+  "purpose": "Extends the four dataset categories of the project. No entry repeats one published in an earlier snapshot; each module records what it dropped under \"dedup\".",
+  "earlier_snapshots_unchanged": true,
+  "universe": {
+    "path": "Data/processed/2026-10-24/hcp_divisions.csv",
+    "label_version": "1.0.0",
+    "division_groups": {
+      "core": "core",
+      "affiliate_A": "affiliates",
+      "affiliate_B": "affiliates",
+      "affiliate_C": "affiliates",
+      "center_affiliate_unlinked": "affiliates",
+      "referring_proxy": "referring",
+      "hemonc_other": "other"
+    }
+  },
+  "tables": {
+    "universe_authorships": {
+      "module": "publications",
+      "category": "Publication history and co-authorship",
+      "rows": 855,
+      "key": [
+        "npi",
+        "pmid"
+      ],
+      "columns": 23,
+      "provenance_columns": [
+        "source_id",
+        "metadata_retrieved_on",
+        "retrieved_at_utc"
+      ]
+    },
+    "universe_coauthor_edges": {
+      "module": "publications",
+      "category": "Publication history and co-authorship",
+      "rows": 4818,
+      "key": [
+        "npi_a",
+        "npi_b"
+      ],
+      "columns": 14,
+      "provenance_columns": [
+        "source_id",
+        "evidence_metadata_last_observed_on",
+        "computed_at_utc"
+      ]
+    },
+    "new_publications": {
+      "module": "publications",
+      "category": "Publication history and co-authorship",
+      "rows": 699,
+      "key": [
+        "pmid"
+      ],
+      "columns": 20,
+      "provenance_columns": [
+        "source_id",
+        "source_release",
+        "retrieved_at_utc"
+      ]
+    },
+    "new_authorships": {
+      "module": "publications",
+      "category": "Publication history and co-authorship",
+      "rows": 1138,
+      "key": [
+        "npi",
+        "pmid"
+      ],
+      "columns": 24,
+      "provenance_columns": [
+        "source_id",
+        "metadata_retrieved_on",
+        "retrieved_at_utc"
+      ]
+    },
+    "new_paper_coauthor_edges": {
+      "module": "publications",
+      "category": "Publication history and co-authorship",
+      "rows": 5466,
+      "key": [
+        "npi_a",
+        "npi_b"
+      ],
+      "columns": 15,
+      "provenance_columns": [
+        "source_id",
+        "evidence_metadata_last_observed_on",
+        "computed_at_utc"
+      ]
+    },
+    "corpus_citation_edges": {
+      "module": "publications",
+      "category": "Publication history and co-authorship",
+      "rows": 34776,
+      "key": [
+        "citing_pmid",
+        "cited_pmid"
+      ],
+      "columns": 10,
+      "provenance_columns": [
+        "source_id",
+        "source_release",
+        "retrieved_at_utc"
+      ]
+    },
+    "hcp_citation_links": {
+      "module": "publications",
+      "category": "Publication history and co-authorship",
+      "rows": 123557,
+      "key": [
+        "citing_npi",
+        "cited_npi"
+      ],
+      "columns": 10,
+      "provenance_columns": [
+        "source_id",
+        "source_release",
+        "computed_at_utc"
+      ]
+    },
+    "publication_citation_counts_2026_11_20": {
+      "module": "publications",
+      "category": "Publication history and co-authorship",
+      "rows": 4062,
+      "key": [
+        "pmid"
+      ],
+      "columns": 12,
+      "provenance_columns": [
+        "source_id",
+        "source_release",
+        "retrieved_at_utc"
+      ]
+    },
+    "hcp_universe_publication_features": {
+      "module": "publications",
+      "category": "Publication history and co-authorship",
+      "rows": 17510,
+      "key": [
+        "npi"
+      ],
+      "columns": 20,
+      "provenance_columns": [
+        "source_id",
+        "source_release",
+        "computed_at_utc"
+      ]
+    },
+    "coauthor_pairs_by_year": {
+      "module": "publications",
+      "category": "Publication history and co-authorship",
+      "rows": 27018,
+      "key": [
+        "npi_a",
+        "npi_b",
+        "publication_year"
+      ],
+      "columns": 10,
+      "provenance_columns": [
+        "source_id",
+        "source_release",
+        "computed_at_utc"
+      ]
+    },
+    "hcp_publications_by_year": {
+      "module": "publications",
+      "category": "Publication history and co-authorship",
+      "rows": 3167,
+      "key": [
+        "npi",
+        "publication_year"
+      ],
+      "columns": 13,
+      "provenance_columns": [
+        "source_id",
+        "source_release",
+        "computed_at_utc"
+      ]
+    },
+    "network_summary_by_year": {
+      "module": "publications",
+      "category": "Publication history and co-authorship",
+      "rows": 10,
+      "key": [
+        "publication_year"
+      ],
+      "columns": 23,
+      "provenance_columns": [
+        "source_id",
+        "source_release",
+        "computed_at_utc"
+      ]
+    },
+    "hcp_medicare_partb_treatment_markers_2017_2023": {
+      "module": "payer",
+      "category": "Payer payments and claims",
+      "rows": 70456,
+      "key": [
+        "npi",
+        "service_year",
+        "hcpcs_code",
+        "place_of_service"
+      ],
+      "columns": 16,
+      "provenance_columns": [
+        "source_dataset_version_id",
+        "source_release",
+        "retrieved_at_utc"
+      ]
+    },
+    "hcp_medicare_partd_lymphoma_orals_2017_2023": {
+      "module": "payer",
+      "category": "Payer payments and claims",
+      "rows": 87077,
+      "key": [
+        "npi",
+        "service_year",
+        "generic_name",
+        "brand_name"
+      ],
+      "columns": 15,
+      "provenance_columns": [
+        "source_dataset_version_id",
+        "source_release",
+        "retrieved_at_utc"
+      ]
+    },
+    "cart_product_program_spending_by_year": {
+      "module": "payer",
+      "category": "Payer payments and claims",
+      "rows": 70,
+      "key": [
+        "brand_name",
+        "program",
+        "calendar_year"
+      ],
+      "columns": 14,
+      "provenance_columns": [
+        "source_dataset_version_id",
+        "source_release",
+        "retrieved_at_utc"
+      ]
+    },
+    "state_cart_hospital_stays_by_payer": {
+      "module": "payer",
+      "category": "Payer payments and claims",
+      "rows": 236,
+      "key": [
+        "ccn",
+        "year",
+        "source",
+        "payer_group"
+      ],
+      "columns": 14,
+      "provenance_columns": [
+        "source",
+        "source_release",
+        "retrieved_at_utc"
+      ]
+    },
+    "state_medicare_cart_administration_by_year": {
+      "module": "payer",
+      "category": "Payer payments and claims",
+      "rows": 56,
+      "key": [
+        "geography_code",
+        "service_year",
+        "hcpcs_code",
+        "place_of_service"
+      ],
+      "columns": 15,
+      "provenance_columns": [
+        "source_dataset_version_id",
+        "source_release",
+        "retrieved_at_utc"
+      ]
+    },
+    "lymphoma_product_code_validity": {
+      "module": "payer",
+      "category": "Payer payments and claims",
+      "rows": 168,
+      "key": [
+        "hcpcs_code",
+        "service_year"
+      ],
+      "columns": 13,
+      "provenance_columns": [
+        "source_dataset_version_id",
+        "source_release",
+        "retrieved_at_utc"
+      ]
+    },
+    "hcp_medicare_partb_payments_by_year_2017_2018": {
+      "module": "payer",
+      "category": "Payer payments and claims",
+      "rows": 35020,
+      "key": [
+        "npi",
+        "service_year"
+      ],
+      "columns": 15,
+      "provenance_columns": [
+        "source_dataset_version_id",
+        "source_release",
+        "retrieved_at_utc"
+      ]
+    },
+    "universe_ownership_interests_2019_2025": {
+      "module": "industry",
+      "category": "Industry payments and disclosed ties",
+      "rows": 606,
+      "key": [
+        "record_id"
+      ],
+      "columns": 19,
+      "provenance_columns": [
+        "source_file",
+        "source_release_date",
+        "retrieved_at_utc"
+      ]
+    },
+    "hcp_universe_ownership_features": {
+      "module": "industry",
+      "category": "Industry payments and disclosed ties",
+      "rows": 17510,
+      "key": [
+        "npi"
+      ],
+      "columns": 15,
+      "provenance_columns": [
+        "program_years_scanned",
+        "source_release_date"
+      ]
+    },
+    "universe_cart_research_payments_2019_2025": {
+      "module": "industry",
+      "category": "Industry payments and disclosed ties",
+      "rows": 8023,
+      "key": [
+        "npi",
+        "record_id"
+      ],
+      "columns": 29,
+      "provenance_columns": [
+        "source_file",
+        "source_release_date",
+        "retrieved_at_utc"
+      ]
+    },
+    "publication_industry_disclosures": {
+      "module": "industry",
+      "category": "Industry payments and disclosed ties",
+      "rows": 3363,
+      "key": [
+        "pmid"
+      ],
+      "columns": 16,
+      "provenance_columns": [
+        "source_id",
+        "pubmed_date_revised",
+        "retrieved_at_utc"
+      ]
+    },
+    "core_author_publication_industry_ties": {
+      "module": "industry",
+      "category": "Industry payments and disclosed ties",
+      "rows": 4991,
+      "key": [
+        "npi",
+        "pmid"
+      ],
+      "columns": 12,
+      "provenance_columns": [
+        "source_id",
+        "pubmed_date_revised",
+        "retrieved_at_utc"
+      ]
+    },
+    "core_hcp_industry_ties_summary": {
+      "module": "industry",
+      "category": "Industry payments and disclosed ties",
+      "rows": 500,
+      "key": [
+        "npi"
+      ],
+      "columns": 19,
+      "provenance_columns": [
+        "inputs",
+        "source_release_date",
+        "retrieved_at_utc"
+      ]
+    },
+    "hcp_universe_cart_general_payments_by_year": {
+      "module": "industry",
+      "category": "Industry payments and disclosed ties",
+      "rows": 39781,
+      "key": [
+        "npi",
+        "program_year"
+      ],
+      "columns": 23,
+      "provenance_columns": [
+        "source_file",
+        "source_release_date",
+        "retrieved_at_utc"
+      ]
+    },
+    "cart_general_payments_by_division_year": {
+      "module": "industry",
+      "category": "Industry payments and disclosed ties",
+      "rows": 28,
+      "key": [
+        "division_group",
+        "program_year"
+      ],
+      "columns": 14,
+      "provenance_columns": [
+        "source_table",
+        "source_release_date",
+        "retrieved_at_utc"
+      ]
+    },
+    "core_hcp_disclosed_ties_by_year": {
+      "module": "industry",
+      "category": "Industry payments and disclosed ties",
+      "rows": 1996,
+      "key": [
+        "npi",
+        "publication_year"
+      ],
+      "columns": 16,
+      "provenance_columns": [
+        "inputs",
+        "source_release_date",
+        "retrieved_at_utc"
+      ]
+    },
+    "new_publication_industry_disclosures": {
+      "module": "industry",
+      "category": "Industry payments and disclosed ties",
+      "rows": 699,
+      "key": [
+        "pmid"
+      ],
+      "columns": 16,
+      "provenance_columns": [
+        "source_id",
+        "pubmed_date_revised",
+        "retrieved_at_utc"
+      ]
+    },
+    "universe_author_publication_industry_ties": {
+      "module": "industry",
+      "category": "Industry payments and disclosed ties",
+      "rows": 1993,
+      "key": [
+        "npi",
+        "pmid"
+      ],
+      "columns": 14,
+      "provenance_columns": [
+        "source_id",
+        "pubmed_date_revised",
+        "retrieved_at_utc"
+      ]
+    },
+    "universe_hcp_industry_ties_summary": {
+      "module": "industry",
+      "category": "Industry payments and disclosed ties",
+      "rows": 618,
+      "key": [
+        "npi"
+      ],
+      "columns": 19,
+      "provenance_columns": [
+        "inputs",
+        "source_release_date",
+        "retrieved_at_utc"
+      ]
+    },
+    "core_hcp_new_paper_ties": {
+      "module": "industry",
+      "category": "Industry payments and disclosed ties",
+      "rows": 292,
+      "key": [
+        "npi"
+      ],
+      "columns": 11,
+      "provenance_columns": [
+        "inputs",
+        "source_release_date",
+        "retrieved_at_utc"
+      ]
+    },
+    "hcp_universe_cart_research_by_year": {
+      "module": "industry",
+      "category": "Industry payments and disclosed ties",
+      "rows": 4732,
+      "key": [
+        "npi",
+        "program_year"
+      ],
+      "columns": 20,
+      "provenance_columns": [
+        "source_table",
+        "source_release_date",
+        "retrieved_at_utc"
+      ]
+    },
+    "cart_research_by_division_year": {
+      "module": "industry",
+      "category": "Industry payments and disclosed ties",
+      "rows": 28,
+      "key": [
+        "division_group",
+        "program_year"
+      ],
+      "columns": 10,
+      "provenance_columns": [
+        "source_table",
+        "source_release_date",
+        "retrieved_at_utc"
+      ]
+    },
+    "shared_patient_npi_center_flows_2017_2022": {
+      "module": "referral",
+      "category": "Referral and patient-flow data",
+      "rows": 147226,
+      "key": [
+        "npi",
+        "ccn",
+        "year"
+      ],
+      "columns": 11,
+      "provenance_columns": [
+        "source",
+        "source_sha256_prefix",
+        "source_ingested_at_utc"
+      ]
+    },
+    "shared_patient_npi_longitudinal_2017_2022": {
+      "module": "referral",
+      "category": "Referral and patient-flow data",
+      "rows": 17510,
+      "key": [
+        "npi"
+      ],
+      "columns": 16,
+      "provenance_columns": [
+        "source",
+        "source_sha256_prefix",
+        "source_ingested_at_utc"
+      ]
+    },
+    "shared_patient_npi_link_changes_2017_2022": {
+      "module": "referral",
+      "category": "Referral and patient-flow data",
+      "rows": 70700,
+      "key": [
+        "npi",
+        "year"
+      ],
+      "columns": 10,
+      "provenance_columns": [
+        "source",
+        "source_sha256_prefix",
+        "source_ingested_at_utc"
+      ]
+    },
+    "shared_patient_center_referrer_base_2017_2022": {
+      "module": "referral",
+      "category": "Referral and patient-flow data",
+      "rows": 1038,
+      "key": [
+        "ccn",
+        "year"
+      ],
+      "columns": 18,
+      "provenance_columns": [
+        "source",
+        "source_sha256_prefix",
+        "source_ingested_at_utc"
+      ]
+    },
+    "shared_patient_npi_center_baseline_2009_2015": {
+      "module": "referral",
+      "category": "Referral and patient-flow data",
+      "rows": 133617,
+      "key": [
+        "npi",
+        "ccn",
+        "year"
+      ],
+      "columns": 12,
+      "provenance_columns": [
+        "source",
+        "source_sha256_prefix",
+        "source_retrieved_at_utc"
+      ]
+    },
+    "shared_patient_division_group_flows_2017_2022": {
+      "module": "referral",
+      "category": "Referral and patient-flow data",
+      "rows": 24,
+      "key": [
+        "division_group",
+        "year"
+      ],
+      "columns": 13,
+      "provenance_columns": [
+        "source",
+        "source_sha256_prefix",
+        "source_ingested_at_utc"
+      ]
+    },
+    "shared_patient_baseline_coverage_2009_2015": {
+      "module": "referral",
+      "category": "Referral and patient-flow data",
+      "rows": 28,
+      "key": [
+        "year",
+        "division_group"
+      ],
+      "columns": 11,
+      "provenance_columns": [
+        "source",
+        "source_sha256_prefix",
+        "source_retrieved_at_utc"
+      ]
+    },
+    "shared_patient_npi_core_hcp_links_2017_2022": {
+      "module": "referral",
+      "category": "Referral and patient-flow data",
+      "rows": 6597,
+      "key": [
+        "npi",
+        "year"
+      ],
+      "columns": 10,
+      "provenance_columns": [
+        "source",
+        "source_sha256_prefix",
+        "source_ingested_at_utc"
+      ]
+    },
+    "shared_patient_core_hcp_senders_2017_2022": {
+      "module": "referral",
+      "category": "Referral and patient-flow data",
+      "rows": 2079,
+      "key": [
+        "npi",
+        "year"
+      ],
+      "columns": 20,
+      "provenance_columns": [
+        "source",
+        "source_sha256_prefix",
+        "source_ingested_at_utc"
+      ]
+    },
+    "shared_patient_core_reach_by_group_2017_2022": {
+      "module": "referral",
+      "category": "Referral and patient-flow data",
+      "rows": 24,
+      "key": [
+        "year",
+        "division_group"
+      ],
+      "columns": 10,
+      "provenance_columns": [
+        "source",
+        "source_sha256_prefix",
+        "source_ingested_at_utc"
+      ]
+    }
+  },
+  "restricted_columns": {
+    "universe_ownership_interests_2019_2025": [
+      "terms_of_interest"
+    ],
+    "universe_cart_research_payments_2019_2025": [
+      "study_name_withheld"
+    ],
+    "publication_industry_disclosures": [
+      "coi_statement"
+    ],
+    "new_publication_industry_disclosures": [
+      "coi_statement"
+    ]
+  },
+  "restricted_columns_location": "Data/interim/2026-11-20/restricted_terms/ (local only, not in Git)",
+  "source_log": "Data/manifests/2026-11-20/extension_sources.csv",
+  "modules": {
+    "publications": {
+      "module": "publications",
+      "built_at_utc": "2026-11-20T22:12:22Z",
+      "tables": [
+        {
+          "table": "universe_authorships",
+          "rows": 855,
+          "key": [
+            "npi",
+            "pmid"
+          ],
+          "columns": 23,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "source_id",
+            "metadata_retrieved_on",
+            "retrieved_at_utc"
+          ]
+        },
+        {
+          "table": "universe_coauthor_edges",
+          "rows": 4818,
+          "key": [
+            "npi_a",
+            "npi_b"
+          ],
+          "columns": 14,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "source_id",
+            "evidence_metadata_last_observed_on",
+            "computed_at_utc"
+          ]
+        },
+        {
+          "table": "new_publications",
+          "rows": 699,
+          "key": [
+            "pmid"
+          ],
+          "columns": 20,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "source_id",
+            "source_release",
+            "retrieved_at_utc"
+          ]
+        },
+        {
+          "table": "new_authorships",
+          "rows": 1138,
+          "key": [
+            "npi",
+            "pmid"
+          ],
+          "columns": 24,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "source_id",
+            "metadata_retrieved_on",
+            "retrieved_at_utc"
+          ]
+        },
+        {
+          "table": "new_paper_coauthor_edges",
+          "rows": 5466,
+          "key": [
+            "npi_a",
+            "npi_b"
+          ],
+          "columns": 15,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "source_id",
+            "evidence_metadata_last_observed_on",
+            "computed_at_utc"
+          ]
+        },
+        {
+          "table": "corpus_citation_edges",
+          "rows": 34776,
+          "key": [
+            "citing_pmid",
+            "cited_pmid"
+          ],
+          "columns": 10,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "source_id",
+            "source_release",
+            "retrieved_at_utc"
+          ]
+        },
+        {
+          "table": "hcp_citation_links",
+          "rows": 123557,
+          "key": [
+            "citing_npi",
+            "cited_npi"
+          ],
+          "columns": 10,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "source_id",
+            "source_release",
+            "computed_at_utc"
+          ]
+        },
+        {
+          "table": "publication_citation_counts_2026_11_20",
+          "rows": 4062,
+          "key": [
+            "pmid"
+          ],
+          "columns": 12,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "source_id",
+            "source_release",
+            "retrieved_at_utc"
+          ]
+        },
+        {
+          "table": "hcp_universe_publication_features",
+          "rows": 17510,
+          "key": [
+            "npi"
+          ],
+          "columns": 20,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "source_id",
+            "source_release",
+            "computed_at_utc"
+          ]
+        },
+        {
+          "table": "coauthor_pairs_by_year",
+          "rows": 27018,
+          "key": [
+            "npi_a",
+            "npi_b",
+            "publication_year"
+          ],
+          "columns": 10,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "source_id",
+            "source_release",
+            "computed_at_utc"
+          ]
+        },
+        {
+          "table": "hcp_publications_by_year",
+          "rows": 3167,
+          "key": [
+            "npi",
+            "publication_year"
+          ],
+          "columns": 13,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "source_id",
+            "source_release",
+            "computed_at_utc"
+          ]
+        },
+        {
+          "table": "network_summary_by_year",
+          "rows": 10,
+          "key": [
+            "publication_year"
+          ],
+          "columns": 23,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "source_id",
+            "source_release",
+            "computed_at_utc"
+          ]
+        }
+      ],
+      "headline": {
+        "citation_counts_change_total": 2467,
+        "citation_counts_observed": 4061,
+        "citation_counts_pull_complete": 3171,
+        "citation_counts_pull_no_citations": 890,
+        "citation_counts_pull_not_pulled": 1,
+        "citation_edges_citing_precedes_cited": 132,
+        "citation_edges_held_cites_held": 28207,
+        "citation_edges_held_cites_new": 9,
+        "citation_edges_new_cites_held": 6410,
+        "citation_edges_new_cites_new": 150,
+        "features_citation_links_received_total": 494144,
+        "features_core": 500,
+        "features_held_publications_total": 5809,
+        "features_linked": 617,
+        "features_new_publications_total": 1138,
+        "features_no_included_link": 16393,
+        "hcp_citation_pairs_not_coauthors_total": 401205,
+        "hcp_citation_pairs_total": 494144,
+        "network_cross_group_pairs_total": 7206,
+        "network_new_pairs_total": 17437,
+        "new_links_analysis_included": 1138,
+        "new_links_core": 843,
+        "new_links_tier_A": 607,
+        "new_links_tier_B": 531,
+        "new_paper_pairs_in_coauthor_edges_2026_10_09": 1690,
+        "new_paper_pairs_in_universe_coauthor_edges": 535,
+        "new_paper_pairs_new_pair": 3241,
+        "new_paper_pairs_type_core_core": 2745,
+        "new_paper_pairs_type_core_universe": 2167,
+        "new_paper_pairs_type_universe_universe": 554,
+        "new_publications_analysis_included": 691,
+        "new_publications_original_lymphoma_in_title": 523,
+        "new_publications_supplement_cart_in_title_lymphoma_in_title_or_abstract": 176,
+        "new_publications_year_2026": 699,
+        "npi_years_citations_received_total": 179992,
+        "npi_years_new_coauthors_total": 34874,
+        "npi_years_npis": 1117,
+        "npi_years_papers_total": 6947,
+        "pairs_core_universe": 4100,
+        "pairs_shared_publications_total": 6426,
+        "pairs_universe_universe": 718,
+        "rows_coauthor_pairs_by_year": 27018,
+        "rows_corpus_citation_edges": 34776,
+        "rows_hcp_citation_links": 123557,
+        "rows_hcp_publications_by_year": 3167,
+        "rows_hcp_universe_publication_features": 17510,
+        "rows_network_summary_by_year": 10,
+        "rows_new_authorships": 1138,
+        "rows_new_paper_coauthor_edges": 5466,
+        "rows_new_publications": 699,
+        "rows_publication_citation_counts_2026_11_20": 4062,
+        "rows_universe_authorships": 855,
+        "rows_universe_coauthor_edges": 4818,
+        "universe_links_analysis_included": 851,
+        "universe_links_institution_multi_site": 314,
+        "universe_links_tier_A": 484,
+        "universe_links_tier_B": 371,
+        "universe_npis_included_affiliate_A": 378,
+        "universe_npis_included_affiliate_B": 32,
+        "universe_npis_included_center_affiliate_unlinked": 43,
+        "universe_npis_included_hemonc_other": 14,
+        "universe_npis_included_referring_proxy": 26,
+        "universe_npis_linked": 494,
+        "universe_npis_linked_analysis_included": 493,
+        "year_pairs_core_core": 18584,
+        "year_pairs_core_universe": 7119,
+        "year_pairs_shared_publications_total": 34184,
+        "year_pairs_universe_universe": 1315
+      },
+      "sources": [
+        {
+          "name": "Europe PMC REST search (both CAR-T lymphoma queries of 2026-10-09)",
+          "publisher": "EMBL-EBI",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+          "release_or_version": "live index",
+          "retrieved_from_utc": "2026-11-20T20:42:35Z",
+          "retrieved_to_utc": "2026-11-20T21:02:10Z",
+          "how_obtained": "cursor-paged JSON, pageSize 1000, frozen by fetch",
+          "requests": 7,
+          "terms_class": "open_metadata",
+          "queries": {
+            "original_lymphoma_in_title": "(TITLE_ABS:\"CAR-T\" OR TITLE_ABS:\"CAR T\" OR TITLE_ABS:\"chimeric antigen receptor\" OR TITLE_ABS:axicabtagene OR TITLE_ABS:tisagenlecleucel OR TITLE_ABS:lisocabtagene OR TITLE_ABS:brexucabtagene) AND (TITLE:lymphoma OR TITLE:DLBCL OR TITLE:LBCL) AND SRC:MED",
+            "supplement_cart_in_title_lymphoma_in_title_or_abstract": "(TITLE:\"CAR-T\" OR TITLE:\"CAR T\" OR TITLE:\"chimeric antigen receptor\" OR TITLE:axicabtagene OR TITLE:tisagenlecleucel OR TITLE:lisocabtagene OR TITLE:brexucabtagene) AND (TITLE_ABS:lymphoma OR TITLE_ABS:DLBCL OR TITLE_ABS:LBCL) AND SRC:MED"
+          }
+        },
+        {
+          "name": "Europe PMC corpus of 2026-10-09 (frozen, local)",
+          "publisher": "EMBL-EBI",
+          "url": "",
+          "release_or_version": "2026-10-08/09",
+          "retrieved_from_utc": "2026-10-09T01:53:46Z",
+          "retrieved_to_utc": "2026-10-09T01:53:46Z",
+          "how_obtained": "local file, logged with SHA-256",
+          "requests": 0,
+          "terms_class": "open_metadata"
+        },
+        {
+          "name": "hcp_divisions, hcp_hospital_affiliations, hcp_group_memberships, cart_centers (2026-10-24)",
+          "publisher": "this project (CMS sources)",
+          "url": "",
+          "release_or_version": "2026-10-24",
+          "retrieved_from_utc": "2026-11-20T22:12:09Z",
+          "retrieved_to_utc": "2026-11-20T22:12:09Z",
+          "how_obtained": "tracked processed tables",
+          "requests": 0,
+          "terms_class": "public_domain"
+        },
+        {
+          "name": "NPPES NPI Registry API (name queries for linked NPIs)",
+          "publisher": "CMS",
+          "url": "https://npiregistry.cms.hhs.gov/api/",
+          "release_or_version": "API version 2.1, live registry",
+          "retrieved_from_utc": "2026-11-20T20:46:48Z",
+          "retrieved_to_utc": "2026-11-20T21:02:58Z",
+          "how_obtained": "one first-name and last-name query per linked NPI, limit 200, frozen by fetch",
+          "requests": 1049,
+          "terms_class": "public_domain"
+        },
+        {
+          "name": "Europe PMC REST citations (MED/{pmid}/citations, pageSize 1000)",
+          "publisher": "EMBL-EBI",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest",
+          "release_or_version": "live index",
+          "retrieved_from_utc": "2026-11-20T21:09:47Z",
+          "retrieved_to_utc": "2026-11-20T21:54:32Z",
+          "how_obtained": "one paged request series per corpus paper with a cited-by count above zero, 5 per second, frozen by fetch",
+          "requests": 3189,
+          "terms_class": "open_metadata"
+        }
+      ],
+      "dedup": {
+        "universe_authorships": {
+          "candidate_rows": 1029,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0,
+          "held_back_to_local_review": 174,
+          "withheld_same_npi_twice_in_paper": 2
+        },
+        "universe_coauthor_edges": {
+          "candidate_rows": 4818,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0
+        },
+        "new_publications": {
+          "candidates": 4062,
+          "dropped_pmid_held": 3362,
+          "dropped_title_held": 1,
+          "kept": 699,
+          "dropped_already_published_by_publish_step": 0
+        },
+        "new_authorships": {
+          "candidate_rows": 1249,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0,
+          "held_back_to_local_review": 111,
+          "withheld_same_npi_twice_in_paper": 0
+        },
+        "new_paper_coauthor_edges": {
+          "candidate_rows": 5466,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0,
+          "note": "Pairs also in coauthor_edges.csv or universe_coauthor_edges are kept, because this table counts only the new papers; prior_pair_status says which, so the tables add without double counting."
+        },
+        "corpus_citation_edges": {
+          "candidate_rows": 34776,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0,
+          "note": "Candidates are citing records of source MED with both PMIDs in the corpus and not the same paper."
+        },
+        "hcp_citation_links": {
+          "candidate_rows": 123557,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0
+        },
+        "publication_citation_counts_2026_11_20": {
+          "candidate_rows": 4062,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0,
+          "note": "A dated observation beside publications.csv, which is not edited."
+        },
+        "hcp_universe_publication_features": {
+          "candidate_rows": 17510,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0
+        }
+      },
+      "held_back_links": {
+        "file": "Data/interim/2026-11-20/publications/review_links_not_tracked.csv",
+        "rows": 285,
+        "by_table_and_reason": {
+          "new_authorships:oncologist_namesake_nationally_without_institution_evidence": 5,
+          "new_authorships:tier_c_name_only": 106,
+          "universe_authorships:oncologist_namesake_nationally_without_institution_evidence": 2,
+          "universe_authorships:tier_c_name_only": 172
+        }
+      },
+      "citation_pull": {
+        "status": "complete",
+        "coverage_rule": "corpus_citation_edges holds every in-corpus citing paper of each cited paper whose citation_pull_status is complete; cited papers with not_pulled or incomplete contribute no edge.",
+        "papers_in_corpus": 4062,
+        "papers_with_2026_11_20_count": 4061,
+        "papers_pulled": 3171,
+        "papers_no_citations": 890,
+        "papers_incomplete": 0,
+        "papers_not_pulled": 1,
+        "pull_order": "ascending PMID, so a stopped pull covers the lowest (mostly earliest) PMIDs first",
+        "citing_records_retrieved": 123162,
+        "requests": 3189
+      },
+      "query_recovery": {
+        "families": {
+          "original_lymphoma_in_title": "(TITLE_ABS:\"CAR-T\" OR TITLE_ABS:\"CAR T\" OR TITLE_ABS:\"chimeric antigen receptor\" OR TITLE_ABS:axicabtagene OR TITLE_ABS:tisagenlecleucel OR TITLE_ABS:lisocabtagene OR TITLE_ABS:brexucabtagene) AND (TITLE:lymphoma OR TITLE:DLBCL OR TITLE:LBCL) AND SRC:MED",
+          "supplement_cart_in_title_lymphoma_in_title_or_abstract": "(TITLE:\"CAR-T\" OR TITLE:\"CAR T\" OR TITLE:\"chimeric antigen receptor\" OR TITLE:axicabtagene OR TITLE:tisagenlecleucel OR TITLE:lisocabtagene OR TITLE:brexucabtagene) AND (TITLE_ABS:lymphoma OR TITLE_ABS:DLBCL OR TITLE_ABS:LBCL) AND SRC:MED"
+        },
+        "coverage_2026_11_20": {
+          "original_lymphoma_in_title": {
+            "held_papers": 2284,
+            "returned_now": 2808,
+            "held_returned_by_own_query": 2284,
+            "held_returned_by_either_query": 2284
+          },
+          "supplement_cart_in_title_lymphoma_in_title_or_abstract": {
+            "held_papers": 1079,
+            "returned_now": 3261,
+            "held_returned_by_own_query": 1078,
+            "held_returned_by_either_query": 1078
+          },
+          "held_not_returned_by_either_query": 1
+        },
+        "original_query_source": "Data/legacy/cohort_245/scripts/collect.py (QUERY) and Data/legacy/cohort_245/README.md, section Publication query"
+      },
+      "match_audit_held_papers": {
+        "slots": 34449,
+        "no_universe_name": 26448,
+        "claimed_by_core_link_2026_10_09": 5001,
+        "affiliation_outside_us": 261,
+        "affiliation_state_disagrees": 416,
+        "ambiguous_name_multiple_universe_npis": 54,
+        "initial_only_or_blank_name": 954,
+        "orcid_belongs_to_other_core_hcp": 8,
+        "rescued_by_anchored_orcid": 13,
+        "withheld_same_npi_twice_in_paper": 2
+      },
+      "match_audit_new_papers": {
+        "slots": 8730,
+        "no_universe_name": 7226,
+        "initial_only_or_blank_name": 135,
+        "affiliation_state_disagrees": 50,
+        "affiliation_outside_us": 47,
+        "orcid_belongs_to_other_core_hcp": 13,
+        "ambiguous_name_multiple_universe_npis": 11,
+        "rescued_by_anchored_orcid": 1,
+        "withheld_same_npi_twice_in_paper": 0
+      },
+      "identity_error_estimate": {
+        "rule_replayed_on_core_npis": {
+          "A": {
+            "links_on_core_slots": 2465,
+            "agree": 2465,
+            "conflict": 0
+          },
+          "B": {
+            "links_on_core_slots": 1883,
+            "agree": 1883,
+            "conflict": 0
+          },
+          "C": {
+            "links_on_core_slots": 336,
+            "agree": 334,
+            "conflict": 2
+          },
+          "core_slots": 5001,
+          "core_slots_recovered_tier_a_or_b": 4348
+        },
+        "treater_crosscheck": {
+          "A": {
+            "npis": 289,
+            "with_signal": 164
+          },
+          "B": {
+            "npis": 229,
+            "with_signal": 122
+          },
+          "C": {
+            "npis": 0,
+            "with_signal": 0
+          },
+          "universe_noncore": {
+            "npis": 17010,
+            "with_signal": 1130
+          }
+        },
+        "national_namesakes_by_tier_tracked": {
+          "A": {
+            "links": 484,
+            "name_unique_nationally": 326,
+            "other_same_name_oncologist": 3
+          },
+          "B": {
+            "links": 371,
+            "name_unique_nationally": 249,
+            "other_same_name_oncologist": 0
+          },
+          "C": {
+            "links": 0,
+            "name_unique_nationally": 0,
+            "other_same_name_oncologist": 0
+          }
+        }
+      },
+      "limitations": [
+        "The universe table carries no middle name, so a middle initial in the indexed name is not checked against the NPI; tier B rests on the first given name and surname being unique among the 17,510 universe NPIs. A or B links without institution evidence whose name another oncologist shares nationally (NPPES) are held back.",
+        "Institution evidence compares distinctive words of CMS hospital and group names with the affiliation text; where the words fit several hospitals or groups the state must be named too, but a namesake at a sister hospital in the same state can still pass.",
+        "Tier C links (name only) and namesake-risk links are kept only in a local review file under Data/interim; they are not tracked and are not used in pairs or features.",
+        "New papers come from the live Europe PMC index on the retrieval date; papers of 2026 are outside the 2017-2025 window of the 2026-10-09 analysis and are marked in_2017_2025_window = 0.",
+        "Held-paper and new-paper co-authorship are separate tables; features keep them in separate columns.",
+        "Citation edges come from the Europe PMC citations lists of the cited papers, keeping citing records of source MED whose PMID is in the corpus; a citation Europe PMC has not linked is missing. 132 edges have a citing paper first published before the cited one (online-first dates, versions); they are kept and flagged.",
+        "hcp_citation_links counts citing-paper x cited-paper x author pairs, so one citation between two large author teams adds to many NPI pairs; citation_pairs_not_coauthors removes pairs who share either paper.",
+        "The refreshed citation counts are Europe PMC cited-by counts from all sources on 2026-11-20; PMID 40770877 was not returned by either query and has no 2026-11-20 count."
+      ],
+      "defects_open": [],
+      "scaffold_helpers_added_here": [
+        "norm_doi/norm_title de-duplication keys",
+        "search() cursor pager over fetch",
+        "scrub() contact-detail removal",
+        "namesakes() NPPES name query",
+        "write_csv_local() for untracked review files"
+      ],
+      "requests_logged": 4252
+    },
+    "payer": {
+      "module": "payer",
+      "built_at_utc": "2026-11-20T22:11:10Z",
+      "tables": [
+        {
+          "table": "hcp_medicare_partb_treatment_markers_2017_2023",
+          "rows": 70456,
+          "key": [
+            "npi",
+            "service_year",
+            "hcpcs_code",
+            "place_of_service"
+          ],
+          "columns": 16,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "source_dataset_version_id",
+            "source_release",
+            "retrieved_at_utc"
+          ]
+        },
+        {
+          "table": "hcp_medicare_partd_lymphoma_orals_2017_2023",
+          "rows": 87077,
+          "key": [
+            "npi",
+            "service_year",
+            "generic_name",
+            "brand_name"
+          ],
+          "columns": 15,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "source_dataset_version_id",
+            "source_release",
+            "retrieved_at_utc"
+          ]
+        },
+        {
+          "table": "cart_product_program_spending_by_year",
+          "rows": 70,
+          "key": [
+            "brand_name",
+            "program",
+            "calendar_year"
+          ],
+          "columns": 14,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "source_dataset_version_id",
+            "source_release",
+            "retrieved_at_utc"
+          ]
+        },
+        {
+          "table": "state_cart_hospital_stays_by_payer",
+          "rows": 236,
+          "key": [
+            "ccn",
+            "year",
+            "source",
+            "payer_group"
+          ],
+          "columns": 14,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "source",
+            "source_release",
+            "retrieved_at_utc"
+          ]
+        },
+        {
+          "table": "state_medicare_cart_administration_by_year",
+          "rows": 56,
+          "key": [
+            "geography_code",
+            "service_year",
+            "hcpcs_code",
+            "place_of_service"
+          ],
+          "columns": 15,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "source_dataset_version_id",
+            "source_release",
+            "retrieved_at_utc"
+          ]
+        },
+        {
+          "table": "lymphoma_product_code_validity",
+          "rows": 168,
+          "key": [
+            "hcpcs_code",
+            "service_year"
+          ],
+          "columns": 13,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "source_dataset_version_id",
+            "source_release",
+            "retrieved_at_utc"
+          ]
+        },
+        {
+          "table": "hcp_medicare_partb_payments_by_year_2017_2018",
+          "rows": 35020,
+          "key": [
+            "npi",
+            "service_year"
+          ],
+          "columns": 15,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "source_dataset_version_id",
+            "source_release",
+            "retrieved_at_utc"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Medicare Physician & Other Practitioners - by Provider and Service 2017",
+          "publisher": "Centers for Medicare & Medicaid Services",
+          "url": "https://data.cms.gov/data-api/v1/dataset/85bf3c9c-2244-490d-ad7d-c34e4c28f8ea/data",
+          "release_or_version": "85bf3c9c-2244-490d-ad7d-c34e4c28f8ea (modified 2025-03-26)",
+          "how_obtained": "national per-code exact-value queries, 5,000-row pages, ten seconds apart; filtered to the universe here",
+          "terms_class": "a: US government public data",
+          "retrieved_from_utc": "2026-11-20T21:26:24Z",
+          "retrieved_to_utc": "2026-11-20T21:36:00Z",
+          "requests": 29
+        },
+        {
+          "name": "Medicare Physician & Other Practitioners - by Provider and Service 2018",
+          "publisher": "Centers for Medicare & Medicaid Services",
+          "url": "https://data.cms.gov/data-api/v1/dataset/fb6d9fe8-38c1-4d24-83d4-0b7b291000b2/data",
+          "release_or_version": "fb6d9fe8-38c1-4d24-83d4-0b7b291000b2 (modified 2025-03-26)",
+          "how_obtained": "national per-code exact-value queries, 5,000-row pages, ten seconds apart; filtered to the universe here",
+          "terms_class": "a: US government public data",
+          "retrieved_from_utc": "2026-11-20T21:36:37Z",
+          "retrieved_to_utc": "2026-11-20T21:41:39Z",
+          "requests": 29
+        },
+        {
+          "name": "Medicare Physician & Other Practitioners - by Provider and Service 2019",
+          "publisher": "Centers for Medicare & Medicaid Services",
+          "url": "https://data.cms.gov/data-api/v1/dataset/867b8ac7-ccb7-4cc9-873d-b24340d89e32/data",
+          "release_or_version": "867b8ac7-ccb7-4cc9-873d-b24340d89e32 (modified 2025-03-26)",
+          "how_obtained": "national per-code exact-value queries, 5,000-row pages, ten seconds apart; filtered to the universe here",
+          "terms_class": "a: US government public data",
+          "retrieved_from_utc": "2026-11-20T20:36:47Z",
+          "retrieved_to_utc": "2026-11-20T21:41:59Z",
+          "requests": 30
+        },
+        {
+          "name": "Medicare Physician & Other Practitioners - by Provider and Service 2020",
+          "publisher": "Centers for Medicare & Medicaid Services",
+          "url": "https://data.cms.gov/data-api/v1/dataset/c957b49e-1323-49e7-8678-c09da387551d/data",
+          "release_or_version": "c957b49e-1323-49e7-8678-c09da387551d (modified 2025-03-26)",
+          "how_obtained": "national per-code exact-value queries, 5,000-row pages, ten seconds apart; filtered to the universe here",
+          "terms_class": "a: US government public data",
+          "retrieved_from_utc": "2026-11-20T20:54:51Z",
+          "retrieved_to_utc": "2026-11-20T21:42:19Z",
+          "requests": 29
+        },
+        {
+          "name": "Medicare Physician & Other Practitioners - by Provider and Service 2021",
+          "publisher": "Centers for Medicare & Medicaid Services",
+          "url": "https://data.cms.gov/data-api/v1/dataset/31dc2c47-f297-4948-bfb4-075e1bec3a02/data",
+          "release_or_version": "31dc2c47-f297-4948-bfb4-075e1bec3a02 (modified 2025-03-26)",
+          "how_obtained": "national per-code exact-value queries, 5,000-row pages, ten seconds apart; filtered to the universe here",
+          "terms_class": "a: US government public data",
+          "retrieved_from_utc": "2026-11-20T20:58:48Z",
+          "retrieved_to_utc": "2026-11-20T21:42:39Z",
+          "requests": 29
+        },
+        {
+          "name": "Medicare Physician & Other Practitioners - by Provider and Service 2022",
+          "publisher": "Centers for Medicare & Medicaid Services",
+          "url": "https://data.cms.gov/data-api/v1/dataset/e650987d-01b7-4f09-b75e-b0b075afbf98/data",
+          "release_or_version": "e650987d-01b7-4f09-b75e-b0b075afbf98 (modified 2025-03-26)",
+          "how_obtained": "national per-code exact-value queries, 5,000-row pages, ten seconds apart; filtered to the universe here",
+          "terms_class": "a: US government public data",
+          "retrieved_from_utc": "2026-11-20T21:02:46Z",
+          "retrieved_to_utc": "2026-11-20T21:42:59Z",
+          "requests": 28
+        },
+        {
+          "name": "Medicare Physician & Other Practitioners - by Provider and Service 2023",
+          "publisher": "Centers for Medicare & Medicaid Services",
+          "url": "https://data.cms.gov/data-api/v1/dataset/0e9f2f2b-7bf9-451a-912c-e02e654dd725/data",
+          "release_or_version": "0e9f2f2b-7bf9-451a-912c-e02e654dd725 (modified 2025-10-28)",
+          "how_obtained": "national per-code exact-value queries, 5,000-row pages, ten seconds apart; filtered to the universe here",
+          "terms_class": "a: US government public data",
+          "retrieved_from_utc": "2026-11-20T21:06:22Z",
+          "retrieved_to_utc": "2026-11-20T21:43:19Z",
+          "requests": 28
+        },
+        {
+          "name": "Medicare Part D Prescribers - by Provider and Drug 2017",
+          "publisher": "Centers for Medicare & Medicaid Services",
+          "url": "https://data.cms.gov/data-api/v1/dataset/05f108dd-76c4-49f4-9fdc-788d8f4251ec/data",
+          "release_or_version": "05f108dd-76c4-49f4-9fdc-788d8f4251ec (modified 2024-06-04)",
+          "how_obtained": "national per-generic exact-value queries; filtered to the universe here",
+          "terms_class": "a: US government public data",
+          "retrieved_from_utc": "2026-11-20T21:26:55Z",
+          "retrieved_to_utc": "2026-11-20T21:28:21Z",
+          "requests": 9
+        },
+        {
+          "name": "Medicare Part D Prescribers - by Provider and Drug 2018",
+          "publisher": "Centers for Medicare & Medicaid Services",
+          "url": "https://data.cms.gov/data-api/v1/dataset/802fe556-311f-4962-8d75-d5f4ff405884/data",
+          "release_or_version": "802fe556-311f-4962-8d75-d5f4ff405884 (modified 2024-06-04)",
+          "how_obtained": "national per-generic exact-value queries; filtered to the universe here",
+          "terms_class": "a: US government public data",
+          "retrieved_from_utc": "2026-11-20T21:29:01Z",
+          "retrieved_to_utc": "2026-11-20T21:30:31Z",
+          "requests": 9
+        },
+        {
+          "name": "Medicare Part D Prescribers - by Provider and Drug 2019",
+          "publisher": "Centers for Medicare & Medicaid Services",
+          "url": "https://data.cms.gov/data-api/v1/dataset/2a6705e6-7a1e-460c-ba22-35249a531918/data",
+          "release_or_version": "2a6705e6-7a1e-460c-ba22-35249a531918 (modified 2024-06-04)",
+          "how_obtained": "national per-generic exact-value queries; filtered to the universe here",
+          "terms_class": "a: US government public data",
+          "retrieved_from_utc": "2026-11-20T20:36:57Z",
+          "retrieved_to_utc": "2026-11-20T20:40:46Z",
+          "requests": 11
+        },
+        {
+          "name": "Medicare Part D Prescribers - by Provider and Drug 2020",
+          "publisher": "Centers for Medicare & Medicaid Services",
+          "url": "https://data.cms.gov/data-api/v1/dataset/7795fe20-e80e-435a-a9ed-d2d65e05feeb/data",
+          "release_or_version": "7795fe20-e80e-435a-a9ed-d2d65e05feeb (modified 2024-06-04)",
+          "how_obtained": "national per-generic exact-value queries; filtered to the universe here",
+          "terms_class": "a: US government public data",
+          "retrieved_from_utc": "2026-11-20T20:41:24Z",
+          "retrieved_to_utc": "2026-11-20T20:43:05Z",
+          "requests": 10
+        },
+        {
+          "name": "Medicare Part D Prescribers - by Provider and Drug 2021",
+          "publisher": "Centers for Medicare & Medicaid Services",
+          "url": "https://data.cms.gov/data-api/v1/dataset/f68114ed-f854-4ffc-9c6e-ed78b5e2f8d0/data",
+          "release_or_version": "f68114ed-f854-4ffc-9c6e-ed78b5e2f8d0 (modified 2024-06-04)",
+          "how_obtained": "national per-generic exact-value queries; filtered to the universe here",
+          "terms_class": "a: US government public data",
+          "retrieved_from_utc": "2026-11-20T20:43:42Z",
+          "retrieved_to_utc": "2026-11-20T20:45:36Z",
+          "requests": 10
+        },
+        {
+          "name": "Medicare Part D Prescribers - by Provider and Drug 2022",
+          "publisher": "Centers for Medicare & Medicaid Services",
+          "url": "https://data.cms.gov/data-api/v1/dataset/b101b457-ffa4-49bb-8fd9-27c1266086e2/data",
+          "release_or_version": "b101b457-ffa4-49bb-8fd9-27c1266086e2 (modified 2024-06-04)",
+          "how_obtained": "national per-generic exact-value queries; filtered to the universe here",
+          "terms_class": "a: US government public data",
+          "retrieved_from_utc": "2026-11-20T20:46:11Z",
+          "retrieved_to_utc": "2026-11-20T20:48:00Z",
+          "requests": 10
+        },
+        {
+          "name": "Medicare Part D Prescribers - by Provider and Drug 2023",
+          "publisher": "Centers for Medicare & Medicaid Services",
+          "url": "https://data.cms.gov/data-api/v1/dataset/e54db557-cd82-4e91-a0fe-61aad5865d69/data",
+          "release_or_version": "e54db557-cd82-4e91-a0fe-61aad5865d69 (modified 2025-09-09)",
+          "how_obtained": "national per-generic exact-value queries; filtered to the universe here",
+          "terms_class": "a: US government public data",
+          "retrieved_from_utc": "2026-11-20T20:48:41Z",
+          "retrieved_to_utc": "2026-11-20T20:50:20Z",
+          "requests": 9
+        },
+        {
+          "name": "Medicare Physician & Other Practitioners - by Geography and Service 2019",
+          "publisher": "Centers for Medicare & Medicaid Services",
+          "url": "https://data.cms.gov/data-api/v1/dataset/673030ae-ceed-4561-8fca-b1275395a86a/data",
+          "release_or_version": "673030ae-ceed-4561-8fca-b1275395a86a (modified 2023-05-10)",
+          "how_obtained": "per-code exact-value queries (national and state rows)",
+          "terms_class": "a: US government public data",
+          "retrieved_from_utc": "2026-11-20T21:09:33Z",
+          "retrieved_to_utc": "2026-11-20T21:10:03Z",
+          "requests": 4
+        },
+        {
+          "name": "Medicare Physician & Other Practitioners - by Geography and Service 2020",
+          "publisher": "Centers for Medicare & Medicaid Services",
+          "url": "https://data.cms.gov/data-api/v1/dataset/31eb3018-43e0-4259-a0d8-e7a1112ffd08/data",
+          "release_or_version": "31eb3018-43e0-4259-a0d8-e7a1112ffd08 (modified 2023-05-10)",
+          "how_obtained": "per-code exact-value queries (national and state rows)",
+          "terms_class": "a: US government public data",
+          "retrieved_from_utc": "2026-11-20T21:10:13Z",
+          "retrieved_to_utc": "2026-11-20T21:10:43Z",
+          "requests": 4
+        },
+        {
+          "name": "Medicare Physician & Other Practitioners - by Geography and Service 2021",
+          "publisher": "Centers for Medicare & Medicaid Services",
+          "url": "https://data.cms.gov/data-api/v1/dataset/f00f462f-bb61-48b1-a321-1c50d78ce175/data",
+          "release_or_version": "f00f462f-bb61-48b1-a321-1c50d78ce175 (modified 2024-03-08)",
+          "how_obtained": "per-code exact-value queries (national and state rows)",
+          "terms_class": "a: US government public data",
+          "retrieved_from_utc": "2026-11-20T21:10:53Z",
+          "retrieved_to_utc": "2026-11-20T21:11:23Z",
+          "requests": 4
+        },
+        {
+          "name": "Medicare Physician & Other Practitioners - by Geography and Service 2022",
+          "publisher": "Centers for Medicare & Medicaid Services",
+          "url": "https://data.cms.gov/data-api/v1/dataset/87304f15-9ed0-41dc-a141-6141a0327453/data",
+          "release_or_version": "87304f15-9ed0-41dc-a141-6141a0327453 (modified 2024-06-04)",
+          "how_obtained": "per-code exact-value queries (national and state rows)",
+          "terms_class": "a: US government public data",
+          "retrieved_from_utc": "2026-11-20T21:11:33Z",
+          "retrieved_to_utc": "2026-11-20T21:12:03Z",
+          "requests": 4
+        },
+        {
+          "name": "Medicare Physician & Other Practitioners - by Geography and Service 2023",
+          "publisher": "Centers for Medicare & Medicaid Services",
+          "url": "https://data.cms.gov/data-api/v1/dataset/ddee9e22-7889-4bef-975a-7853e4cd0fbb/data",
+          "release_or_version": "ddee9e22-7889-4bef-975a-7853e4cd0fbb (modified 2025-10-28)",
+          "how_obtained": "per-code exact-value queries (national and state rows)",
+          "terms_class": "a: US government public data",
+          "retrieved_from_utc": "2026-11-20T21:12:13Z",
+          "retrieved_to_utc": "2026-11-20T21:12:43Z",
+          "requests": 4
+        },
+        {
+          "name": "Medicare Physician & Other Practitioners - by Geography and Service 2024",
+          "publisher": "Centers for Medicare & Medicaid Services",
+          "url": "https://data.cms.gov/data-api/v1/dataset/0c75b0b3-b40f-4007-a5ac-f9f2fed95862/data",
+          "release_or_version": "0c75b0b3-b40f-4007-a5ac-f9f2fed95862 (modified 2026-05-21)",
+          "how_obtained": "per-code exact-value queries (national and state rows)",
+          "terms_class": "a: US government public data",
+          "retrieved_from_utc": "2026-11-20T21:12:53Z",
+          "retrieved_to_utc": "2026-11-20T21:13:23Z",
+          "requests": 4
+        },
+        {
+          "name": "Medicare Part B Spending by Drug",
+          "publisher": "Centers for Medicare & Medicaid Services",
+          "url": "https://data.cms.gov/data-api/v1/dataset/f48ced88-541a-4c51-947b-149197e5eaf3/data",
+          "release_or_version": "f48ced88-541a-4c51-947b-149197e5eaf3 (modified 2026-06-25)",
+          "how_obtained": "whole file in 5,000-row pages",
+          "terms_class": "a: US government public data",
+          "retrieved_from_utc": "2026-11-20T20:37:54Z",
+          "retrieved_to_utc": "2026-11-20T20:37:54Z",
+          "requests": 1
+        },
+        {
+          "name": "Medicaid Spending by Drug",
+          "publisher": "Centers for Medicare & Medicaid Services",
+          "url": "https://data.cms.gov/data-api/v1/dataset/98aa468b-130b-4c3d-897a-552a94f85750/data",
+          "release_or_version": "98aa468b-130b-4c3d-897a-552a94f85750 (modified 2026-06-25)",
+          "how_obtained": "whole file in 5,000-row pages",
+          "terms_class": "a: US government public data",
+          "retrieved_from_utc": "2026-11-20T20:38:05Z",
+          "retrieved_to_utc": "2026-11-20T20:38:34Z",
+          "requests": 4
+        },
+        {
+          "name": "Alpha-numeric HCPCS files, January 2021-2025 (Level II code added and termination dates)",
+          "publisher": "Centers for Medicare & Medicaid Services",
+          "url": "https://www.cms.gov/medicare/coding-billing/healthcare-common-procedure-system/quarterly-update",
+          "release_or_version": "https://www.cms.gov/files/zip/january-2021-alpha-numeric-hcpcs-file.zip; https://www.cms.gov/files/zip/january-2022-alpha-numeric-hcpcs-file.zip; https://www.cms.gov/files/zip/january-2023-alpha-numeric-hcpcs-file.zip; https://www.cms.gov/files/zip/january-2024-alpha-numeric-hcpcs-files.zip; https://www.cms.gov/files/zip/january-2025-alpha-numeric-hcpcs-file.zip",
+          "how_obtained": "quarterly-update page plus five January zip files; only code numbers and dates are used",
+          "terms_class": "a: US government public data (Level I CPT codes are not read)",
+          "retrieved_from_utc": "2026-11-20T21:16:33Z",
+          "retrieved_to_utc": "2026-11-20T21:16:58Z",
+          "requests": 6
+        },
+        {
+          "name": "Medicare Physician & Other Practitioners - by Provider 2017",
+          "publisher": "Centers for Medicare & Medicaid Services",
+          "url": "https://data.cms.gov/data-api/v1/dataset/44ea2789-993f-4d55-ac44-ed7f160b58fa/data",
+          "release_or_version": "44ea2789-993f-4d55-ac44-ed7f160b58fa (modified 2025-03-26)",
+          "how_obtained": "provider-type queries (Hematology-Oncology, Medical Oncology, Hematology) plus 100-NPI IN-filter batches for the other universe NPIs",
+          "terms_class": "a: US government public data",
+          "retrieved_from_utc": "2026-11-20T21:43:49Z",
+          "retrieved_to_utc": "2026-11-20T21:56:44Z",
+          "requests": 79
+        },
+        {
+          "name": "Medicare Physician & Other Practitioners - by Provider 2018",
+          "publisher": "Centers for Medicare & Medicaid Services",
+          "url": "https://data.cms.gov/data-api/v1/dataset/900850df-c9a9-47ce-a9e0-d0ceae5a811f/data",
+          "release_or_version": "900850df-c9a9-47ce-a9e0-d0ceae5a811f (modified 2025-03-26)",
+          "how_obtained": "provider-type queries (Hematology-Oncology, Medical Oncology, Hematology) plus 100-NPI IN-filter batches for the other universe NPIs",
+          "terms_class": "a: US government public data",
+          "retrieved_from_utc": "2026-11-20T21:57:06Z",
+          "retrieved_to_utc": "2026-11-20T22:09:20Z",
+          "requests": 75
+        },
+        {
+          "name": "data.cms.gov catalog",
+          "publisher": "Centers for Medicare & Medicaid Services",
+          "url": "https://data.cms.gov/data.json",
+          "release_or_version": "2026-11-20T20:36:08Z",
+          "how_obtained": "one GET; used to pin version ids",
+          "terms_class": "a: US government public data",
+          "retrieved_from_utc": "2026-11-20T20:36:08Z",
+          "retrieved_to_utc": "2026-11-20T20:36:08Z",
+          "requests": 1
+        },
+        {
+          "name": "Top 25 MS-DRGs Individual Hospital Pivot Profile 2021-2023",
+          "publisher": "California Department of Health Care Access and Information",
+          "url": "https://data.chhs.ca.gov/dataset/top-25-ms-drgs-individual-hospital-pivot-profile",
+          "release_or_version": "2021: 2021top25msdrg_pivot_20220705.xlsm (2022-09-02); 2022: 2022top25msdrg_pivot_20230701.xlsm (2023-10-02); 2023: 2023top25msdrg_pivot_202407018.xlsm (2024-10-01)",
+          "how_obtained": "portal package listing plus three workbook downloads (redirect to signed storage read without following, then fetched)",
+          "terms_class": "a: Creative Commons Attribution per the portal; attribution column on every row",
+          "retrieved_from_utc": "2026-11-20T20:38:32Z",
+          "retrieved_to_utc": "2026-11-20T20:39:43Z",
+          "requests": 7
+        },
+        {
+          "name": "FloridaHealthFinder inpatient query tool, MS-DRG 018, 2023-2025",
+          "publisher": "Florida Agency for Health Care Administration",
+          "url": "https://quality.healthfinder.fl.gov/QueryTool/QTResults",
+          "release_or_version": "tool data as served on 2026-11-19",
+          "how_obtained": "queries to the public tool were made by the earlier search on 2026-11-19, which saved eight CSV outputs (research_notes probes, gap-state-allpayer-remaining-and-npi-terms/florida); they are logged here as local inputs with their hashes and were not re-queried on 2026-11-20. The display rule was read from the site disclaimer https://quality.healthfinder.fl.gov/compare-care/Disclaimer on 2026-11-20 (one request): facilities with \"fewer than 30 cases will be denoted with N/A\", and facilities with zero cases are excluded from results.",
+          "saved_files_sha256": {
+            "fl_querytool_inpatient_drg018_2023_by_Hospital_Name.csv": "65cb5ac93b175681616db5a37825b33d53f1d09c4450c1abdad411fab20453b9",
+            "fl_querytool_inpatient_drg018_2023_by_Principal_Payer.csv": "548c988a9783e127c30856f803b29ebe6a4b84ac7fd8b84b5fdae9822abcdcba",
+            "fl_querytool_inpatient_drg018_2024_by_Hospital_Name.csv": "4a663c7d9ffb7890b1706c681066d2340f8d39f5bff452a210c7bb497524001b",
+            "fl_querytool_inpatient_drg018_2024_by_Principal_Payer.csv": "71043d7e8ba1cc1b4a16e743d97f923949093fa4dc2604284a0875c826a7b477",
+            "fl_querytool_inpatient_drg018_2025_by_Hospital_Name.csv": "dcd6469f776c00c7f3e7e11e74888272b6dfab2a22fb47149dc5d77dbae6129b",
+            "fl_querytool_inpatient_drg018_2025_by_Principal_Payer.csv": "8f1ec020e51e044ffa2e555834e89281e2758b59908124d6119509044c6c327c",
+            "fl_querytool_inpatient_drg018_by_year.csv": "bf417883c423a2048174a205fb357ac8d56c684b721ae9d5735638e343fee1c3",
+            "fl_querytool_inpatient_drg018_hospital_by_payer_2023_2025.csv": "410343e5a92103ef5a43fcf4f0e2df461d19c519f1f4f3a44749b9fc5eaab701"
+          },
+          "disclaimer_retrieved_at_utc": "2026-11-20T21:17:52Z",
+          "terms_class": "c: copyright notice and no reuse grant; only shown counts with attribution and the query parameters are published",
+          "retrieved_from_utc": "2026-11-19T06:19:33Z",
+          "retrieved_to_utc": "2026-11-19T06:20:48Z",
+          "requests": 8
+        }
+      ],
+      "headline": {
+        "marker_rows": 70456,
+        "oral_rows": 87077,
+        "spending_rows": 70,
+        "state_rows": 236,
+        "by_service_year": {
+          "2017": {
+            "marker_rows": 10561,
+            "marker_npis": 3584,
+            "marker_estimated_payment_usd": "419794015.00",
+            "marker_rows_by_family": {
+              "bendamustine": 61,
+              "chemo_administration": 9336,
+              "obinutuzumab": 4,
+              "rituximab_intravenous": 1160
+            },
+            "oral_rows": 7905,
+            "oral_npis": 5529,
+            "oral_drug_cost_usd": "3203549156.05",
+            "oral_rows_by_class": {
+              "btk_inhibitor": 3077,
+              "lenalidomide": 4749,
+              "venetoclax": 79
+            }
+          },
+          "2018": {
+            "marker_rows": 10514,
+            "marker_npis": 3575,
+            "marker_estimated_payment_usd": "424138485.32",
+            "marker_rows_by_family": {
+              "bendamustine": 73,
+              "chemo_administration": 9319,
+              "obinutuzumab": 2,
+              "rituximab_intravenous": 1120
+            },
+            "oral_rows": 9111,
+            "oral_npis": 6064,
+            "oral_drug_cost_usd": "4202178342.97",
+            "oral_rows_by_class": {
+              "btk_inhibitor": 3705,
+              "lenalidomide": 5124,
+              "venetoclax": 282
+            }
+          },
+          "2019": {
+            "marker_rows": 10493,
+            "marker_npis": 3604,
+            "marker_estimated_payment_usd": "401292491.34",
+            "marker_rows_by_family": {
+              "bendamustine": 60,
+              "chemo_administration": 9401,
+              "rituximab_intravenous": 984,
+              "rituximab_subcutaneous": 48
+            },
+            "oral_rows": 10814,
+            "oral_npis": 6560,
+            "oral_drug_cost_usd": "5272263067.62",
+            "oral_rows_by_class": {
+              "btk_inhibitor": 4550,
+              "lenalidomide": 5399,
+              "venetoclax": 865
+            }
+          },
+          "2020": {
+            "marker_rows": 9798,
+            "marker_npis": 3559,
+            "marker_estimated_payment_usd": "277538452.95",
+            "marker_rows_by_family": {
+              "bendamustine": 36,
+              "chemo_administration": 9155,
+              "obinutuzumab": 4,
+              "rituximab_intravenous": 577,
+              "rituximab_subcutaneous": 26
+            },
+            "oral_rows": 12642,
+            "oral_npis": 6974,
+            "oral_drug_cost_usd": "6545337888.19",
+            "oral_rows_by_class": {
+              "btk_inhibitor": 5456,
+              "lenalidomide": 5679,
+              "tazemetostat": 1,
+              "venetoclax": 1506
+            }
+          },
+          "2021": {
+            "marker_rows": 9681,
+            "marker_npis": 3532,
+            "marker_estimated_payment_usd": "239918858.03",
+            "marker_rows_by_family": {
+              "bendamustine": 11,
+              "chemo_administration": 9116,
+              "obinutuzumab": 2,
+              "rituximab_intravenous": 536,
+              "rituximab_subcutaneous": 16
+            },
+            "oral_rows": 14055,
+            "oral_npis": 7237,
+            "oral_drug_cost_usd": "7566880488.46",
+            "oral_rows_by_class": {
+              "btk_inhibitor": 6447,
+              "lenalidomide": 5777,
+              "tazemetostat": 8,
+              "venetoclax": 1823
+            }
+          },
+          "2022": {
+            "marker_rows": 9703,
+            "marker_npis": 3603,
+            "marker_estimated_payment_usd": "197450016.03",
+            "marker_rows_by_family": {
+              "bendamustine": 19,
+              "chemo_administration": 9144,
+              "obinutuzumab": 1,
+              "rituximab_intravenous": 533,
+              "rituximab_subcutaneous": 6
+            },
+            "oral_rows": 15412,
+            "oral_npis": 7310,
+            "oral_drug_cost_usd": "7849962233.57",
+            "oral_rows_by_class": {
+              "btk_inhibitor": 7051,
+              "lenalidomide": 6335,
+              "tazemetostat": 8,
+              "venetoclax": 2018
+            }
+          },
+          "2023": {
+            "marker_rows": 9706,
+            "marker_npis": 3672,
+            "marker_estimated_payment_usd": "157941063.47",
+            "marker_rows_by_family": {
+              "bendamustine": 8,
+              "chemo_administration": 9246,
+              "obinutuzumab": 1,
+              "rituximab_intravenous": 446,
+              "rituximab_subcutaneous": 5
+            },
+            "oral_rows": 17138,
+            "oral_npis": 7223,
+            "oral_drug_cost_usd": "7214847564.05",
+            "oral_rows_by_class": {
+              "btk_inhibitor": 7769,
+              "lenalidomide": 7228,
+              "tazemetostat": 14,
+              "venetoclax": 2127
+            }
+          }
+        },
+        "marker_rows_by_division_group_and_year": {
+          "affiliates": {
+            "2017": 3919,
+            "2018": 3902,
+            "2019": 3904,
+            "2020": 3640,
+            "2021": 3571,
+            "2022": 3618,
+            "2023": 3699
+          },
+          "core": {
+            "2017": 72,
+            "2018": 85,
+            "2019": 87,
+            "2020": 88,
+            "2021": 86,
+            "2022": 92,
+            "2023": 100
+          },
+          "other": {
+            "2017": 677,
+            "2018": 579,
+            "2019": 509,
+            "2020": 436,
+            "2021": 395,
+            "2022": 299,
+            "2023": 152
+          },
+          "referring": {
+            "2017": 5893,
+            "2018": 5948,
+            "2019": 5993,
+            "2020": 5634,
+            "2021": 5629,
+            "2022": 5694,
+            "2023": 5755
+          }
+        },
+        "oral_beneficiaries_suppressed_rows": 79216,
+        "spending_published_usd_by_program_year": {
+          "medicare_part_b:2020": "14582027.50",
+          "medicare_part_b:2021": "16803463.06",
+          "medicare_part_b:2022": "32965803.68",
+          "medicare_part_b:2023": "84921780.96",
+          "medicare_part_b:2024": "204056714.21",
+          "medicaid:2020": null,
+          "medicaid:2021": "11270638.89",
+          "medicaid:2022": "20626626.20",
+          "medicaid:2023": "37186202.36",
+          "medicaid:2024": "44892028.35"
+        },
+        "state_shown_discharges_by_source_year_payer": {
+          "ca_hcai_top25_msdrg_hospital_profile:2021:all_payer": 446,
+          "ca_hcai_top25_msdrg_hospital_profile:2022:all_payer": 667,
+          "ca_hcai_top25_msdrg_hospital_profile:2023:all_payer": 741,
+          "fl_ahca_inpatient_query_tool:2023:all_payer": 387,
+          "fl_ahca_inpatient_query_tool:2023:commercial": 104,
+          "fl_ahca_inpatient_query_tool:2023:medicaid": null,
+          "fl_ahca_inpatient_query_tool:2023:medicaid_managed_care": null,
+          "fl_ahca_inpatient_query_tool:2023:medicare_ffs": 142,
+          "fl_ahca_inpatient_query_tool:2023:medicare_managed_care": 67,
+          "fl_ahca_inpatient_query_tool:2024:all_payer": 394,
+          "fl_ahca_inpatient_query_tool:2024:commercial": 141,
+          "fl_ahca_inpatient_query_tool:2024:medicaid": null,
+          "fl_ahca_inpatient_query_tool:2024:medicaid_managed_care": null,
+          "fl_ahca_inpatient_query_tool:2024:medicare_ffs": 108,
+          "fl_ahca_inpatient_query_tool:2024:medicare_managed_care": 39,
+          "fl_ahca_inpatient_query_tool:2025:all_payer": 430,
+          "fl_ahca_inpatient_query_tool:2025:commercial": 172,
+          "fl_ahca_inpatient_query_tool:2025:medicaid": null,
+          "fl_ahca_inpatient_query_tool:2025:medicaid_managed_care": null,
+          "fl_ahca_inpatient_query_tool:2025:medicare_ffs": 114,
+          "fl_ahca_inpatient_query_tool:2025:medicare_managed_care": null
+        },
+        "state_cells_by_status": {
+          "drg018_not_in_top25_tables": 19,
+          "not_shown_below_display_threshold": 155,
+          "shown": 62
+        },
+        "geo_rows": 56,
+        "geo_national_beneficiaries_by_year_code_place": {
+          "2019:0540T:F": 157,
+          "2020:0540T:F": 212,
+          "2021:0540T:F": 234,
+          "2022:0540T:F": 266,
+          "2023:0540T:F": 544,
+          "2023:0540T:O": 17,
+          "2024:0540T:F": 569,
+          "2024:0540T:O": 34
+        },
+        "geo_states_with_rows_by_year_code": {
+          "2019:0540T": 5,
+          "2020:0540T": 5,
+          "2021:0540T": 6,
+          "2022:0540T": 7,
+          "2023:0540T": 10,
+          "2024:0540T": 14
+        },
+        "payments": {
+          "2017": {
+            "rows": 17510,
+            "by_status": {
+              "no_row": 6225,
+              "published_split": 10394,
+              "split_suppressed": 891
+            },
+            "total_medicare_payment_usd": "6532534960.59",
+            "drug_medicare_payment_usd": "4820288800.94",
+            "non_drug_medicare_payment_usd": "1633599125.10"
+          },
+          "2018": {
+            "rows": 17510,
+            "by_status": {
+              "no_row": 5703,
+              "published_split": 10867,
+              "split_suppressed": 940
+            },
+            "total_medicare_payment_usd": "7341436017.36",
+            "drug_medicare_payment_usd": "5574144402.58",
+            "non_drug_medicare_payment_usd": "1678798986.88"
+          }
+        },
+        "national_rows_by_year_and_code": {
+          "2017:96413": 7017,
+          "2017:96415": 5358,
+          "2017:96417": 3422,
+          "2017:J9312": 0,
+          "2017:Q5115": 0,
+          "2017:Q5119": 0,
+          "2017:Q5123": 0,
+          "2017:J9311": 0,
+          "2017:J9309": 0,
+          "2017:J9349": 0,
+          "2017:J9350": 0,
+          "2017:J9286": 0,
+          "2017:J9321": 0,
+          "2017:J9359": 0,
+          "2017:J9301": 4,
+          "2017:J9033": 0,
+          "2017:J9034": 68,
+          "2017:J9036": 0,
+          "2017:J9056": 0,
+          "2017:J9058": 0,
+          "2017:J9059": 0,
+          "2017:J9310": 1650,
+          "2017:C9467": 0,
+          "2017:C9042": 0,
+          "2017:C9070": 0,
+          "2017:C9084": 0,
+          "2017:C9155": 0,
+          "2018:96413": 7107,
+          "2018:96415": 5324,
+          "2018:96417": 3342,
+          "2018:J9312": 0,
+          "2018:Q5115": 0,
+          "2018:Q5119": 0,
+          "2018:Q5123": 0,
+          "2018:J9311": 0,
+          "2018:J9309": 0,
+          "2018:J9349": 0,
+          "2018:J9350": 0,
+          "2018:J9286": 0,
+          "2018:J9321": 0,
+          "2018:J9359": 0,
+          "2018:J9301": 2,
+          "2018:J9033": 0,
+          "2018:J9034": 77,
+          "2018:J9036": 0,
+          "2018:J9056": 0,
+          "2018:J9058": 0,
+          "2018:J9059": 0,
+          "2018:J9310": 1595,
+          "2018:C9467": 0,
+          "2018:C9042": 0,
+          "2018:C9070": 0,
+          "2018:C9084": 0,
+          "2018:C9155": 0,
+          "2019:96413": 7289,
+          "2019:96415": 5300,
+          "2019:96417": 3331,
+          "2019:J9312": 1487,
+          "2019:Q5115": 0,
+          "2019:Q5119": 0,
+          "2019:Q5123": 0,
+          "2019:J9311": 52,
+          "2019:J9309": 0,
+          "2019:J9349": 0,
+          "2019:J9350": 0,
+          "2019:J9286": 0,
+          "2019:J9321": 0,
+          "2019:J9359": 0,
+          "2019:J9301": 0,
+          "2019:J9033": 7,
+          "2019:J9034": 58,
+          "2019:J9036": 0,
+          "2019:J9056": 0,
+          "2019:J9058": 0,
+          "2019:J9059": 0,
+          "2019:J9310": 0,
+          "2019:C9467": 0,
+          "2019:C9042": 0,
+          "2019:C9070": 0,
+          "2019:C9084": 0,
+          "2019:C9155": 0,
+          "2020:96413": 7264,
+          "2020:96415": 5158,
+          "2020:96417": 3138,
+          "2020:J9312": 935,
+          "2020:Q5115": 83,
+          "2020:Q5119": 39,
+          "2020:Q5123": 0,
+          "2020:J9311": 27,
+          "2020:J9309": 0,
+          "2020:J9349": 0,
+          "2020:J9350": 0,
+          "2020:J9286": 0,
+          "2020:J9321": 0,
+          "2020:J9359": 0,
+          "2020:J9301": 5,
+          "2020:J9033": 0,
+          "2020:J9034": 33,
+          "2020:J9036": 5,
+          "2020:J9056": 0,
+          "2020:J9058": 0,
+          "2020:J9059": 0,
+          "2020:J9310": 0,
+          "2020:C9467": 0,
+          "2020:C9042": 0,
+          "2020:C9070": 0,
+          "2020:C9084": 0,
+          "2020:C9155": 0,
+          "2021:96413": 7210,
+          "2021:96415": 5091,
+          "2021:96417": 3124,
+          "2021:J9312": 500,
+          "2021:Q5115": 96,
+          "2021:Q5119": 364,
+          "2021:Q5123": 5,
+          "2021:J9311": 17,
+          "2021:J9309": 0,
+          "2021:J9349": 0,
+          "2021:J9350": 0,
+          "2021:J9286": 0,
+          "2021:J9321": 0,
+          "2021:J9359": 0,
+          "2021:J9301": 2,
+          "2021:J9033": 1,
+          "2021:J9034": 10,
+          "2021:J9036": 0,
+          "2021:J9056": 0,
+          "2021:J9058": 0,
+          "2021:J9059": 0,
+          "2021:J9310": 0,
+          "2021:C9467": 0,
+          "2021:C9042": 0,
+          "2021:C9070": 0,
+          "2021:C9084": 0,
+          "2021:C9155": 0,
+          "2022:96413": 7300,
+          "2022:96415": 4987,
+          "2022:96417": 3041,
+          "2022:J9312": 364,
+          "2022:Q5115": 85,
+          "2022:Q5119": 415,
+          "2022:Q5123": 38,
+          "2022:J9311": 6,
+          "2022:J9309": 0,
+          "2022:J9349": 0,
+          "2022:J9350": 0,
+          "2022:J9286": 0,
+          "2022:J9321": 0,
+          "2022:J9359": 0,
+          "2022:J9301": 1,
+          "2022:J9033": 0,
+          "2022:J9034": 18,
+          "2022:J9036": 2,
+          "2022:J9056": 0,
+          "2022:J9058": 0,
+          "2022:J9059": 0,
+          "2022:J9310": 0,
+          "2022:C9467": 0,
+          "2022:C9042": 0,
+          "2022:C9070": 0,
+          "2022:C9084": 0,
+          "2022:C9155": 0,
+          "2023:96413": 7514,
+          "2023:96415": 4959,
+          "2023:96417": 3014,
+          "2023:J9312": 317,
+          "2023:Q5115": 79,
+          "2023:Q5119": 335,
+          "2023:Q5123": 40,
+          "2023:J9311": 5,
+          "2023:J9309": 0,
+          "2023:J9349": 0,
+          "2023:J9350": 0,
+          "2023:J9286": 0,
+          "2023:J9321": 0,
+          "2023:J9359": 0,
+          "2023:J9301": 1,
+          "2023:J9033": 2,
+          "2023:J9034": 6,
+          "2023:J9036": 0,
+          "2023:J9056": 0,
+          "2023:J9058": 0,
+          "2023:J9059": 0,
+          "2023:J9310": 0,
+          "2023:C9467": 0,
+          "2023:C9042": 0,
+          "2023:C9070": 0,
+          "2023:C9084": 0,
+          "2023:C9155": 0
+        },
+        "national_rows_by_year_and_generic": {
+          "2017:Ibrutinib": 4180,
+          "2017:Acalabrutinib": 0,
+          "2017:Acalabrutinib Maleate": 0,
+          "2017:Zanubrutinib": 0,
+          "2017:Pirtobrutinib": 0,
+          "2017:Lenalidomide": 6329,
+          "2017:Venetoclax": 118,
+          "2017:Tazemetostat Hydrobromide": 0,
+          "2018:Ibrutinib": 4921,
+          "2018:Acalabrutinib": 43,
+          "2018:Acalabrutinib Maleate": 0,
+          "2018:Zanubrutinib": 0,
+          "2018:Pirtobrutinib": 0,
+          "2018:Lenalidomide": 6735,
+          "2018:Venetoclax": 388,
+          "2018:Tazemetostat Hydrobromide": 0,
+          "2019:Ibrutinib": 5829,
+          "2019:Acalabrutinib": 232,
+          "2019:Acalabrutinib Maleate": 0,
+          "2019:Zanubrutinib": 0,
+          "2019:Pirtobrutinib": 0,
+          "2019:Lenalidomide": 6983,
+          "2019:Venetoclax": 1110,
+          "2019:Tazemetostat Hydrobromide": 0,
+          "2020:Ibrutinib": 6357,
+          "2020:Acalabrutinib": 791,
+          "2020:Acalabrutinib Maleate": 0,
+          "2020:Zanubrutinib": 12,
+          "2020:Pirtobrutinib": 0,
+          "2020:Lenalidomide": 7273,
+          "2020:Venetoclax": 1931,
+          "2020:Tazemetostat Hydrobromide": 1,
+          "2021:Ibrutinib": 6363,
+          "2021:Acalabrutinib": 1817,
+          "2021:Acalabrutinib Maleate": 0,
+          "2021:Zanubrutinib": 154,
+          "2021:Pirtobrutinib": 0,
+          "2021:Lenalidomide": 7357,
+          "2021:Venetoclax": 2328,
+          "2021:Tazemetostat Hydrobromide": 9,
+          "2022:Ibrutinib": 5786,
+          "2022:Acalabrutinib": 2327,
+          "2022:Acalabrutinib Maleate": 136,
+          "2022:Zanubrutinib": 688,
+          "2022:Pirtobrutinib": 0,
+          "2022:Lenalidomide": 8030,
+          "2022:Venetoclax": 2590,
+          "2022:Tazemetostat Hydrobromide": 14,
+          "2023:Ibrutinib": 4909,
+          "2023:Acalabrutinib": 25,
+          "2023:Acalabrutinib Maleate": 2980,
+          "2023:Zanubrutinib": 1819,
+          "2023:Pirtobrutinib": 35,
+          "2023:Lenalidomide": 9045,
+          "2023:Venetoclax": 2698,
+          "2023:Tazemetostat Hydrobromide": 18
+        },
+        "california_statewide_msdrg018": {
+          "2021": "485",
+          "2022": "732",
+          "2023": "801"
+        },
+        "florida_statewide_msdrg018": {
+          "2023": 455,
+          "2024": 490,
+          "2025": 490
+        },
+        "california_facilities_with_drg018_not_mapped_to_ccn": {
+          "2022:106341051": "1",
+          "2023:106341051": "1"
+        },
+        "geography_rows_by_year_and_code": {
+          "2019:0537T": 0,
+          "2019:0538T": 0,
+          "2019:0539T": 0,
+          "2019:0540T": 6,
+          "2020:0537T": 0,
+          "2020:0538T": 0,
+          "2020:0539T": 0,
+          "2020:0540T": 6,
+          "2021:0537T": 0,
+          "2021:0538T": 0,
+          "2021:0539T": 0,
+          "2021:0540T": 7,
+          "2022:0537T": 0,
+          "2022:0538T": 0,
+          "2022:0539T": 0,
+          "2022:0540T": 8,
+          "2023:0537T": 0,
+          "2023:0538T": 0,
+          "2023:0539T": 0,
+          "2023:0540T": 12,
+          "2024:0537T": 0,
+          "2024:0538T": 0,
+          "2024:0539T": 0,
+          "2024:0540T": 17
+        }
+      },
+      "dedup": {
+        "hcp_medicare_partb_treatment_markers_2017_2023": {
+          "candidate_rows": 70456,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0
+        },
+        "hcp_medicare_partd_lymphoma_orals_2017_2023": {
+          "candidate_rows": 87077,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0
+        },
+        "cart_product_program_spending_by_year": {
+          "candidate_rows": 70,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0
+        },
+        "state_cart_hospital_stays_by_payer": {
+          "candidate_rows": 236,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0
+        },
+        "state_medicare_cart_administration_by_year": {
+          "candidate_rows": 56,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0
+        },
+        "lymphoma_product_code_validity": {
+          "candidate_rows": 168,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0
+        },
+        "hcp_medicare_partb_payments_by_year_2017_2018": {
+          "candidate_rows": 35020,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0
+        }
+      },
+      "fingerprints": {
+        "hcp_medicare_partb_treatment_markers_2017_2023": "a607333c422418f89fa579930ed2286d4a35ad4fabb37490ec731f07d30739a0",
+        "hcp_medicare_partd_lymphoma_orals_2017_2023": "94ecc881ead59c9726d4b7e71c393d9b4564dd0d281c80e634102df4a5b044d2",
+        "cart_product_program_spending_by_year": "79c2790375cdc447139a51c07afa032ca3c6fbadfdfd292cdf2e6dfc9fb2418c",
+        "state_cart_hospital_stays_by_payer": "1dec1803e161065648572c9e1fa2141ac08b06f0ee2a75704bebb992ffee9d22",
+        "state_medicare_cart_administration_by_year": "97bb10f2f93016477438111dcbe9b3135e3cf5969bcb9074d04b95226ff09de3",
+        "lymphoma_product_code_validity": "1885b3562784b49ac6ce17383a2a7184c33df4e7a793789e9d96178756cb598b",
+        "hcp_medicare_partb_payments_by_year_2017_2018": "b0595768bdd1cdfd33a63ed2797d01d54d61e2213f4b8e066f5a77f6efdddc14"
+      },
+      "limitations": [
+        "CMS releases a by-Provider-and-Service or Part D row only when it rests on 11 or more beneficiaries (Part D: 11 or more claims); absent rows are not zeros.",
+        "Code validity by year is in lymphoma_product_code_validity.csv, from the January 2021-2025 CMS Level II HCPCS files (the January 2019 and 2020 files were not found at the CMS address pattern; every queried code is listed in a later file with its added and termination dates). For 2017-2018 rituximab was billed under J9310 (terminated 2018-12-31) and rituximab with hyaluronidase under C9467 (2018-04 to 2018-12); both are queried for 2017-2023. Product-specific temporary C codes found and queried: C9042 (bendamustine, 2019-04 to 2019-06), C9070 (tafasitamab, 2021-01 to 2021-03), C9084 (loncastuximab, 2021-10 to 2022-03), C9155 (epcoritamab, 2023-10 to 2023-12). No product-specific code was found for polatuzumab before J9309 (2020-01-01), for mosunetuzumab before J9350 (2023-07-01) or for glofitamab before J9286 (2024-01-01); those products were billed under miscellaneous codes, which are not attributed to any product. Temporary C codes are hospital outpatient codes and are rarely on clinician claims.",
+        "Medicare Part B Spending by Drug covers Part B claims only; CAR-T given in an inpatient stay is paid under Part A and is not in it, so the Part B CAR-T figures are a small outpatient share. The 2024 release carries 2020-2024; 2019 is not included.",
+        "Florida cells under 30 are not displayed (the site disclaimer: fewer than 30 cases shown as N/A, zero cases excluded; the disclaimer is written for the facility pages and is read here as also governing the query tool, whose smallest shown cell is 30); the payer split covers five payer groups only, and MS-DRG 018 includes non-CAR-T immunotherapies. Florida values come from the search's saved tool output of 2026-11-19, not a fresh query.",
+        "Geography and Service: 0537T, 0538T and 0539T have no national or state row in any year 2019-2024 (below the 11-beneficiary rule or not billed separately); 0540T state rows exist only for 5 to 14 states a year, so state rows do not sum to the national row. No 2025 service year is released, so 38225-38228 were not queried.",
+        "Spending by drug: Tecartus and Aucatzyl are not in the Part B file; Abecma, Aucatzyl are absent from Medicaid; Medicaid shows no CAR-T spending in 2020.",
+        "California lists a hospital only when MS-DRG 018 is in one of its top-25 tables; one facility (106341051) with 1 discharge in 2022 and 2023 has no hand-mapped CCN and is left out."
+      ],
+      "defects_open": [],
+      "helpers_outside_scaffold": [
+        "fetch_portal_file: reads the California portal redirect without following it, drops the explicit :443 port of the signed storage address, then fetches through base.fetch",
+        "xlsx_rows: standard-library reader of one worksheet (openpyxl is not installed)"
+      ],
+      "requests_logged": 473
+    },
+    "industry": {
+      "module": "industry",
+      "built_at_utc": "2026-11-20T21:45:18Z",
+      "tables": [
+        {
+          "table": "universe_ownership_interests_2019_2025",
+          "rows": 606,
+          "key": [
+            "record_id"
+          ],
+          "columns": 19,
+          "restricted_columns": [
+            "terms_of_interest"
+          ],
+          "provenance_columns": [
+            "source_file",
+            "source_release_date",
+            "retrieved_at_utc"
+          ]
+        },
+        {
+          "table": "hcp_universe_ownership_features",
+          "rows": 17510,
+          "key": [
+            "npi"
+          ],
+          "columns": 15,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "program_years_scanned",
+            "source_release_date"
+          ]
+        },
+        {
+          "table": "universe_cart_research_payments_2019_2025",
+          "rows": 8023,
+          "key": [
+            "npi",
+            "record_id"
+          ],
+          "columns": 29,
+          "restricted_columns": [
+            "study_name_withheld"
+          ],
+          "provenance_columns": [
+            "source_file",
+            "source_release_date",
+            "retrieved_at_utc"
+          ]
+        },
+        {
+          "table": "publication_industry_disclosures",
+          "rows": 3363,
+          "key": [
+            "pmid"
+          ],
+          "columns": 16,
+          "restricted_columns": [
+            "coi_statement"
+          ],
+          "provenance_columns": [
+            "source_id",
+            "pubmed_date_revised",
+            "retrieved_at_utc"
+          ]
+        },
+        {
+          "table": "core_author_publication_industry_ties",
+          "rows": 4991,
+          "key": [
+            "npi",
+            "pmid"
+          ],
+          "columns": 12,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "source_id",
+            "pubmed_date_revised",
+            "retrieved_at_utc"
+          ]
+        },
+        {
+          "table": "core_hcp_industry_ties_summary",
+          "rows": 500,
+          "key": [
+            "npi"
+          ],
+          "columns": 19,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "inputs",
+            "source_release_date",
+            "retrieved_at_utc"
+          ]
+        },
+        {
+          "table": "hcp_universe_cart_general_payments_by_year",
+          "rows": 39781,
+          "key": [
+            "npi",
+            "program_year"
+          ],
+          "columns": 23,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "source_file",
+            "source_release_date",
+            "retrieved_at_utc"
+          ]
+        },
+        {
+          "table": "cart_general_payments_by_division_year",
+          "rows": 28,
+          "key": [
+            "division_group",
+            "program_year"
+          ],
+          "columns": 14,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "source_table",
+            "source_release_date",
+            "retrieved_at_utc"
+          ]
+        },
+        {
+          "table": "core_hcp_disclosed_ties_by_year",
+          "rows": 1996,
+          "key": [
+            "npi",
+            "publication_year"
+          ],
+          "columns": 16,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "inputs",
+            "source_release_date",
+            "retrieved_at_utc"
+          ]
+        },
+        {
+          "table": "new_publication_industry_disclosures",
+          "rows": 699,
+          "key": [
+            "pmid"
+          ],
+          "columns": 16,
+          "restricted_columns": [
+            "coi_statement"
+          ],
+          "provenance_columns": [
+            "source_id",
+            "pubmed_date_revised",
+            "retrieved_at_utc"
+          ]
+        },
+        {
+          "table": "universe_author_publication_industry_ties",
+          "rows": 1993,
+          "key": [
+            "npi",
+            "pmid"
+          ],
+          "columns": 14,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "source_id",
+            "pubmed_date_revised",
+            "retrieved_at_utc"
+          ]
+        },
+        {
+          "table": "universe_hcp_industry_ties_summary",
+          "rows": 618,
+          "key": [
+            "npi"
+          ],
+          "columns": 19,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "inputs",
+            "source_release_date",
+            "retrieved_at_utc"
+          ]
+        },
+        {
+          "table": "core_hcp_new_paper_ties",
+          "rows": 292,
+          "key": [
+            "npi"
+          ],
+          "columns": 11,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "inputs",
+            "source_release_date",
+            "retrieved_at_utc"
+          ]
+        },
+        {
+          "table": "hcp_universe_cart_research_by_year",
+          "rows": 4732,
+          "key": [
+            "npi",
+            "program_year"
+          ],
+          "columns": 20,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "source_table",
+            "source_release_date",
+            "retrieved_at_utc"
+          ]
+        },
+        {
+          "table": "cart_research_by_division_year",
+          "rows": 28,
+          "key": [
+            "division_group",
+            "program_year"
+          ],
+          "columns": 10,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "source_table",
+            "source_release_date",
+            "retrieved_at_utc"
+          ]
+        }
+      ],
+      "headline": {
+        "universe_npis": 17510,
+        "ownership_rows": 606,
+        "ownership_npis": 86,
+        "ownership_value_of_interest_usd": "20526319.30",
+        "ownership_amount_invested_usd": "4922141.38",
+        "ownership_family_held_rows": 14,
+        "ownership_manufacturers": 16,
+        "cart_manufacturer_ownership_rows": 0,
+        "cart_manufacturer_ownership_npis": 0,
+        "research_rows": 8023,
+        "research_npis": 429,
+        "research_records": 7973,
+        "research_record_usd": "234135105.72",
+        "product_field_rows": 4296,
+        "product_field_npis": 239,
+        "product_field_records": 4272,
+        "product_field_record_usd": "74950073.25",
+        "text_only_rows": 3727,
+        "investigator_rows": 7954,
+        "records_with_nct_id": 194,
+        "study_names_withheld_rows": 1,
+        "papers": 3363,
+        "papers_returned": 3354,
+        "papers_book_records": 37,
+        "papers_with_coi_statement": 1922,
+        "papers_naming_cart_manufacturer": 783,
+        "papers_with_industry_coauthorship": 241,
+        "core_author_links": 4991,
+        "core_author_links_named_with_cart_manufacturer": 1487,
+        "core_author_links_not_named_with_cart_manufacturer": 1434,
+        "core_author_links_undetermined": 2070,
+        "core_hcps_named_with_cart_manufacturer": 261,
+        "core_author_links_with_own_cart_affiliation": 25,
+        "core_hcps_with_cart_product_research_and_disclosed_tie": 139,
+        "core_hcps_with_group_in_both": 130,
+        "by_year_rows": 39781,
+        "by_year_npis": 5683,
+        "by_year_rows_with_records": 13173,
+        "cart_only_usd_2019": "2411044.25",
+        "cart_only_services_usd_2019": "1898221.85",
+        "cart_only_npis_2019": 721,
+        "cart_only_usd_2020": "1161493.98",
+        "cart_only_services_usd_2020": "1054827.51",
+        "cart_only_npis_2020": 764,
+        "cart_only_usd_2021": "1346547.88",
+        "cart_only_services_usd_2021": "1287643.34",
+        "cart_only_npis_2021": 752,
+        "cart_only_usd_2022": "2115356.41",
+        "cart_only_services_usd_2022": "1856059.73",
+        "cart_only_npis_2022": 469,
+        "cart_only_usd_2023": "1537671.76",
+        "cart_only_services_usd_2023": "1310917.50",
+        "cart_only_npis_2023": 1361,
+        "cart_only_usd_2024": "1707096.86",
+        "cart_only_services_usd_2024": "1464353.31",
+        "cart_only_npis_2024": 1839,
+        "cart_only_usd_2025": "2936538.22",
+        "cart_only_services_usd_2025": "2468475.39",
+        "cart_only_npis_2025": 2887,
+        "division_year_rows": 28,
+        "core_cart_only_services_usd_all_years": "5321023.30",
+        "new_papers": 699,
+        "new_papers_returned": 699,
+        "new_papers_with_coi_statement": 471,
+        "new_papers_without_coi_statement": 228,
+        "new_papers_naming_cart_manufacturer": 177,
+        "new_papers_with_industry_coauthorship": 46,
+        "universe_links": 1993,
+        "universe_links_new_papers": 1138,
+        "universe_links_named_with_cart_manufacturer": 432,
+        "universe_links_undetermined": 820,
+        "non_core_npis_with_links": 618,
+        "non_core_npis_named_with_cart_manufacturer": 105,
+        "core_hcps_with_new_papers": 292,
+        "core_hcps_named_on_new_papers": 131,
+        "research_year_rows": 4732,
+        "research_year_npis": 676,
+        "research_year_core_npis": 247,
+        "research_product_field_rows_2019": 628,
+        "research_product_field_npis_2019": 143,
+        "research_product_field_investigator_rows_2019": 527,
+        "research_product_field_rows_2020": 1208,
+        "research_product_field_npis_2020": 127,
+        "research_product_field_investigator_rows_2020": 1186,
+        "research_product_field_rows_2021": 1419,
+        "research_product_field_npis_2021": 178,
+        "research_product_field_investigator_rows_2021": 1402,
+        "research_product_field_rows_2022": 1602,
+        "research_product_field_npis_2022": 218,
+        "research_product_field_investigator_rows_2022": 1558,
+        "research_product_field_rows_2023": 2021,
+        "research_product_field_npis_2023": 208,
+        "research_product_field_investigator_rows_2023": 1982,
+        "research_product_field_rows_2024": 2325,
+        "research_product_field_npis_2024": 245,
+        "research_product_field_investigator_rows_2024": 2292,
+        "research_product_field_rows_2025": 2384,
+        "research_product_field_npis_2025": 281,
+        "research_product_field_investigator_rows_2025": 2354,
+        "ties_by_year_rows": 1996,
+        "ties_by_year_npis": 500,
+        "ties_by_year_named_with_cart_manufacturer": 1487
+      },
+      "dedup": {
+        "universe_ownership_interests_2019_2025": {
+          "candidate_rows": 606,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0
+        },
+        "universe_cart_research_payments_2019_2025": {
+          "candidate_rows": 8023,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0
+        },
+        "universe_author_publication_industry_ties": {
+          "candidate_rows": 1993,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0
+        },
+        "hcp_universe_ownership_features": {
+          "candidate_rows": 17510,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0
+        },
+        "publication_industry_disclosures": {
+          "candidate_rows": 3363,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0
+        },
+        "core_author_publication_industry_ties": {
+          "candidate_rows": 4991,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0
+        },
+        "core_hcp_industry_ties_summary": {
+          "candidate_rows": 500,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0
+        },
+        "hcp_universe_cart_general_payments_by_year": {
+          "candidate_rows": 39781,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0
+        },
+        "cart_general_payments_by_division_year": {
+          "candidate_rows": 28,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0
+        },
+        "core_hcp_disclosed_ties_by_year": {
+          "candidate_rows": 1996,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0
+        },
+        "new_publication_industry_disclosures": {
+          "candidate_rows": 699,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0
+        },
+        "universe_hcp_industry_ties_summary": {
+          "candidate_rows": 618,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0
+        },
+        "core_hcp_new_paper_ties": {
+          "candidate_rows": 292,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0
+        },
+        "hcp_universe_cart_research_by_year": {
+          "candidate_rows": 4732,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0
+        },
+        "cart_research_by_division_year": {
+          "candidate_rows": 28,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0
+        }
+      },
+      "sources": [
+        {
+          "name": "CMS Open Payments program-year archives 2019-2025, Ownership and Research detail files",
+          "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+          "url": "https://download.cms.gov/openpayments/",
+          "release_or_version": "publication 2026-06-30",
+          "retrieved_from_utc": "2026-11-12T03:01:20Z",
+          "retrieved_to_utc": "2026-11-12T03:02:42Z",
+          "how_obtained": "Archives on disk from the 2026-11-11 snapshot, streamed locally; no new download.",
+          "requests": 0,
+          "local_inputs": 7,
+          "terms_class": "US federal government public data",
+          "scans": {
+            "2019": {
+              "members": {
+                "ownership": {
+                  "member": "OP_DTL_OWNRSHP_PGYR2019_P06302026_06032026.csv",
+                  "bytes": 1103890,
+                  "crc32": "4b95864c"
+                },
+                "research": {
+                  "member": "OP_DTL_RSRCH_PGYR2019_P06302026_06032026.csv",
+                  "bytes": 762959011,
+                  "crc32": "c96eb712"
+                }
+              },
+              "ownership_rows_scanned": 3049,
+              "ownership_rows_kept": 62,
+              "research_rows_scanned": 807295,
+              "research_rows_kept": 1940
+            },
+            "2020": {
+              "members": {
+                "ownership": {
+                  "member": "OP_DTL_OWNRSHP_PGYR2020_P06302026_06032026.csv",
+                  "bytes": 1561565,
+                  "crc32": "0ed6c45c"
+                },
+                "research": {
+                  "member": "OP_DTL_RSRCH_PGYR2020_P06302026_06032026.csv",
+                  "bytes": 723157559,
+                  "crc32": "01e45dac"
+                }
+              },
+              "ownership_rows_scanned": 3555,
+              "ownership_rows_kept": 66,
+              "research_rows_scanned": 760295,
+              "research_rows_kept": 2351
+            },
+            "2021": {
+              "members": {
+                "ownership": {
+                  "member": "OP_DTL_OWNRSHP_PGYR2021_P06302026_06032026.csv",
+                  "bytes": 1783597,
+                  "crc32": "b1f207ad"
+                },
+                "research": {
+                  "member": "OP_DTL_RSRCH_PGYR2021_P06302026_06032026.csv",
+                  "bytes": 871858558,
+                  "crc32": "06bac053"
+                }
+              },
+              "ownership_rows_scanned": 4191,
+              "ownership_rows_kept": 101,
+              "research_rows_scanned": 894317,
+              "research_rows_kept": 2514
+            },
+            "2022": {
+              "members": {
+                "ownership": {
+                  "member": "OP_DTL_OWNRSHP_PGYR2022_P06302026_06032026.csv",
+                  "bytes": 1780884,
+                  "crc32": "c9f8f208"
+                },
+                "research": {
+                  "member": "OP_DTL_RSRCH_PGYR2022_P06302026_06032026.csv",
+                  "bytes": 956306630,
+                  "crc32": "2898edfe"
+                }
+              },
+              "ownership_rows_scanned": 4148,
+              "ownership_rows_kept": 106,
+              "research_rows_scanned": 1011616,
+              "research_rows_kept": 2542
+            },
+            "2023": {
+              "members": {
+                "ownership": {
+                  "member": "OP_DTL_OWNRSHP_PGYR2023_P06302026_06032026.csv",
+                  "bytes": 1989969,
+                  "crc32": "ed39a29e"
+                },
+                "research": {
+                  "member": "OP_DTL_RSRCH_PGYR2023_P06302026_06032026.csv",
+                  "bytes": 1046409521,
+                  "crc32": "1f047068"
+                }
+              },
+              "ownership_rows_scanned": 4426,
+              "ownership_rows_kept": 127,
+              "research_rows_scanned": 1092474,
+              "research_rows_kept": 2917
+            },
+            "2024": {
+              "members": {
+                "ownership": {
+                  "member": "OP_DTL_OWNRSHP_PGYR2024_P06302026_06032026.csv",
+                  "bytes": 2216395,
+                  "crc32": "8a9caf2a"
+                },
+                "research": {
+                  "member": "OP_DTL_RSRCH_PGYR2024_P06302026_06032026.csv",
+                  "bytes": 787357633,
+                  "crc32": "65bd7df7"
+                }
+              },
+              "ownership_rows_scanned": 4834,
+              "ownership_rows_kept": 124,
+              "research_rows_scanned": 817215,
+              "research_rows_kept": 3399
+            },
+            "2025": {
+              "members": {
+                "ownership": {
+                  "member": "OP_DTL_OWNRSHP_PGYR2025_P06302026_06032026.csv",
+                  "bytes": 1008744,
+                  "crc32": "b335c469"
+                },
+                "research": {
+                  "member": "OP_DTL_RSRCH_PGYR2025_P06302026_06032026.csv",
+                  "bytes": 897481081,
+                  "crc32": "eff5025e"
+                }
+              },
+              "ownership_rows_scanned": 2646,
+              "ownership_rows_kept": 20,
+              "research_rows_scanned": 931959,
+              "research_rows_kept": 4000
+            }
+          }
+        },
+        {
+          "name": "PubMed records of the 3,363 held PMIDs and the 699 PMIDs of new_publications.csv (NCBI E-utilities efetch, XML)",
+          "publisher": "National Library of Medicine (NLM), NCBI",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+          "release_or_version": "Live PubMed records; DateRevised per paper in the table",
+          "retrieved_from_utc": "2026-11-20T20:37:31Z",
+          "retrieved_to_utc": "2026-11-20T21:21:29Z",
+          "how_obtained": "efetch GET in batches of 200 PMIDs (17 held, 4 new) plus one re-request of PMIDs first missing, at most two requests a second, frozen by fetch().",
+          "requests": 22,
+          "terms_class": "NLM PubMed data, free reuse; abstracts and statements may be publisher copyright (statement text kept local)"
+        }
+      ],
+      "cart_manufacturer_patterns": {
+        "Kite/Gilead": "\\bkite\\b|\\bgilead\\b",
+        "Bristol Myers Squibb/Celgene/Juno": "bristol[- ]?myers|\\bsquibb\\b|\\bbms\\b|\\bcelgene\\b|\\bjuno\\b",
+        "Novartis": "\\bnovartis\\b",
+        "Janssen/Johnson & Johnson": "\\bjans+en\\b|johnson\\s*(?:&|and)\\s*johnson|\\bj\\s?&\\s?j\\b",
+        "Legend Biotech": "\\blegend biotech\\b|(?-i:\\bLegend\\b)",
+        "Autolus": "\\bautolus\\b",
+        "bluebird bio/2seventy bio": "\\bbluebird\\b|\\b2seventy\\b"
+      },
+      "cms_manufacturer_names_matched": {
+        "Autolus": [
+          "Autolus Inc"
+        ],
+        "Bristol Myers Squibb/Celgene/Juno": [
+          "Celgene Corporation",
+          "E.R. Squibb & Sons, L.L.C."
+        ],
+        "Janssen/Johnson & Johnson": [
+          "Janssen Global Services, LLC",
+          "Janssen Research & Development, LLC",
+          "Janssen Scientific Affairs, LLC"
+        ],
+        "Kite/Gilead": [
+          "Gilead Sciences, Inc.",
+          "Kite Pharma, Inc."
+        ],
+        "Legend Biotech": [
+          "Legend Biotech USA Inc."
+        ],
+        "Novartis": [
+          "NOVARTIS PHARMACEUTICALS CORPORATION",
+          "Novartis Pharma AG",
+          "Novartis Pharmaceuticals Corporation"
+        ]
+      },
+      "ownership_cart_manufacturer_names_all_physicians": {
+        "2019": {},
+        "2020": {},
+        "2021": {},
+        "2022": {},
+        "2023": {},
+        "2024": {},
+        "2025": {}
+      },
+      "study_name_screen": "@|\\b\\d{3}[-. )]\\s?\\d{3}[-. ]\\d{4}\\b|\\b\\d+\\s+\\w+(?:\\s\\w+)?\\s(?:street|st|avenue|ave|road|rd|boulevard|blvd|drive|dr|suite|ste|lane|ln|way|parkway|pkwy)\\b|\\b(?:dr|prof)\\b\\.?\\s|\\b(?:mr|mrs|ms)\\.\\s|\\bm\\.?d\\.?,|\\bph\\.?d\\b ; or any first or last name (3+ letters) of an investigator or covered recipient on the record",
+      "statement_parsing_rule": "(status, manufacturer groups) for author `index` of a paper under the statement parsing rule.\n\n    no_statement: no statement. no_cart_manufacturer: the statement names no CAR-T manufacturer, so the author is not\n    named with one. not_structured: a CAR-T manufacturer is named but no author of the paper can be found in the\n    statement, so the statement cannot be read author by author. author_not_named: other authors are found, this\n    one is not. author_named: the author is found; the groups are those named in the sentences that name the author. Passages of a statement that disclose for one author.\n\n    A passage starts at a mention of the author and runs to the next mention of another author, to a sentence\n    (ended by '.' after a lowercase word, a number or a bracket) that opens with general wording such as 'The\n    remaining authors' or 'This study' or with an author tag (initials and a colon or a reporting verb, or 'Dr'), or to\n    the end of the statement, whichever comes first. Another author\n    mentioned right after this one with only commas, semicolons, '&' or 'and' between is co-named and does not end it.",
+      "statement_parsing_precision": {
+        "measure": "Precision of named_with_cart_manufacturer = 1: share of positive (core NPI, PMID) rows whose passage, read by hand, is the author own disclosure and names a manufacturer of the listed groups.",
+        "final_rule": {
+          "draw": "random.seed(5), 30 of all positive rows under the second-pass rule",
+          "checked": 30,
+          "correct": 30,
+          "precision": 1.0
+        },
+        "changed_rows": {
+          "draw": "random.seed(31), 30 of the positive rows whose value or groups changed with the second-pass rule",
+          "checked": 30,
+          "correct": 29,
+          "error": "a passage ran past a co-author tagged by the last word of a compound surname; fixed by matching that word, after which the row is correct",
+          "corrected_by_rule": "two first-pass positives became 0, both first-pass errors (an initials collision, and a passage running into the next author)"
+        },
+        "new_rows": {
+          "draw": "random.seed(1121), 20 of the positive rows of universe_author_publication_industry_ties (held papers of non-core NPIs and 2026 papers)",
+          "checked": 20,
+          "correct": 20,
+          "precision": 1.0,
+          "note": "The 2026 statements use the same initials-and-verb layouts; no new format failed."
+        },
+        "first_pass_rounds": [
+          {
+            "rule": "sentence-only passages",
+            "checked": 20,
+            "correct": 18
+          },
+          {
+            "rule": "sentence plus next-author cut",
+            "checked": 30,
+            "correct": 30
+          },
+          {
+            "rule": "next-author cut with general-wording stops",
+            "checked": 30,
+            "correct": 29
+          },
+          {
+            "rule": "first-pass final rule, random.seed(4242)",
+            "checked": 30,
+            "correct": 30
+          }
+        ]
+      },
+      "statement_parsing_recall": {
+        "measure": "Share of author links with value 0 or blank and a statement present (pool of about 1,450-1,490) that, read by hand, really disclose a CAR-T manufacturer tie for that author.",
+        "random_samples": [
+          {
+            "rule": "first-pass rule",
+            "draw": "random.seed(20261120), 40 links",
+            "missed_ties": 0
+          },
+          {
+            "rule": "second-pass rule",
+            "draw": "random.seed(77), 40 links",
+            "missed_ties": 1,
+            "causes": {
+              "initials_collision": 1,
+              "surname_only": 0,
+              "misspelling": 0,
+              "company_alias": 0,
+              "initials_format": 0
+            }
+          }
+        ],
+        "targeted_scan": {
+          "rule": "first-pass rule",
+          "method": "every pool link whose surname appears within 250 characters before a group name, plus every author passage holding Legend alone, Jansen or Jansssen; candidates read by hand",
+          "candidates": 38,
+          "by_cause": {
+            "surname_only_or_single_initial": 35,
+            "company_alias_legend_alone": 3
+          },
+          "after_second_pass_rule": {
+            "candidates_left": 2,
+            "detail": "one surname that sits inside a company name (not a tie of that author), one paper with two authors of the same surname"
+          }
+        },
+        "estimate": "About 1 missed tie in 40 links with value 0 or blank after the second pass (random sample), mostly from authors who share initials; before the fix, the targeted scan found about 2.5% of the pool."
+      },
+      "fingerprints": {
+        "universe_ownership_interests_2019_2025": "dfd6996944f774f321cc050eb7360ec111e08bc9942245c4fe3b1cda2b582932",
+        "hcp_universe_ownership_features": "2427853beab015dd99e3a2d99574fb46eb990f5b45773c15545c94b5eba8edb1",
+        "universe_cart_research_payments_2019_2025": "d58c782c4bf5c0f9214889a340a7c93d215cb37f1722cf196e7a2c56788bd4c1",
+        "publication_industry_disclosures": "2c98147dd7bbdb0f7122c5949b7f23d411af05d8e094ec386b0d7f01595cbd33",
+        "core_author_publication_industry_ties": "e329152399f77d23e4118abb2996513094ee92b854ab04542c3746f4ef5a8612",
+        "core_hcp_industry_ties_summary": "abb8a41a958d5e1d00db2320e66e665edba6920b9d43602a43597d5775a0477e",
+        "hcp_universe_cart_general_payments_by_year": "00cbd1740af4fe803a417b6f1c74ea1453e3b9ec8836d03e06f121022f30abc3",
+        "cart_general_payments_by_division_year": "af40aba2ee12eb34720c14e6f7f58c9c102451c6d8f819fb0e154f971989cd68",
+        "core_hcp_disclosed_ties_by_year": "859afd3fc81e54d033f2a6052763c81952b22a3db36119ea0878d5b81eeedaf7",
+        "new_publication_industry_disclosures": "31f0a5a42501927085b03c7a380c8c1c9280bfcd0f485a9a8c5858bd58138ac8",
+        "universe_author_publication_industry_ties": "273f7d4f87ff01323d2bcb94ce06e2ca69b17fd895c33fadb4483bcf581a8bc4",
+        "universe_hcp_industry_ties_summary": "41bb72118fcf662eb0ca4b5458d6449674be01d49942d207607bc86a5a585464",
+        "core_hcp_new_paper_ties": "b9c7bf2b335a250f4ef5c7c432e42e69a09270c4e92b752f0196cc2623319797",
+        "hcp_universe_cart_research_by_year": "eca98cc8b4e40f06474e4b172e8cc3d303d988a04ebfc40b15de05940fde075f",
+        "cart_research_by_division_year": "3e183b7ae59ef195bd436524db48504d4690a733a155c453b3a5b100879bd77e"
+      },
+      "limitations": [
+        "Ownership and investment interests are reported by manufacturers and GPOs for physicians only; values are those reported for each program year, so a holding reported in several years is counted once per year in sums.",
+        "No universe NPI holds a reported ownership interest in a listed CAR-T manufacturer in 2019-2025; most universe records are interests in oncology group purchasing organizations.",
+        "Research rows cover non-core universe NPIs; the core HCPs records are in research_payments_2019_2025.csv of 2026-11-11 and are not repeated.",
+        "match_basis study_or_context_text is a text heuristic over the study name and research context (context text itself is not published) and does not confirm the trial intervention.",
+        "Study names are screened by rule for person names on the record, honorifics, e-mail addresses, telephone numbers and street addresses; a name of a person not on the record would pass.",
+        "amount_usd is the record total, repeated on every NPI row of a multi-investigator record; it is not personal income and is not additive across NPIs.",
+        "PubMed carries a conflict-of-interest statement only where the publisher deposited one; a missing statement is not evidence of no ties.",
+        "CAR-T manufacturer names are matched by pattern; Gilead and Novartis and Johnson & Johnson and Bristol Myers Squibb make many non-CAR-T products, so a match is a tie to the company, not to a CAR-T product.",
+        "Author matching in statements uses full names, first name and surname, honorific and surname, initials with surname, and initials; authors sharing initials on one paper cannot be told apart, a surname alone or a misspelled name is not found, and value 0 can therefore hide a tie.",
+        "Manufacturer group patterns match \"Legend\" (capitalised) and \"Janssen\" with any number of s, but not other misspellings such as \"Jannsen\", so groups named for an author are a floor.",
+        "Authors sharing initials, or a surname, on one paper cannot be told apart; the earlier author in the PubMed list takes the mention (about 1 missed tie in 40 value-0 or blank links).",
+        "hcp_universe_cart_general_payments_by_year aggregates universe_cart_general_payments_2019_2025 (2026-11-19) only: an NPI absent from that table has no row (not zero rows), and the yearly values cover the same records as the 2026-11-19 seven-year features.",
+        "hcp_general_payments_by_year (2026-11-11) shares the key (npi, program_year) for core HCPs but holds all general payments and the looser any-slot CAR-T rule; the new yearly table adds the strict rules and is checked to agree with it on any-slot rows and dollars.",
+        "hcp_universe_cart_research_by_year takes core HCPs from research_payments_2019_2025 (2026-11-11) and other NPIs from universe_cart_research_payments_2019_2025 (2026-11-20). Both apply the same match (principal-investigator slot or covered recipient), product rule, text heuristic, lymphoma rule and sole-PI rule; the core table cart_products column also holds text-matched brands, so product_field_brands is read from the core product names instead. studies_named is not fully comparable: one non-core study name withheld by the screen is not counted.",
+        "core_hcp_disclosed_ties_by_year uses the publication year of publications.csv; a statement can describe ties of an earlier period than its year."
+      ],
+      "defects_open": [
+        "efetch returned no record for 9 held PMIDs (34700459-34700463, 34701125, 34701139, 34701146, 34701153: 2021 meeting abstracts indexed in Europe PMC); their rows are not_returned with blank flags."
+      ],
+      "requests_logged": 29
+    },
+    "referral": {
+      "module": "referral",
+      "built_at_utc": "2026-11-20T21:40:23Z",
+      "tables": [
+        {
+          "table": "shared_patient_npi_center_flows_2017_2022",
+          "rows": 147226,
+          "key": [
+            "npi",
+            "ccn",
+            "year"
+          ],
+          "columns": 11,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "source",
+            "source_sha256_prefix",
+            "source_ingested_at_utc"
+          ]
+        },
+        {
+          "table": "shared_patient_npi_longitudinal_2017_2022",
+          "rows": 17510,
+          "key": [
+            "npi"
+          ],
+          "columns": 16,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "source",
+            "source_sha256_prefix",
+            "source_ingested_at_utc"
+          ]
+        },
+        {
+          "table": "shared_patient_npi_link_changes_2017_2022",
+          "rows": 70700,
+          "key": [
+            "npi",
+            "year"
+          ],
+          "columns": 10,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "source",
+            "source_sha256_prefix",
+            "source_ingested_at_utc"
+          ]
+        },
+        {
+          "table": "shared_patient_center_referrer_base_2017_2022",
+          "rows": 1038,
+          "key": [
+            "ccn",
+            "year"
+          ],
+          "columns": 18,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "source",
+            "source_sha256_prefix",
+            "source_ingested_at_utc"
+          ]
+        },
+        {
+          "table": "shared_patient_npi_center_baseline_2009_2015",
+          "rows": 133617,
+          "key": [
+            "npi",
+            "ccn",
+            "year"
+          ],
+          "columns": 12,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "source",
+            "source_sha256_prefix",
+            "source_retrieved_at_utc"
+          ]
+        },
+        {
+          "table": "shared_patient_division_group_flows_2017_2022",
+          "rows": 24,
+          "key": [
+            "division_group",
+            "year"
+          ],
+          "columns": 13,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "source",
+            "source_sha256_prefix",
+            "source_ingested_at_utc"
+          ]
+        },
+        {
+          "table": "shared_patient_baseline_coverage_2009_2015",
+          "rows": 28,
+          "key": [
+            "year",
+            "division_group"
+          ],
+          "columns": 11,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "source",
+            "source_sha256_prefix",
+            "source_retrieved_at_utc"
+          ]
+        },
+        {
+          "table": "shared_patient_npi_core_hcp_links_2017_2022",
+          "rows": 6597,
+          "key": [
+            "npi",
+            "year"
+          ],
+          "columns": 10,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "source",
+            "source_sha256_prefix",
+            "source_ingested_at_utc"
+          ]
+        },
+        {
+          "table": "shared_patient_core_hcp_senders_2017_2022",
+          "rows": 2079,
+          "key": [
+            "npi",
+            "year"
+          ],
+          "columns": 20,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "source",
+            "source_sha256_prefix",
+            "source_ingested_at_utc"
+          ]
+        },
+        {
+          "table": "shared_patient_core_reach_by_group_2017_2022",
+          "rows": 24,
+          "key": [
+            "year",
+            "division_group"
+          ],
+          "columns": 10,
+          "restricted_columns": [],
+          "provenance_columns": [
+            "source",
+            "source_sha256_prefix",
+            "source_ingested_at_utc"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "CareSet DocGraph Hop Teaming annual 2017-2022 (filtered edge tables of the 2026-10-24 snapshot)",
+          "publisher": "CareSet Systems, Inc.",
+          "url": "https://careset.com/data-store/",
+          "release_or_version": "2017: sha256 c69347c74315eb4b; 2018: sha256 ce234bb8e1250fc8; 2019: sha256 81fe3df4e6132ea4; 2020: sha256 1db14620c3c54dd0; 2021: sha256 e9317d142d26e3e7; 2022: sha256 dc05f405bae7a233",
+          "retrieved_from_utc": "2026-10-25T13:54:03Z",
+          "retrieved_to_utc": "2026-10-25T17:16:02Z",
+          "how_obtained": "Local files delivered under the CareSet non-commercial licence before this snapshot; read from Data/interim/2026-10-24/careset (edge table hashes in the local input log); nothing requested from CareSet",
+          "requests": 0,
+          "terms_class": "CC BY-NC-SA 4.0 + addendum",
+          "edge_table_sha256": {
+            "2017": "b0b704f775515551c92c5c747470625f00264195a1898890b51ab5531205a2f8",
+            "2018": "ef88e694efe163c2e5492d24fd7785a0eceac0ca3106b8f038fae806e7e190bf",
+            "2019": "2621d2f205c4e03d95d880d7ed95623dd41d3da65d33c009eaacc5328eb43fe4",
+            "2020": "e69580d965e58645bcbc0a2f9781abf4fb4cd65493188ab1bc62f832bd8e4c1b",
+            "2021": "e3d43df59566f9e18d42e16250ee6a20613ae3db366e36f42e2bdacc855a654e",
+            "2022": "7933f788d17ec279a4c06746dd955a4ecced5168c225bb4efa1cecaa60ba93b2"
+          }
+        },
+        {
+          "name": "CMS Physician Shared Patient Patterns 2009, 180-day window (NBER mirror)",
+          "source_id": "cms_pspp_2009_180",
+          "publisher": "Centers for Medicare & Medicaid Services; mirror by NBER",
+          "url": "https://data.nber.org/physician-shared-patient-patterns/2009/pspp2009_180.zip",
+          "release_or_version": "HTTP Last-Modified Thu, 10 Dec 2015 14:49:12 GMT; member physician-shared-patient-patterns-2009-days180.txt; sha256 7570b7cfa3727beff0fe2cf74cd157e30193f5b75ec4da3374742a6169e91621; CMS date range 01/01/2009 - 07/01/2010",
+          "retrieved_from_utc": "2026-11-20T21:02:06Z",
+          "retrieved_to_utc": "2026-11-20T21:07:21Z",
+          "how_obtained": "One streamed GET of the zip, inflated in memory; only the filtered extract was saved (Data/interim/2026-11-20/referral/pspp2009_180_universe_extract.csv, 1603696 rows, sha256 3dc9cb03bbdce120)",
+          "requests": 1,
+          "bytes_transferred": 1199696142,
+          "lines_read": 119270681,
+          "cms_record_count": 119270681,
+          "lines_not_data": "not saved",
+          "lines_not_data_count": 0,
+          "second_transfer": "",
+          "terms_class": "public domain (US government work)"
+        },
+        {
+          "name": "CMS Physician Shared Patient Patterns 2010, 180-day window (NBER mirror)",
+          "source_id": "cms_pspp_2010_180",
+          "publisher": "Centers for Medicare & Medicaid Services; mirror by NBER",
+          "url": "https://data.nber.org/physician-shared-patient-patterns/2010/pspp2010_180.zip",
+          "release_or_version": "HTTP Last-Modified Thu, 10 Dec 2015 18:28:58 GMT; member physician-shared-patient-patterns-2010-days180.txt; sha256 d1c306bd587798114624a6420418f454b3cb84dc06ffd0ba57d4bf10f2cab42b; CMS date range 01/01/2010 - 07/01/2011",
+          "retrieved_from_utc": "2026-11-20T21:07:21Z",
+          "retrieved_to_utc": "2026-11-20T21:11:20Z",
+          "how_obtained": "One streamed GET of the zip, inflated in memory; only the filtered extract was saved (Data/interim/2026-11-20/referral/pspp2010_180_universe_extract.csv, 1695575 rows, sha256 e46d0af0651e3a7d)",
+          "requests": 1,
+          "bytes_transferred": 1255329761,
+          "lines_read": 124844963,
+          "cms_record_count": 124844963,
+          "lines_not_data": "not saved",
+          "lines_not_data_count": 0,
+          "second_transfer": "",
+          "terms_class": "public domain (US government work)"
+        },
+        {
+          "name": "CMS Physician Shared Patient Patterns 2011, 180-day window (NBER mirror)",
+          "source_id": "cms_pspp_2011_180",
+          "publisher": "Centers for Medicare & Medicaid Services; mirror by NBER",
+          "url": "https://data.nber.org/physician-shared-patient-patterns/2011/pspp2011_180.zip",
+          "release_or_version": "HTTP Last-Modified Thu, 10 Dec 2015 20:02:08 GMT; member physician-shared-patient-patterns-2011-days180.txt; sha256 d3ededa7c8572e3cb5dc4673a9c6b094c6821e9b99a72f16a8d93786f6101d2f; CMS date range 01/01/2011 - 07/01/2012",
+          "retrieved_from_utc": "2026-11-20T21:11:20Z",
+          "retrieved_to_utc": "2026-11-20T21:15:39Z",
+          "how_obtained": "One streamed GET of the zip, inflated in memory; only the filtered extract was saved (Data/interim/2026-11-20/referral/pspp2011_180_universe_extract.csv, 1797535 rows, sha256 e427bc427e199155)",
+          "requests": 1,
+          "bytes_transferred": 1305967119,
+          "lines_read": 129968445,
+          "cms_record_count": 129968445,
+          "lines_not_data": "not saved",
+          "lines_not_data_count": 4,
+          "second_transfer": "",
+          "terms_class": "public domain (US government work)"
+        },
+        {
+          "name": "CMS Physician Shared Patient Patterns 2012, 180-day window (NBER mirror)",
+          "source_id": "cms_pspp_2012_180",
+          "publisher": "Centers for Medicare & Medicaid Services; mirror by NBER",
+          "url": "https://data.nber.org/physician-shared-patient-patterns/2012/pspp2012_180.zip",
+          "release_or_version": "HTTP Last-Modified Fri, 11 Dec 2015 15:44:53 GMT; member physician-shared-patient-patterns-2012-days180.txt; sha256 9d2461a589ff0c3539840598857eac15ae71a4547b5745ff73265215b76b281c; CMS date range 01/01/2012 - 07/01/2013",
+          "retrieved_from_utc": "2026-11-20T21:15:40Z",
+          "retrieved_to_utc": "2026-11-20T21:19:34Z",
+          "how_obtained": "One streamed GET of the zip, inflated in memory; only the filtered extract was saved (Data/interim/2026-11-20/referral/pspp2012_180_universe_extract.csv, 1888893 rows, sha256 49a610cb5b429a1b)",
+          "requests": 1,
+          "bytes_transferred": 1336217767,
+          "lines_read": 133042645,
+          "cms_record_count": 133042645,
+          "lines_not_data": "not saved",
+          "lines_not_data_count": 6,
+          "second_transfer": "",
+          "terms_class": "public domain (US government work)"
+        },
+        {
+          "name": "CMS Physician Shared Patient Patterns 2013, 180-day window (NBER mirror)",
+          "source_id": "cms_pspp_2013_180",
+          "publisher": "Centers for Medicare & Medicaid Services; mirror by NBER",
+          "url": "https://data.nber.org/physician-shared-patient-patterns/2013/pspp2013_180.zip",
+          "release_or_version": "HTTP Last-Modified Fri, 11 Dec 2015 16:08:45 GMT; member physician-shared-patient-patterns-2013-days180.txt; sha256 2dd5329d2f17f5ba74440e408184cd02d4d38a10dbb8f0bbabf890bcefbb3723; CMS date range 01/01/2013 - 07/01/2014",
+          "retrieved_from_utc": "2026-11-20T21:19:34Z",
+          "retrieved_to_utc": "2026-11-20T21:23:37Z",
+          "how_obtained": "One streamed GET of the zip, inflated in memory; only the filtered extract was saved (Data/interim/2026-11-20/referral/pspp2013_180_universe_extract.csv, 1959222 rows, sha256 e4641609a56fdf45)",
+          "requests": 1,
+          "bytes_transferred": 1356763297,
+          "lines_read": 135071996,
+          "cms_record_count": 135071996,
+          "lines_not_data": "not saved",
+          "lines_not_data_count": 5,
+          "second_transfer": "",
+          "terms_class": "public domain (US government work)"
+        },
+        {
+          "name": "CMS Physician Shared Patient Patterns 2014, 180-day window (NBER mirror)",
+          "source_id": "cms_pspp_2014_180",
+          "publisher": "Centers for Medicare & Medicaid Services; mirror by NBER",
+          "url": "https://data.nber.org/physician-shared-patient-patterns/2014/pspp2014_180.zip",
+          "release_or_version": "HTTP Last-Modified Fri, 11 Dec 2015 21:04:24 GMT; member physician-shared-patient-patterns-2014-days180.txt; sha256 4573117352ae4152e903dad06c0a4635924c0ef864c98dec803c0ff04d15bf30; CMS date range 01/01/2014 - 07/01/2015",
+          "retrieved_from_utc": "2026-11-20T20:52:20Z",
+          "retrieved_to_utc": "2026-11-20T20:56:48Z",
+          "how_obtained": "One streamed GET of the zip, inflated in memory; only the filtered extract was saved (Data/interim/2026-11-20/referral/pspp2014_180_universe_extract.csv, 2048133 rows, sha256 a196da75ce4b383c)",
+          "requests": 2,
+          "bytes_transferred": 1391141659,
+          "lines_read": 138614191,
+          "cms_record_count": 138614191,
+          "lines_not_data": [],
+          "lines_not_data_count": 0,
+          "second_transfer": {
+            "retrieval_started_at_utc": "2026-11-20T21:28:57Z",
+            "retrieved_at_utc": "2026-11-20T21:32:39Z",
+            "bytes": 1391141659,
+            "sha256": "4573117352ae4152e903dad06c0a4635924c0ef864c98dec803c0ff04d15bf30",
+            "http_last_modified": "Fri, 11 Dec 2015 21:04:24 GMT",
+            "lines_read": 138614191,
+            "lines_skipped_not_data": 0,
+            "lines_not_data": [],
+            "universe_npis_as_npi1": 10347,
+            "coverage_sha256": "33ef58003ec693318dabfb14b1d00d2c922a6baa1c19a7305b74375cffa7765d"
+          },
+          "terms_class": "public domain (US government work)"
+        },
+        {
+          "name": "CMS Physician Shared Patient Patterns 2015, 180-day window (NBER mirror)",
+          "source_id": "cms_pspp_2015_180",
+          "publisher": "Centers for Medicare & Medicaid Services; mirror by NBER",
+          "url": "https://data.nber.org/physician-shared-patient-patterns/2015/pspp2015_180.zip",
+          "release_or_version": "HTTP Last-Modified Fri, 11 Dec 2015 21:47:07 GMT; member physician-shared-patient-patterns-2015-days180.txt; sha256 f138636097b3258722757b867de27d26e767635d22615944da810ee99c91d97f; CMS date range 01/01/2015 - 10/01/2015",
+          "retrieved_from_utc": "2026-11-20T20:38:34Z",
+          "retrieved_to_utc": "2026-11-20T20:40:37Z",
+          "how_obtained": "One streamed GET of the zip, inflated in memory; only the filtered extract was saved (Data/interim/2026-11-20/referral/pspp2015_180_universe_extract.csv, 1272614 rows, sha256 64be23e7b1520789)",
+          "requests": 2,
+          "bytes_transferred": 664105312,
+          "lines_read": 65739582,
+          "cms_record_count": 65739582,
+          "lines_not_data": [],
+          "lines_not_data_count": 0,
+          "second_transfer": {
+            "retrieval_started_at_utc": "2026-11-20T21:32:39Z",
+            "retrieved_at_utc": "2026-11-20T21:33:05Z",
+            "bytes": 664105312,
+            "sha256": "f138636097b3258722757b867de27d26e767635d22615944da810ee99c91d97f",
+            "http_last_modified": "Fri, 11 Dec 2015 21:47:07 GMT",
+            "lines_read": 65739582,
+            "lines_skipped_not_data": 0,
+            "lines_not_data": [],
+            "universe_npis_as_npi1": 10067,
+            "coverage_sha256": "2e4f55651f123dc73335b3c0e7acff9a13671a9dfe35e69a2eb84d8568c0a74c"
+          },
+          "terms_class": "public domain (US government work)"
+        },
+        {
+          "name": "NBER and CMS documentation of the Physician Shared Patient Patterns files",
+          "publisher": "NBER; Centers for Medicare & Medicaid Services",
+          "url": "https://www.nber.org/research/data/physician-shared-patient-patterns-data",
+          "release_or_version": "landing page last updated 2018-02-13; CMS technical requirements PDF",
+          "retrieved_from_utc": "2026-11-20T20:43:03Z",
+          "retrieved_to_utc": "2026-11-20T20:52:22Z",
+          "how_obtained": "fetch (frozen under Data/raw/2026-11-20/referral)",
+          "requests": 5,
+          "documents": [
+            {
+              "source_url": "https://www.nber.org/research/data/physician-shared-patient-patterns-data",
+              "retrieved_at_utc": "2026-11-20T20:49:09Z",
+              "sha256": "8d7b5e5f47b963384cbbe99ebe5236ea613362c3f2d480427e9ead5a0c2643a7"
+            },
+            {
+              "source_url": "https://data.nber.org/physician-shared-patient-patterns/2015/desc/pspp2015_180/desc.txt",
+              "retrieved_at_utc": "2026-11-20T20:43:03Z",
+              "sha256": "452daa5433d86fe33f7a76b14a2beac463686efef693ff6448360006f57973a7"
+            },
+            {
+              "source_url": "https://data.nber.org/physician-shared-patient-patterns/2015/desc/pspp2015_180/sum.txt",
+              "retrieved_at_utc": "2026-11-20T20:43:04Z",
+              "sha256": "3e2b357c0a557f9f88630361e58b166408f60904d2d0958ebbed91415bb49b2b"
+            },
+            {
+              "source_url": "https://data.nber.org/physician-shared-patient-patterns/docs/physician_shared_patient_patterns_technical_requirements.pdf",
+              "retrieved_at_utc": "2026-11-20T20:52:22Z",
+              "sha256": "c4ba01af4a14008c25974c34ee7d07894dfbc402ade9a753a0a07217c9c782fb"
+            },
+            {
+              "source_url": "https://www.cms.gov/Regulations-and-Guidance/Legislation/FOIA/Referral-Data-FAQs.html",
+              "retrieved_at_utc": "2026-11-20T20:52:22Z",
+              "sha256": "a0196a022cddc8485798c0bf363628335c040d369b7b94dbefc826976ec63fbb"
+            }
+          ],
+          "terms_class": "public domain (US government work)",
+          "other_file_sizes_bytes_not_transferred": {
+            "2015_90": 566928093,
+            "2015_60": 500078949,
+            "2015_30": 355555833
+          }
+        }
+      ],
+      "transfer_bytes_total": 8509221057,
+      "cms_direction": "Directed. The CMS technical requirements (NBER docs folder) say \"A shared relationship is presumed from physician A to physician B\" when B's claim follows A's; output is Initial Physician NPI (NPI 1), Secondary Physician NPI (NPI 2). npi1 is therefore the earlier provider, read here as the sender. Same-day relationships are assigned to the lesser of the two NPIs, so their direction is arbitrary.",
+      "licence": "Derived from CareSet DocGraph Hop Teaming (CareSet Systems, Inc.) under CC BY-NC-SA 4.0 and the CareSet Noncommercial Data License Addendum; shared under the same licence, non-commercial use only, no re-identification of any individual",
+      "grain_decision": "NPI x center x year panel published: the CC BY-NC-SA 4.0 licence grants the right to \"Share the Licensed Material, in whole or in part, for NonCommercial purposes only\" (Section 2(a)(1)); the addendum forbids re-identification of individuals, and every cell aggregates pairs of at least 11 patients. Pair-level edges stay local (size, as before).",
+      "link_rule": "careset.target_centers: a directed edge from a universe NPI to a center organization NPI (that CCN) or to a universe NPI whose hospital_ccns include center CCNs (each such CCN).",
+      "reconciliation_with_2026_10_24_features": {
+        "2017": {
+          "npis_published": 10139,
+          "npis_rebuilt": 10139,
+          "npi_set_mismatch": 0,
+          "patients_mismatch": 0,
+          "partners_mismatch": 0,
+          "mean_wait_mismatch": 0
+        },
+        "2018": {
+          "npis_published": 10798,
+          "npis_rebuilt": 10798,
+          "npi_set_mismatch": 0,
+          "patients_mismatch": 0,
+          "partners_mismatch": 0,
+          "mean_wait_mismatch": 0
+        },
+        "2019": {
+          "npis_published": 11255,
+          "npis_rebuilt": 11255,
+          "npi_set_mismatch": 0,
+          "patients_mismatch": 0,
+          "partners_mismatch": 0,
+          "mean_wait_mismatch": 0
+        },
+        "2020": {
+          "npis_published": 11465,
+          "npis_rebuilt": 11465,
+          "npi_set_mismatch": 0,
+          "patients_mismatch": 0,
+          "partners_mismatch": 0,
+          "mean_wait_mismatch": 0
+        },
+        "2021": {
+          "npis_published": 11949,
+          "npis_rebuilt": 11949,
+          "npi_set_mismatch": 0,
+          "patients_mismatch": 0,
+          "partners_mismatch": 0,
+          "mean_wait_mismatch": 0
+        },
+        "2022": {
+          "npis_published": 12395,
+          "npis_rebuilt": 12395,
+          "npi_set_mismatch": 0,
+          "patients_mismatch": 0,
+          "partners_mismatch": 0,
+          "mean_wait_mismatch": 0
+        }
+      },
+      "headline": {
+        "panel_rows": 147226,
+        "panel_npis": 13802,
+        "panel_centers": 161,
+        "panel_rows_by_year": {
+          "2017": 22861,
+          "2018": 24620,
+          "2019": 25597,
+          "2020": 23726,
+          "2021": 25143,
+          "2022": 25279
+        },
+        "npis_by_link_status": {
+          "linked": 13802,
+          "no_center_link": 1093,
+          "no_outgoing_edge": 2615
+        },
+        "npis_linked_all_six_years": 8580,
+        "npis_primary_center_outside_own_hrr": 5920,
+        "links_gained_by_year": {
+          "2018": 5937,
+          "2019": 5679,
+          "2020": 4284,
+          "2021": 5602,
+          "2022": 5098
+        },
+        "links_lost_by_year": {
+          "2018": 4178,
+          "2019": 4702,
+          "2020": 6155,
+          "2021": 4185,
+          "2022": 4962
+        },
+        "centers_observed_by_year": {
+          "2017": 158,
+          "2018": 159,
+          "2019": 158,
+          "2020": 158,
+          "2021": 159,
+          "2022": 159
+        },
+        "baseline_by_year": {
+          "2009": [
+            16023,
+            6847,
+            5157,
+            1807755
+          ],
+          "2010": [
+            17243,
+            7248,
+            5558,
+            1959688
+          ],
+          "2011": [
+            19086,
+            7716,
+            6038,
+            2187099
+          ],
+          "2012": [
+            20581,
+            8198,
+            6553,
+            2390758
+          ],
+          "2013": [
+            21821,
+            8717,
+            7132,
+            2536346
+          ],
+          "2014": [
+            23270,
+            9240,
+            7794,
+            2736979
+          ],
+          "2015": [
+            15593,
+            8363,
+            7413,
+            1446485
+          ]
+        },
+        "coverage": {
+          "2009 affiliates": [
+            "3857",
+            3663,
+            3559
+          ],
+          "2009 core": [
+            "204",
+            195,
+            193
+          ],
+          "2009 other": [
+            "1040",
+            915,
+            824
+          ],
+          "2009 referring": [
+            "2767",
+            2533,
+            2271
+          ],
+          "2010 affiliates": [
+            "4116",
+            3892,
+            3787
+          ],
+          "2010 core": [
+            "224",
+            215,
+            214
+          ],
+          "2010 other": [
+            "1086",
+            962,
+            861
+          ],
+          "2010 referring": [
+            "2916",
+            2684,
+            2386
+          ],
+          "2011 affiliates": [
+            "4388",
+            4185,
+            4069
+          ],
+          "2011 core": [
+            "238",
+            230,
+            228
+          ],
+          "2011 other": [
+            "1121",
+            989,
+            886
+          ],
+          "2011 referring": [
+            "3042",
+            2810,
+            2533
+          ],
+          "2012 affiliates": [
+            "4672",
+            4479,
+            4381
+          ],
+          "2012 core": [
+            "248",
+            243,
+            240
+          ],
+          "2012 other": [
+            "1169",
+            1034,
+            922
+          ],
+          "2012 referring": [
+            "3175",
+            2922,
+            2655
+          ],
+          "2013 affiliates": [
+            "4999",
+            4789,
+            4688
+          ],
+          "2013 core": [
+            "273",
+            266,
+            264
+          ],
+          "2013 other": [
+            "1220",
+            1075,
+            965
+          ],
+          "2013 referring": [
+            "3335",
+            3074,
+            2800
+          ],
+          "2014 affiliates": [
+            "5311",
+            5104,
+            5020
+          ],
+          "2014 core": [
+            "291",
+            283,
+            282
+          ],
+          "2014 other": [
+            "1266",
+            1098,
+            992
+          ],
+          "2014 referring": [
+            "3479",
+            3205,
+            2946
+          ],
+          "2015 affiliates": [
+            "5211",
+            4931,
+            4754
+          ],
+          "2015 core": [
+            "275",
+            270,
+            270
+          ],
+          "2015 other": [
+            "1197",
+            962,
+            794
+          ],
+          "2015 referring": [
+            "3384",
+            3014,
+            2545
+          ]
+        },
+        "core_links_rows": 6597,
+        "core_sender_rows": 2079,
+        "core_hcps_receiving_by_year": {
+          "2017": 291,
+          "2018": 319,
+          "2019": 329,
+          "2020": 335,
+          "2021": 353,
+          "2022": 355
+        },
+        "core_reach": {
+          "2017 core": [
+            219,
+            21179
+          ],
+          "2017 affiliates": [
+            699,
+            56195
+          ],
+          "2017 referring": [
+            50,
+            3318
+          ],
+          "2017 other": [
+            42,
+            3824
+          ],
+          "2022 core": [
+            298,
+            34711
+          ],
+          "2022 affiliates": [
+            806,
+            78211
+          ],
+          "2022 referring": [
+            43,
+            2955
+          ],
+          "2022 other": [
+            17,
+            758
+          ]
+        },
+        "change_rows_by_status": {
+          "linked": 68001,
+          "not_observed": 2699
+        },
+        "panel_patients_by_year": {
+          "2017": 2622608,
+          "2018": 2862561,
+          "2019": 3073482,
+          "2020": 2831682,
+          "2021": 3100494,
+          "2022": 3231762
+        },
+        "groups": {
+          "affiliates 2017": [
+            5707,
+            "1782124",
+            "0.271"
+          ],
+          "affiliates 2022": [
+            7365,
+            "2342776",
+            "0.202"
+          ],
+          "core 2017": [
+            342,
+            "128818",
+            "0.176"
+          ],
+          "core 2022": [
+            408,
+            "187293",
+            "0.071"
+          ],
+          "other 2017": [
+            986,
+            "159935",
+            "0.505"
+          ],
+          "other 2022": [
+            1075,
+            "110758",
+            "0.489"
+          ],
+          "referring 2017": [
+            3104,
+            "405227",
+            "0.546"
+          ],
+          "referring 2022": [
+            3547,
+            "439559",
+            "0.490"
+          ]
+        }
+      },
+      "dedup": {
+        "shared_patient_npi_center_flows_2017_2022": {
+          "candidate_rows": 147226,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0
+        },
+        "shared_patient_npi_longitudinal_2017_2022": {
+          "candidate_rows": 17510,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0
+        },
+        "shared_patient_npi_link_changes_2017_2022": {
+          "candidate_rows": 70700,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0
+        },
+        "shared_patient_center_referrer_base_2017_2022": {
+          "candidate_rows": 1038,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0
+        },
+        "shared_patient_npi_center_baseline_2009_2015": {
+          "candidate_rows": 133617,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0
+        },
+        "shared_patient_division_group_flows_2017_2022": {
+          "candidate_rows": 24,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0
+        },
+        "shared_patient_baseline_coverage_2009_2015": {
+          "candidate_rows": 28,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0
+        },
+        "shared_patient_npi_core_hcp_links_2017_2022": {
+          "candidate_rows": 6597,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0
+        },
+        "shared_patient_core_hcp_senders_2017_2022": {
+          "candidate_rows": 2079,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0
+        },
+        "shared_patient_core_reach_by_group_2017_2022": {
+          "candidate_rows": 24,
+          "dropped_already_published": 0,
+          "dropped_internal_duplicates": 0
+        }
+      },
+      "limitations": [
+        "Patients are sums of pair-level PATIENT_COUNT, each pair at least 11 Medicare fee-for-service patients, not distinct patients; a patient seen by several physicians counts once per pair. A shared patient is not a referral, and nothing in these tables is specific to CAR-T.",
+        "Core HCP links count pairs to the 500 core NPIs as receivers; most center-linked flow lands on center organization NPIs or on affiliates, so the core tables describe a small part of the flow.",
+        "Hospital affiliations and divisions are 2024/2026 labels applied backwards to 2017-2022.",
+        "Medicare fee-for-service only; disease-agnostic shared patients, not lymphoma referrals.",
+        "The CMS baseline differs from CareSet Hop Teaming: a 180-day follow-on window, beneficiary counts, no wait time, claim types that include hospice, home health, skilled nursing and Medicare Advantage no-pay claims, and same-day pairs assigned to the lesser NPI; 2014 is a full year of initial claims (follow-ups to 2015-07-01) and 2015 stops at 2015-10-01. The two are not one series.",
+        "All seven 180-day CMS files 2009-2015 were transferred, each streamed once (about 8.5 GB in total); the 30, 60 and 90-day files were not.",
+        "The universe, divisions, hospital affiliations and the center set are 2024 facts applied backwards up to fifteen years, so a CMS link to a center describes where the receiving clinician is affiliated now, and early years miss clinicians who were not yet in practice or used other NPIs; the coverage table gives, per year and division group, how many universe NPIs the file sees at all.",
+        "The 2009-2015 baseline and the 2017-2022 CareSet panel are different sources and methods and are never combined into one series.",
+        "Twelve of the 173 centers never receive a universe link 2017-2022; all twelve are children's hospitals (CCN 3300-3399 series), which Medicare fee-for-service data barely reach."
+      ],
+      "defects_open": [
+        "The lines that failed the data test in 2011 (4), 2012 (6) and 2013 (5) were dropped without being saved, so their content is unknown; 2014 and 2015 were re-streamed and their such lines are listed under sources (lines_not_data).",
+        "The NBER landing page and file sizes were first read with curl (HEAD requests) before the module froze the landing page through fetch; the sizes are recorded in sources."
+      ],
+      "requests_logged": 26
+    }
+  }
+}
