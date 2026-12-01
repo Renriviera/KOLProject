@@ -12,20 +12,25 @@ works and what was measured.
 
 ## Run it
 
-Everything runs on this machine. The four steps are needed once; after that only the last one. The second and
-third need data that is not in Git: three table folders and two CMS address files. [USAGE.md](USAGE.md) says
-where each comes from.
+Everything runs on this machine. The first, third and fourth steps are needed once. The third and fourth need
+data that is not in Git: three table folders and two CMS address files. [USAGE.md](USAGE.md) says where each
+comes from, and how to install the model server.
 
 ```bash
-ollama pull qwen3.5:9b                       # the model, 6.6 GB
+brew install youssofal/mtplx/mtplx           # the model server (Apple Silicon); once
+mtplx serve --model Youssofal/Qwen3.5-9B-MTPLX-Optimized-Speed --download --yes --no-auth --reasoning off --context-window 16384
 uv run python -m kolproject.agent.geo        # map outlines and locations (see "Geography" below)
 uv run kolproject-agent-pack                 # the data pack: about 12 seconds, 205 MB
-uv run kolproject-agent-serve                # http://127.0.0.1:8790
+uv run kolproject-agent-serve                # http://127.0.0.1:8790, in a second terminal
 ```
 
-On an Apple M5 Pro the map moves about 3 seconds after a question, the first panels appear at about 5, the
-headline at about 8, and the answer is complete at about 9 to 10 (see "Speed and routing, measured" below). The server loads the model when it
-starts, so the first question is not slower than the rest.
+The model server is MTPLX by default since 2026-11-22. Ollama still works: `ollama pull qwen3.5:9b`, then
+`uv run kolproject-agent-serve --engine ollama`.
+
+On an Apple M5 Pro with MTPLX the map moves about 1.5 to 2 seconds after a question and the answer is complete
+at about 6 to 8; with Ollama the map moves at about 3 seconds and the answer is complete at about 9 to 10 (see
+"Speed and routing, measured" and "A second model server" below). The tool has the model read its instructions
+when it starts, so the first question is not slower than the rest.
 
 ## What is where
 
@@ -72,7 +77,8 @@ Map links are one of three kinds, chosen per question, each with its own legend:
 
 ## Speed and routing, measured
 
-Measured on 2026-11-21 with `uv run kolproject-agent-eval`, each question asked once per run, on an Apple M5 Pro.
+Measured on 2026-11-21 with `uv run kolproject-agent-eval`, each question asked once per run, on an Apple M5 Pro,
+with Ollama as the model server (the default at the time).
 "Before" is the agent as first built; "after" is the agent described above.
 
 | | Before | After, working set | After, held-out set |
@@ -115,6 +121,51 @@ The questions are in [`eval/routing_set.json`](eval/routing_set.json) and
 [`../evaluations/`](../evaluations/) (`agent_routing_baseline.json`, `agent_routing.json`,
 `agent_routing_holdout.json`). A held-out question stays useful only while nobody tunes against it: after fixing
 something a held-out run revealed, add new held-out questions before measuring again.
+
+## A second model server: MTPLX
+
+The loop can talk to two local model servers running the same model: Ollama, and
+[MTPLX](https://www.mtplx.com/models/qwen3.5-9b/), an Apache-2.0 server for Apple Silicon that lets the model
+draft several tokens at once and checks them. MTPLX is the default since 2026-11-22, on the strength of the runs
+below. Choose the other with `--engine ollama` on `kolproject-agent-serve` and `kolproject-agent-eval`, or with
+`KOL_AGENT_ENGINE=ollama`. [USAGE.md](USAGE.md) has the setup.
+
+Both question sets were asked once on MTPLX 2.13.2 on 2026-11-22, with no change to the prompt or the skills:
+
+| | Ollama, 2026-11-21 | MTPLX, 2026-11-22 |
+|---|---|---|
+| Working set (106): every check passed | 100% | 98% (104) |
+| Working set: seconds per answer, median | 9.8 | 8.0 |
+| Working set: answers within 10 seconds | 55% | 80% |
+| Working set: seconds to the first map or panel, median | 2.8 | 1.8 |
+| Held-out set (83): routed correctly | 98% (81) | 99% (82) |
+| Held-out set: seconds per answer, median | 8.9 | 6.0 |
+| Held-out set: answers within 10 seconds | 80% | 92% |
+| Held-out set: seconds to the first map or panel, median | 2.5 | 1.5 |
+
+How to read this:
+
+- **The two columns were measured on different days, and the Mac was short of memory on the second.** On
+  2026-11-22 other apps left about 3 GB free with 15 to 19 GB in swap. Ollama was therefore asked 40 of the
+  working questions again that day: its median was 12.6 seconds against 8.9 for MTPLX on the same 40, and the
+  first map or panel came at 3.8 seconds against 1.8. That same-day pair is the fairer comparison.
+- **With memory free MTPLX is faster still.** Its first 16 working questions, asked before memory ran short,
+  had a median of 6.2 seconds (Ollama on the same 16 the day before: 10.9).
+- **MTPLX refuses a request it cannot find memory for, where Ollama lets the Mac swap.** Its default budget is
+  three quarters of the Mac's memory. On this 48 GB Mac it had to be started with a 12 GB limit, and it still
+  hit 16 failed allocations during the working run. Each time it dropped its saved copy of the prompt and read
+  it again, which costs about 5 seconds, and the loop waits 4 seconds and asks once more after a refusal. No
+  answer in the two full runs was lost, but this is why the working-set median is 8.0 and not near 6.
+- **The weights are not the same file.** The MTPLX pack stores them at 6 bits, so a few choices differ. Two
+  working questions that pass on Ollama failed: research payments were answered with general payments
+  (`pay-05`), and a question about conferences was answered from a clinician's profile instead of being declined
+  (`out-05`). On the held-out set the one miss is the same on both servers.
+- **Answer text is only a little faster.** In three sampled answers the model wrote tool calls at 96 to 160
+  tokens a second and answer sentences at 45 to 51 (Ollama: about 40 for both). Most of the gain is in the first
+  two replies, which is why the map moves about a second sooner.
+
+The result files are `agent_routing_mtplx.json` and `agent_routing_holdout_mtplx.json` in
+[`../evaluations/`](../evaluations/); a full run on Ollama writes the files without `_mtplx`.
 
 ## What the data can and cannot say
 

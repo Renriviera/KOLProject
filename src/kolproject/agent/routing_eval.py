@@ -33,7 +33,12 @@ from ..common import ROOT
 
 SETS = {'working': AGENT / 'eval' / 'routing_set.json', 'holdout': AGENT / 'eval' / 'routing_holdout.json'}
 SET = SETS['working']
-OUT = {'working': ROOT / 'evaluations' / 'agent_routing.json', 'holdout': ROOT / 'evaluations' / 'agent_routing_holdout.json'}
+OUT = {'working': 'agent_routing', 'holdout': 'agent_routing_holdout'}
+
+
+def result_file(which):
+    """Where a full run of a set is written: one file per set and model server, so one run never replaces the other's."""
+    return ROOT / 'evaluations' / (OUT[which] + ('' if loop.ENGINE == 'ollama' else f'_{loop.ENGINE}') + '.json')
 OUTCOMES = ('view', 'ask', 'decline', 'help')
 ROUTING = ('outcome', 'skill', 'entity')  # the three checks that make up "routed correctly"
 CHECKS = ROUTING + ('queries', 'params', 'map', 'caveats', 'text')
@@ -124,7 +129,7 @@ def score(item, final):
     return checks
 
 
-def ask_one(item, con, model=loop.MODEL):
+def ask_one(item, con, model=None):
     """Answer one question and return its record: what the agent chose, each check, and how long it took."""
     memory = {'focus': item['memory']} if item.get('memory') else None
     start = time.time()
@@ -216,7 +221,7 @@ def report(result):
     return '\n'.join(lines)
 
 
-def run(items, con, model=loop.MODEL, label='run', out=None, echo=print):
+def run(items, con, model=None, label='run', out=None, echo=print):
     records = []
     for index, item in enumerate(items, 1):
         try:
@@ -230,7 +235,8 @@ def run(items, con, model=loop.MODEL, label='run', out=None, echo=print):
         records.append(record)
         echo(f"{index:>3}/{len(items)} {record['id']:<8}{'ok' if record['all_checks'] else 'FAIL ' + ','.join(record['failed']):<30}"
              f"{record['seconds']:>6.1f}s  {record['skill']}")
-        result = {'label': label, 'date': date.today().isoformat(), 'model': model, 'questions_in_set': len(items),
+        result = {'label': label, 'date': date.today().isoformat(), 'model': model or loop.MODEL, 'engine': loop.ENGINE,
+                  'questions_in_set': len(items),
                   'summary': summary(records), 'records': records}
         if out:
             out.parent.mkdir(parents=True, exist_ok=True)
@@ -247,7 +253,10 @@ def main():
     parser.add_argument('--out', help='where to write the result (default: evaluations/agent_routing.json, or '
                                       'agent_routing_holdout.json for the held-out set, for a full run)')
     parser.add_argument('--check', action='store_true', help='check both sets against the queries and the pack, ask nothing')
+    parser.add_argument('--engine', choices=list(loop.ENGINES), help='the model server to ask (default: KOL_AGENT_ENGINE, else mtplx)')
     args = parser.parse_args()
+    if args.engine:
+        loop.use_engine(args.engine)
     if not DB.exists():
         raise SystemExit('The data pack is missing. Build it first: uv run kolproject-agent-pack')
     con = connect(readonly=True)
@@ -265,7 +274,7 @@ def main():
         items = [i for i in items if i['group'] in wanted or i['id'] in wanted]
     items = items[:args.limit] if args.limit else items
     from pathlib import Path
-    out = Path(args.out) if args.out else (OUT[args.set] if full else None)
+    out = Path(args.out) if args.out else (result_file(args.set) if full else None)
     result = run(items, con, label=args.label, out=out)
     print(report(result))
 

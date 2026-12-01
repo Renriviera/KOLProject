@@ -21,7 +21,7 @@ uv run pytest
 ```
 
 The evaluation checks the published tables and writes
-`evaluations/processed_validation.json`. It works offline from a fresh clone. On the `cart-kol-navigator` branch it
+`evaluations/processed_validation.json`. It works offline from a fresh clone, but it
 reports the 2026-11-19 and 2026-11-20 snapshots as missing, and one test fails for the same reason, until the three
 newest table folders are in place; [`agent/USAGE.md`](agent/USAGE.md) says how to get them.
 

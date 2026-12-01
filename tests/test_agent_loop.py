@@ -1,11 +1,12 @@
 """The agent turn with a scripted model: step order, fallbacks, caveats and the number check (no model, no pack)."""
+import io
 import json
 import sqlite3
 
 import jsonschema
 import pytest
 
-from kolproject.agent import loop, queries
+from kolproject.agent import loop, queries, routing_eval
 from kolproject.agent.packbase import create_table
 from kolproject.agent.paths import SCHEMAS
 
@@ -439,7 +440,7 @@ def test_tool_calls_run_as_the_model_writes_them_and_a_failed_call_keeps_what_al
     assert labels == ['Choosing how to answer', 'Looking up Alpha', 'Reading demo by year', 'Writing the answer']
     assert [m['role'] for m in seen] == ['system', 'user', 'assistant', 'tool', 'tool', 'assistant', 'tool', 'user']  # the query's result stayed in the conversation
     assert final['view']['panels'][0]['handle'] == 'demo_by_year' and final['trace'][-1]['step'] == 'assemble'
-    monkeypatch.setattr(loop, 'OLLAMA', 'http://127.0.0.1:9/api/chat')
+    monkeypatch.setattr(loop, 'SERVER', 'http://127.0.0.1:9/api/chat')
     assert loop.warm() is None  # no model server: the page still starts
 
 
@@ -458,3 +459,134 @@ def test_the_map_tool_reads_a_highlight_list_written_as_text_and_a_broken_map_do
     view = loop.assemble(turn)
     assert view['map']['unchanged'] is True and view['answer']['headline'] == 'Two years of payments.' and len(view['panels']) == 1
     assert turn.trace[-1]['repaired'][0]['part'] == 'map'
+
+
+class FakeStream:
+    """A server-sent-event response as urllib returns it: an iterable of byte lines usable in a `with`."""
+
+    def __init__(self, chunks):
+        self.lines = [f'data: {json.dumps(c)}\n'.encode() if isinstance(c, dict) else c for c in chunks] + [b'data: [DONE]\n']
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        return False
+
+    def __iter__(self):
+        return iter(self.lines)
+
+    def read(self):
+        return b'{}'
+
+
+def delta(**fields):
+    return {'choices': [{'index': 0, 'delta': fields, 'finish_reason': None}]}
+
+
+def piece(index, name=None, arguments=None, ident=None):
+    function = {k: v for k, v in (('name', name), ('arguments', arguments)) if v is not None}
+    return delta(tool_calls=[{'index': index, 'function': function, **({'id': ident, 'type': 'function'} if ident else {})}])
+
+
+@pytest.fixture
+def mtplx(monkeypatch):
+    """The loop pointed at the OpenAI-protocol engine, with the requests it sends kept for inspection."""
+    sent = []
+    before = loop.ENGINE
+    loop.use_engine('mtplx')
+
+    def serve(chunks):
+        def urlopen(request, timeout=None):
+            sent.append(json.loads(request.data))
+            return FakeStream(chunks)
+        monkeypatch.setattr(loop.urllib.request, 'urlopen', urlopen)
+    yield serve, sent
+    loop.use_engine(before)
+
+
+def test_the_openai_protocol_client_passes_on_each_tool_call_once_its_arguments_are_whole(mtplx):
+    serve, sent = mtplx
+    serve([delta(role='assistant'), b': keep-alive\n', {'choices': [{'index': 0, 'delta': {}}], 'mtplx_progress': {'completion_tokens': 3}},
+           piece(0, name='load_skill', arguments='', ident='call_a'), piece(0, arguments='{"name":"center-profile"}'),
+           piece(1, name='find_entity', arguments='', ident='call_b'), piece(1, arguments='{"text":"Tex'), piece(1, arguments='as","kind":"place"}'),
+           {'choices': [{'index': 0, 'delta': {}, 'finish_reason': 'tool_calls'}],
+            'usage': {'prompt_tokens': 6654, 'completion_tokens': 64, 'prompt_tokens_details': {'cached_tokens': 6634}}}])
+    history = [{'role': 'system', 'content': 'S'}, {'role': 'user', 'content': 'Which centers are in Texas?'}]
+    out = list(loop.chat_events(history, loop.tool_specs(), temperature=0.4))
+    assert [kind for kind, _ in out] == ['call', 'call', 'reply']
+    assert out[0][1] == {'id': 'call_a', 'function': {'name': 'load_skill', 'arguments': {'name': 'center-profile'}}}
+    assert out[1][1]['function'] == {'name': 'find_entity', 'arguments': {'text': 'Texas', 'kind': 'place'}}
+    reply = out[2][1]
+    assert reply['tool_calls'] == [out[0][1], out[1][1]] and 'server_error' not in reply
+    assert reply['stats'] == {**reply['stats'], 'prompt_tokens': 6654, 'output_tokens': 64, 'cached_tokens': 6634}
+    body = sent[0]
+    assert body['model'] == loop.ENGINES['mtplx']['model'] and body['stream'] and body['temperature'] == 0.4 and body['max_tokens'] == 800
+    assert 'options' not in body and 'think' not in body and body['stream_options'] == {'include_usage': True}
+
+
+def test_the_openai_protocol_client_reports_text_broken_calls_and_server_errors(mtplx, monkeypatch):
+    serve, _ = mtplx
+    serve([delta(content='Nine centers '), delta(content='are in Texas.')])
+    out = list(loop.chat_events([{'role': 'user', 'content': 'q'}], []))
+    assert out[:2] == [('text', 'Nine centers '), ('text', 'are in Texas.')] and out[2][1]['content'] == 'Nine centers are in Texas.'
+    # A call whose arguments never become a JSON object is a reply the loop must ask for again; the call before it stands.
+    serve([piece(0, name='load_skill', arguments='{"name":"hcp-profile"}', ident='call_a'), piece(1, name='find_entity', arguments='{"text": "Lock', ident='call_b')])
+    out = list(loop.chat_events([{'role': 'user', 'content': 'q'}], []))
+    assert [kind for kind, _ in out] == ['call', 'reply'] and len(out[1][1]['tool_calls']) == 1
+    assert 'find_entity could not be read' in out[1][1]['server_error']
+    serve([piece(0, name='product_events', ident='call_a')])  # no arguments at all is an empty set of arguments
+    assert list(loop.chat_events([{'role': 'user', 'content': 'q'}], []))[0][1]['function'] == {'name': 'product_events', 'arguments': {}}
+
+    def refuse(request, timeout=None):
+        raise loop.urllib.error.HTTPError(request.full_url, 507, 'Insufficient Storage', {}, io.BytesIO(b'the prompt does not fit'))
+    monkeypatch.setattr(loop.urllib.request, 'urlopen', refuse)
+    refusal = list(loop.chat_events([{'role': 'user', 'content': 'q'}], []))[-1][1]
+    assert refusal['server_error'] == 'the prompt does not fit' and refusal['refused'] is True
+    serve([delta(role='assistant'), {'error': {'message': 'insufficient memory: other apps hold the rest'}}])
+    refusal = list(loop.chat_events([{'role': 'user', 'content': 'q'}], []))[-1][1]
+    assert refusal['server_error'] == 'insufficient memory: other apps hold the rest' and refusal['refused'] is True
+
+
+def test_a_refusal_by_the_model_server_is_tried_once_more_then_ends_the_turn_with_a_plain_message(monkeypatch, con, world):
+    refused = {'content': '', 'tool_calls': [], 'server_error': 'insufficient memory: the Mac ran out of free memory', 'refused': True}
+    monkeypatch.setattr(loop, 'REFUSAL_PAUSE', 0)
+    final, labels, _ = run(monkeypatch, con, [refused, refused, says()])
+    assert final['view']['answer']['headline'] == 'The model server could not take this question.'
+    assert 'ran out of free memory' in final['view']['answer']['text']
+    assert sum(1 for t in final['trace'] if t.get('refused')) == 2  # tried once more after a pause, then stopped
+    # One refusal is followed by a second try, and the turn then goes on as usual.
+    final, labels, _ = run(monkeypatch, con, [refused] + OPENING + [says(QUERY), says(content='Payments to the Alpha orbit rose.')])
+    assert final['results'] and final['view']['answer']['headline'] != 'The model server could not take this question.'
+
+
+def test_a_conversation_is_written_the_same_way_on_every_call_so_the_server_can_reuse_it(mtplx):
+    serve, sent = mtplx
+    serve([delta(content='Done.')])
+    call = {'id': 'call_a', 'function': {'name': 'run_query', 'arguments': {'names': ['center_profile'], 'params': {'ccn': '450076'}}}}
+    unnamed = {'function': {'name': 'find_entity', 'arguments': {'text': 'Tecartus', 'kind': 'product'}}}  # a scripted or Ollama call has no id
+    history = [{'role': 'system', 'content': 'S'}, {'role': 'user', 'content': 'q'}, {'role': 'assistant', 'content': '', 'tool_calls': [call, unnamed]},
+               {'role': 'tool', 'tool_name': 'run_query', 'content': '{"rows": 1}'}, {'role': 'tool', 'tool_name': 'find_entity', 'content': '{}'},
+               {'role': 'user', 'content': 'Continue.'}]
+    list(loop.chat_events(history, []))
+    list(loop.chat_events(history, []))
+    assert sent[0]['messages'] == sent[1]['messages']
+    assistant, first, second = sent[0]['messages'][2:5]
+    assert assistant['content'] is None and [c['id'] for c in assistant['tool_calls']] == ['call_a', 'call_2_1']
+    assert assistant['tool_calls'][0]['function'] == {'name': 'run_query', 'arguments': '{"names": ["center_profile"], "params": {"ccn": "450076"}}'}
+    assert (first['tool_call_id'], second['tool_call_id']) == ('call_a', 'call_2_1') and 'tool_name' not in first
+    assert loop.warm() == 0.0  # the warm-up call is sent in the same protocol
+    assert sent[-1]['max_tokens'] == 1 and sent[-1]['stream'] is False and 'stream_options' not in sent[-1]
+
+
+def test_an_unknown_engine_is_refused_and_the_default_is_mtplx_with_ollama_one_flag_away():
+    assert loop.DEFAULT_ENGINE == 'mtplx' and loop.ENGINE == 'mtplx' and loop.SERVER.endswith('/v1/chat/completions')
+    with pytest.raises(SystemExit) as stop:
+        loop.use_engine('nope')
+    assert 'ollama, mtplx' in str(stop.value) and loop.ENGINE == 'mtplx'
+    try:
+        assert loop.use_engine('ollama')['protocol'] == 'ollama' and loop.SERVER.endswith('/api/chat') and loop.MODEL == 'qwen3.5:9b'
+        assert routing_eval.result_file('holdout').name == 'agent_routing_holdout.json'
+    finally:
+        loop.use_engine('mtplx')
+    assert routing_eval.result_file('working').name == 'agent_routing_mtplx.json'

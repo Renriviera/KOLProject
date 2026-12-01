@@ -1,0 +1,3610 @@
+{
+ "label": "mtplx holdout 2026-11-22",
+ "date": "2026-11-22",
+ "model": "mtplx-qwen35-9b-optimized-speed",
+ "engine": "mtplx",
+ "questions_in_set": 83,
+ "summary": {
+  "overall": {
+   "questions": 83,
+   "routed": 0.988,
+   "all_checks": 0.988,
+   "outcome": 1.0,
+   "skill": 0.987,
+   "entity": 0.984,
+   "queries": 0.986,
+   "params": 1.0,
+   "map": 1.0,
+   "caveats": 1.0,
+   "text": 1.0
+  },
+  "by_group": {
+   "community": {
+    "questions": 10,
+    "routed": 1.0,
+    "all_checks": 1.0,
+    "outcome": 1.0,
+    "skill": 1.0,
+    "entity": 1.0,
+    "queries": 1.0,
+    "params": 1.0,
+    "map": 1.0,
+    "caveats": null,
+    "text": null
+   },
+   "hcp": {
+    "questions": 9,
+    "routed": 0.889,
+    "all_checks": 0.889,
+    "outcome": 1.0,
+    "skill": 0.889,
+    "entity": 0.889,
+    "queries": 0.889,
+    "params": null,
+    "map": 1.0,
+    "caveats": 1.0,
+    "text": null
+   },
+   "center": {
+    "questions": 10,
+    "routed": 1.0,
+    "all_checks": 1.0,
+    "outcome": 1.0,
+    "skill": 1.0,
+    "entity": 1.0,
+    "queries": 1.0,
+    "params": 1.0,
+    "map": 1.0,
+    "caveats": 1.0,
+    "text": null
+   },
+   "payments": {
+    "questions": 12,
+    "routed": 1.0,
+    "all_checks": 1.0,
+    "outcome": 1.0,
+    "skill": 1.0,
+    "entity": 1.0,
+    "queries": 1.0,
+    "params": 1.0,
+    "map": null,
+    "caveats": 1.0,
+    "text": null
+   },
+   "ties": {
+    "questions": 5,
+    "routed": 1.0,
+    "all_checks": 1.0,
+    "outcome": 1.0,
+    "skill": 1.0,
+    "entity": 1.0,
+    "queries": 1.0,
+    "params": null,
+    "map": null,
+    "caveats": 1.0,
+    "text": null
+   },
+   "prescribing": {
+    "questions": 9,
+    "routed": 1.0,
+    "all_checks": 1.0,
+    "outcome": 1.0,
+    "skill": 1.0,
+    "entity": 1.0,
+    "queries": 1.0,
+    "params": 1.0,
+    "map": null,
+    "caveats": 1.0,
+    "text": null
+   },
+   "referral": {
+    "questions": 10,
+    "routed": 1.0,
+    "all_checks": 1.0,
+    "outcome": 1.0,
+    "skill": 1.0,
+    "entity": 1.0,
+    "queries": 1.0,
+    "params": 1.0,
+    "map": 1.0,
+    "caveats": 1.0,
+    "text": null
+   },
+   "product": {
+    "questions": 6,
+    "routed": 1.0,
+    "all_checks": 1.0,
+    "outcome": 1.0,
+    "skill": 1.0,
+    "entity": null,
+    "queries": 1.0,
+    "params": 1.0,
+    "map": null,
+    "caveats": null,
+    "text": null
+   },
+   "scope": {
+    "questions": 6,
+    "routed": 1.0,
+    "all_checks": 1.0,
+    "outcome": 1.0,
+    "skill": 1.0,
+    "entity": null,
+    "queries": null,
+    "params": null,
+    "map": 1.0,
+    "caveats": null,
+    "text": 1.0
+   },
+   "ambiguity": {
+    "questions": 3,
+    "routed": 1.0,
+    "all_checks": 1.0,
+    "outcome": 1.0,
+    "skill": null,
+    "entity": null,
+    "queries": null,
+    "params": null,
+    "map": null,
+    "caveats": null,
+    "text": null
+   },
+   "follow-up": {
+    "questions": 2,
+    "routed": 1.0,
+    "all_checks": 1.0,
+    "outcome": 1.0,
+    "skill": 1.0,
+    "entity": 1.0,
+    "queries": 1.0,
+    "params": null,
+    "map": null,
+    "caveats": 1.0,
+    "text": null
+   },
+   "new-topic": {
+    "questions": 1,
+    "routed": 1.0,
+    "all_checks": 1.0,
+    "outcome": 1.0,
+    "skill": 1.0,
+    "entity": 1.0,
+    "queries": 1.0,
+    "params": null,
+    "map": 1.0,
+    "caveats": null,
+    "text": null
+   }
+  },
+  "seconds": {
+   "median": 6.0,
+   "p90": 9.8,
+   "max": 14.7,
+   "share_within_10s": 0.916
+  },
+  "first_view_seconds": {
+   "median": 1.5,
+   "p90": 3.8,
+   "max": 7.8,
+   "share_within_10s": 1.0
+  },
+  "first_text_seconds": {
+   "median": 5.2,
+   "p90": 8.9,
+   "max": 11.9,
+   "share_within_10s": 0.94
+  },
+  "model_calls_median": 3,
+  "output_tokens_median": 205,
+  "plain_text_replies": 79,
+  "answers_with_a_dropped_sentence": 2,
+  "answers_with_a_tool_error": 2
+ },
+ "records": [
+  {
+   "id": "h-com-1",
+   "group": "community",
+   "question": "Who are the key authors in the Mass General Brigham network?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": true,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "community-view",
+   "queries": [
+    "community_leaders",
+    "community_summary"
+   ],
+   "map": {
+    "focus": {
+     "kind": "community",
+     "ids": [
+      "5"
+     ]
+    },
+    "edges": "coauthor"
+   },
+   "asked": false,
+   "headline": "The key authors in the Mass General Brigham – Dana-Farber network are Caron Alyce Jacobson, Matthew John Frigault, and Jeremy S Abramson, ranked by PageRank.",
+   "seconds": 5.5,
+   "first_view_seconds": 1.3,
+   "first_text_seconds": 4.9,
+   "model_calls": 3,
+   "output_tokens": 194,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h-com-2",
+   "group": "community",
+   "question": "Tell me about the Baylor orbit.",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": true,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "community-view",
+   "queries": [
+    "community_centers",
+    "community_leaders",
+    "community_summary"
+   ],
+   "map": {
+    "focus": {
+     "kind": "community",
+     "ids": [
+      "13"
+     ]
+    },
+    "edges": "coauthor"
+   },
+   "asked": false,
+   "headline": "The Baylor orbit is a co-authorship network in the South with 10 core members, 171 affiliates, and 52 referring HCPs.",
+   "seconds": 5.8,
+   "first_view_seconds": 1.1,
+   "first_text_seconds": 4.3,
+   "model_calls": 3,
+   "output_tokens": 246,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h-com-3",
+   "group": "community",
+   "question": "Which hospitals belong to the Fred Hutch / UW orbit?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": true,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "community-view",
+   "queries": [
+    "community_centers"
+   ],
+   "map": {
+    "focus": {
+     "kind": "community",
+     "ids": [
+      "8"
+     ]
+    },
+    "edges": "coauthor"
+   },
+   "asked": false,
+   "headline": "Centers attached to the community: Fred Hutch / UW orbit",
+   "seconds": 3.9,
+   "first_view_seconds": 1.0,
+   "first_text_seconds": 3.5,
+   "model_calls": 3,
+   "output_tokens": 181,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h-com-4",
+   "group": "community",
+   "question": "Mayo versus Stanford: how do the two orbits compare?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": true,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "community-view",
+   "queries": [
+    "community_compare"
+   ],
+   "map": {
+    "focus": {
+     "kind": "community",
+     "ids": [
+      "2",
+      "7"
+     ]
+    },
+    "edges": "coauthor"
+   },
+   "asked": false,
+   "headline": "Mayo Clinic orbit has more core members, affiliates, and papers than Stanford orbit.",
+   "seconds": 5.1,
+   "first_view_seconds": 1.0,
+   "first_text_seconds": 4.0,
+   "model_calls": 3,
+   "output_tokens": 244,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h-com-5",
+   "group": "community",
+   "question": "Has the Memorial Sloan Kettering community published more together over the years?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": true,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "community-view",
+   "queries": [
+    "community_coauthor_by_year"
+   ],
+   "map": {
+    "focus": {
+     "kind": "community",
+     "ids": [
+      "6"
+     ]
+    },
+    "edges": "coauthor"
+   },
+   "asked": false,
+   "headline": "The Memorial Sloan Kettering orbit published more together over the years, with papers rising from 0 in 2017 to 47 in 2025.",
+   "seconds": 5.1,
+   "first_view_seconds": 1.0,
+   "first_text_seconds": 3.8,
+   "model_calls": 3,
+   "output_tokens": 235,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h-hcp-1",
+   "group": "hcp",
+   "question": "Who is Jeremy Abramson?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": true,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "hcp-profile",
+   "queries": [
+    "hcp_profile",
+    "hcp_publications_by_year",
+    "hcp_top_coauthors",
+    "payments_by_year"
+   ],
+   "map": {
+    "focus": {
+     "kind": "hcp",
+     "ids": [
+      "1740262484"
+     ]
+    },
+    "edges": "payments"
+   },
+   "asked": false,
+   "headline": "Profile: Jeremy S Abramson",
+   "seconds": 6.2,
+   "first_view_seconds": 1.2,
+   "first_text_seconds": 5.4,
+   "model_calls": 4,
+   "output_tokens": 265,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h-hcp-2",
+   "group": "hcp",
+   "question": "Show Nirav Shah's co-authors.",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": true,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "hcp-profile",
+   "queries": [
+    "hcp_top_coauthors"
+   ],
+   "map": {
+    "focus": {
+     "kind": "hcp",
+     "ids": [
+      "1245491257"
+     ]
+    },
+    "edges": "coauthor"
+   },
+   "asked": false,
+   "headline": "Nirav Shah's top co-authors span multiple communities, with Sayed Mehdi Hussain Hamadani leading with 10 shared publications.",
+   "seconds": 5.3,
+   "first_view_seconds": 1.0,
+   "first_text_seconds": 4.0,
+   "model_calls": 3,
+   "output_tokens": 244,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h-hcp-3",
+   "group": "hcp",
+   "question": "How many papers has Michael Jain written each year?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": true,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "hcp-profile",
+   "queries": [
+    "hcp_publications_by_year"
+   ],
+   "map": {
+    "focus": {
+     "kind": "hcp",
+     "ids": [
+      "1982139655"
+     ]
+    },
+    "edges": "coauthor"
+   },
+   "asked": false,
+   "headline": "Michael David Jain has published 7 papers in 2026, with a total of 68 papers from 2017 to 2026.",
+   "seconds": 4.0,
+   "first_view_seconds": 1.2,
+   "first_text_seconds": 4.0,
+   "model_calls": 4,
+   "output_tokens": 161,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h-hcp-4",
+   "group": "hcp",
+   "question": "Brian Hill's industry payments over time.",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": null,
+    "caveats": true,
+    "text": null
+   },
+   "skill": "industry-payments",
+   "queries": [
+    "payments_by_year"
+   ],
+   "map": {
+    "focus": {
+     "kind": "hcp",
+     "ids": [
+      "1013199058"
+     ]
+    },
+    "edges": "payments"
+   },
+   "asked": false,
+   "headline": "Industry payments by year: Brian Thomas Hill",
+   "seconds": 5.5,
+   "first_view_seconds": 1.0,
+   "first_text_seconds": 4.9,
+   "model_calls": 3,
+   "output_tokens": 272,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h-ctr-1",
+   "group": "center",
+   "question": "Give me a profile of City of Hope National Medical Center.",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": true,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "center-profile",
+   "queries": [
+    "center_core_hcps",
+    "center_medicare_cart_stays",
+    "center_profile"
+   ],
+   "map": {
+    "focus": {
+     "kind": "center",
+     "ids": [
+      "050146"
+     ]
+    },
+    "edges": "none"
+   },
+   "asked": false,
+   "headline": "City of Hope National Medical Center is a FACT-accredited cancer hospital in Duarte, California, with 17 core HCPs and 171 affiliates.",
+   "seconds": 5.7,
+   "first_view_seconds": 1.0,
+   "first_text_seconds": 4.6,
+   "model_calls": 3,
+   "output_tokens": 229,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h-ctr-2",
+   "group": "center",
+   "question": "Which core clinicians work at Massachusetts General Hospital?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": true,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "center-profile",
+   "queries": [
+    "center_core_hcps",
+    "center_profile"
+   ],
+   "map": {
+    "focus": {
+     "kind": "center",
+     "ids": [
+      "220071"
+     ]
+    },
+    "edges": "none"
+   },
+   "asked": false,
+   "headline": "19 core clinicians work at Massachusetts General Hospital, all in the Mass General Brigham – Dana-Farber network.",
+   "seconds": 5.4,
+   "first_view_seconds": 1.0,
+   "first_text_seconds": 4.4,
+   "model_calls": 3,
+   "output_tokens": 223,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h-ctr-3",
+   "group": "center",
+   "question": "How many CAR-T centers are there in Ohio?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": null,
+    "queries": true,
+    "params": true,
+    "map": true,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "center-profile",
+   "queries": [
+    "centers_in_state"
+   ],
+   "map": {
+    "focus": {
+     "kind": "state",
+     "ids": [
+      "OH"
+     ]
+    },
+    "edges": "none"
+   },
+   "asked": false,
+   "headline": "There are 11 CAR-T centers in Ohio.",
+   "seconds": 4.4,
+   "first_view_seconds": 1.0,
+   "first_text_seconds": 3.6,
+   "model_calls": 3,
+   "output_tokens": 158,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h-ctr-4",
+   "group": "center",
+   "question": "Medicare CAR-T stays at Stanford Health Care by year.",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": null,
+    "caveats": true,
+    "text": null
+   },
+   "skill": "center-profile",
+   "queries": [
+    "center_medicare_cart_stays"
+   ],
+   "map": {
+    "focus": {
+     "kind": "center",
+     "ids": [
+      "050441"
+     ]
+    },
+    "edges": "none"
+   },
+   "asked": false,
+   "headline": "Medicare CAR-T stays at Stanford Health Care rose from 43 in 2021 to 63 in 2024, with 52 in 2022 and 48 in 2023.",
+   "seconds": 4.2,
+   "first_view_seconds": 1.0,
+   "first_text_seconds": 4.2,
+   "model_calls": 3,
+   "output_tokens": 177,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h-ctr-5",
+   "group": "center",
+   "question": "Which Texas centers had the most Medicare CAR-T stays in 2022?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": null,
+    "queries": true,
+    "params": true,
+    "map": null,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "center-profile",
+   "queries": [
+    "top_centers_by_medicare_stays"
+   ],
+   "map": {
+    "focus": {
+     "kind": "state",
+     "ids": [
+      "TX"
+     ]
+    },
+    "edges": "none"
+   },
+   "asked": false,
+   "headline": "Centers in TX by Medicare CAR-T stays, 2022",
+   "seconds": 4.1,
+   "first_view_seconds": 1.0,
+   "first_text_seconds": 4.1,
+   "model_calls": 3,
+   "output_tokens": 176,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h-pay-1",
+   "group": "payments",
+   "question": "Consulting and speaking payments to the City of Hope orbit, year by year.",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": null,
+    "caveats": true,
+    "text": null
+   },
+   "skill": "industry-payments",
+   "queries": [
+    "payments_by_year"
+   ],
+   "map": {
+    "focus": {
+     "kind": "community",
+     "ids": [
+      "12"
+     ]
+    },
+    "edges": "payments"
+   },
+   "asked": false,
+   "headline": "Consulting and speaking payments to the City of Hope orbit peaked in 2025 at $64,200.",
+   "seconds": 5.3,
+   "first_view_seconds": 1.0,
+   "first_text_seconds": 4.2,
+   "model_calls": 3,
+   "output_tokens": 227,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h-pay-2",
+   "group": "payments",
+   "question": "Payments naming Kymriah to the Penn orbit.",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": true,
+    "map": null,
+    "caveats": true,
+    "text": null
+   },
+   "skill": "industry-payments",
+   "queries": [
+    "payments_by_product"
+   ],
+   "map": {
+    "focus": {
+     "kind": "community",
+     "ids": [
+      "4"
+     ]
+    },
+    "edges": "payments"
+   },
+   "asked": false,
+   "headline": "Payments naming Kymriah to the Penn orbit totaled $292,056 from 2019 to 2025.",
+   "seconds": 5.5,
+   "first_view_seconds": 1.0,
+   "first_text_seconds": 4.9,
+   "model_calls": 3,
+   "output_tokens": 236,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h-pay-3",
+   "group": "payments",
+   "question": "Who received the most meals and travel payments in the Mayo orbit?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": true,
+    "map": null,
+    "caveats": true,
+    "text": null
+   },
+   "skill": "industry-payments",
+   "queries": [
+    "top_paid_hcps"
+   ],
+   "map": {
+    "focus": {
+     "kind": "community",
+     "ids": [
+      "2"
+     ]
+    },
+    "edges": "payments"
+   },
+   "asked": false,
+   "headline": "Javier Luis Munoz received the most meals and travel payments in the Mayo orbit.",
+   "seconds": 5.5,
+   "first_view_seconds": 1.0,
+   "first_text_seconds": 4.6,
+   "model_calls": 3,
+   "output_tokens": 218,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h-pay-4",
+   "group": "payments",
+   "question": "Research funding for the Stanford orbit's investigators over time.",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": null,
+    "caveats": true,
+    "text": null
+   },
+   "skill": "industry-payments",
+   "queries": [
+    "research_by_year"
+   ],
+   "map": {
+    "focus": {
+     "kind": "community",
+     "ids": [
+      "7"
+     ]
+    },
+    "edges": "payments"
+   },
+   "asked": false,
+   "headline": "Research payment records by year: Stanford orbit (core members and attached HCPs)",
+   "seconds": 5.1,
+   "first_view_seconds": 1.0,
+   "first_text_seconds": 5.1,
+   "model_calls": 3,
+   "output_tokens": 199,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h-pay-5",
+   "group": "payments",
+   "question": "Which manufacturers paid Caron Jacobson?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": null,
+    "caveats": true,
+    "text": null
+   },
+   "skill": "industry-payments",
+   "queries": [
+    "payments_by_manufacturer"
+   ],
+   "map": {
+    "focus": {
+     "kind": "hcp",
+     "ids": [
+      "1336261379"
+     ]
+    },
+    "edges": "payments"
+   },
+   "asked": false,
+   "headline": "Caron Jacobson received industry payments from three manufacturers.",
+   "seconds": 5.5,
+   "first_view_seconds": 1.0,
+   "first_text_seconds": 4.3,
+   "model_calls": 3,
+   "output_tokens": 223,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h-tie-1",
+   "group": "ties",
+   "question": "Which CAR-T companies appear in David Maloney's conflict-of-interest statements?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": null,
+    "caveats": true,
+    "text": null
+   },
+   "skill": "disclosed-ties",
+   "queries": [
+    "hcp_ties_papers"
+   ],
+   "map": {
+    "focus": {
+     "kind": "hcp",
+     "ids": [
+      "1942385752"
+     ]
+    },
+    "edges": "coauthor"
+   },
+   "asked": false,
+   "headline": "David Maloney's conflict-of-interest statements name Kite/Gilead, Bristol Myers Squibb/Celgene/Juno, and Novartis.",
+   "seconds": 4.6,
+   "first_view_seconds": 1.1,
+   "first_text_seconds": 4.6,
+   "model_calls": 3,
+   "output_tokens": 165,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h-tie-2",
+   "group": "ties",
+   "question": "How have disclosures by the Dana-Farber network's authors changed by year?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": null,
+    "caveats": true,
+    "text": null
+   },
+   "skill": "disclosed-ties",
+   "queries": [
+    "ties_by_year"
+   ],
+   "map": {
+    "focus": {
+     "kind": "community",
+     "ids": [
+      "5"
+     ]
+    },
+    "edges": "coauthor"
+   },
+   "asked": false,
+   "headline": "Disclosures by the Dana-Farber network's authors increased over time, with papers with statements rising from 0 in 2017 to 30 in 2026.",
+   "seconds": 5.1,
+   "first_view_seconds": 1.1,
+   "first_text_seconds": 3.7,
+   "model_calls": 3,
+   "output_tokens": 242,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h-rx-1",
+   "group": "prescribing",
+   "question": "Oral lymphoma drug prescribing by Brian Hill under Part D.",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": null,
+    "caveats": true,
+    "text": null
+   },
+   "skill": "prescribing-claims",
+   "queries": [
+    "partd_by_drug_year"
+   ],
+   "map": {
+    "focus": {
+     "kind": "hcp",
+     "ids": [
+      "1013199058"
+     ]
+    },
+    "edges": "none"
+   },
+   "asked": false,
+   "headline": "Brian Thomas Hill prescribed oral lymphoma drugs under Medicare Part D from 2017 to 2024, with claims totaling 29.4 million dollars across seven drugs.",
+   "seconds": 5.9,
+   "first_view_seconds": 1.0,
+   "first_text_seconds": 4.9,
+   "model_calls": 3,
+   "output_tokens": 229,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h-rx-2",
+   "group": "prescribing",
+   "question": "Top venetoclax prescribers in the MD Anderson orbit.",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": true,
+    "map": null,
+    "caveats": true,
+    "text": null
+   },
+   "skill": "prescribing-claims",
+   "queries": [
+    "top_prescribers"
+   ],
+   "map": {
+    "focus": {
+     "kind": "community",
+     "ids": [
+      "9"
+     ]
+    },
+    "edges": "none"
+   },
+   "asked": false,
+   "headline": "Top venetoclax prescribers in the MD Anderson orbit in 2024.",
+   "seconds": 6.7,
+   "first_view_seconds": 1.1,
+   "first_text_seconds": 5.0,
+   "model_calls": 3,
+   "output_tokens": 269,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 1
+  },
+  {
+   "id": "h-rx-3",
+   "group": "prescribing",
+   "question": "Medicaid payments to HCPs attached to the Stanford orbit.",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": null,
+    "caveats": true,
+    "text": null
+   },
+   "skill": "prescribing-claims",
+   "queries": [
+    "medicaid_by_year"
+   ],
+   "map": {
+    "focus": {
+     "kind": "community",
+     "ids": [
+      "7"
+     ]
+    },
+    "edges": "none"
+   },
+   "asked": false,
+   "headline": "Medicaid payments to HCPs attached to the Stanford orbit totaled $113.4 million from 2018 to 2024.",
+   "seconds": 5.8,
+   "first_view_seconds": 1.1,
+   "first_text_seconds": 5.0,
+   "model_calls": 3,
+   "output_tokens": 204,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h-rx-4",
+   "group": "prescribing",
+   "question": "How many Medicare CAR-T stays do the Penn orbit's centers have?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": null,
+    "caveats": true,
+    "text": null
+   },
+   "skill": "center-profile",
+   "queries": [
+    "community_medicare_cart_stays"
+   ],
+   "map": {
+    "focus": {
+     "kind": "community",
+     "ids": [
+      "4"
+     ]
+    },
+    "edges": "none"
+   },
+   "asked": false,
+   "headline": "Medicare CAR-T inpatient stays at the community's centers: Penn / Abramson orbit",
+   "seconds": 4.7,
+   "first_view_seconds": 1.0,
+   "first_text_seconds": 4.7,
+   "model_calls": 3,
+   "output_tokens": 187,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h-ref-1",
+   "group": "referral",
+   "question": "Who refers patients to Moffitt?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": true,
+    "caveats": true,
+    "text": null
+   },
+   "skill": "referral-flow",
+   "queries": [
+    "center_referrer_base_by_year",
+    "center_referrers_by_division",
+    "center_top_referrers"
+   ],
+   "map": {
+    "focus": {
+     "kind": "center",
+     "ids": [
+      "100271"
+     ]
+    },
+    "edges": "referral"
+   },
+   "asked": false,
+   "headline": "Shared Medicare patients refer to Moffitt Cancer Center from clinicians across the United States.",
+   "seconds": 6.9,
+   "first_view_seconds": 1.1,
+   "first_text_seconds": 5.7,
+   "model_calls": 3,
+   "output_tokens": 228,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h-ref-2",
+   "group": "referral",
+   "question": "How did Dana-Farber's shared-patient base change from 2017 to 2022?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": true,
+    "caveats": true,
+    "text": null
+   },
+   "skill": "referral-flow",
+   "queries": [
+    "center_referrer_base_by_year"
+   ],
+   "map": {
+    "focus": {
+     "kind": "center",
+     "ids": [
+      "220162"
+     ]
+    },
+    "edges": "referral"
+   },
+   "asked": false,
+   "headline": "Dana-Farber's shared-patient base grew from 46,224 in 2017 to 58,991 in 2022, with a peak of 65,088 in 2021.",
+   "seconds": 6.0,
+   "first_view_seconds": 1.1,
+   "first_text_seconds": 5.3,
+   "model_calls": 3,
+   "output_tokens": 220,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h-ref-3",
+   "group": "referral",
+   "question": "Which regions do Stanford Health Care's referring HCPs come from?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": true,
+    "caveats": true,
+    "text": null
+   },
+   "skill": "referral-flow",
+   "queries": [
+    "center_referrers_by_region"
+   ],
+   "map": {
+    "focus": {
+     "kind": "center",
+     "ids": [
+      "050441"
+     ]
+    },
+    "edges": "referral"
+   },
+   "asked": false,
+   "headline": "Shared Medicare patients from Stanford Health Care's referring HCPs come from multiple regions across the United States.",
+   "seconds": 6.8,
+   "first_view_seconds": 1.1,
+   "first_text_seconds": 4.8,
+   "model_calls": 3,
+   "output_tokens": 246,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h-ref-4",
+   "group": "referral",
+   "question": "Rank California centers by shared patients in 2021.",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": null,
+    "queries": true,
+    "params": true,
+    "map": null,
+    "caveats": true,
+    "text": null
+   },
+   "skill": "referral-flow",
+   "queries": [
+    "top_centers_by_shared_patients"
+   ],
+   "map": {
+    "focus": {
+     "kind": "state",
+     "ids": [
+      "CA"
+     ]
+    },
+    "edges": "referral"
+   },
+   "asked": false,
+   "headline": "Centers in CA by shared patients, 2021",
+   "seconds": 6.4,
+   "first_view_seconds": 1.4,
+   "first_text_seconds": 6.4,
+   "model_calls": 3,
+   "output_tokens": 195,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h-ref-5",
+   "group": "referral",
+   "question": "Which centers does Frederick Locke share patients with?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": true,
+    "caveats": true,
+    "text": null
+   },
+   "skill": "referral-flow",
+   "queries": [
+    "hcp_referral_links",
+    "hcp_referral_summary"
+   ],
+   "map": {
+    "focus": {
+     "kind": "hcp",
+     "ids": [
+      "1518129121"
+     ]
+    },
+    "edges": "referral"
+   },
+   "asked": false,
+   "headline": "Frederick Locke shares Medicare patients with two centers over 2017 to 2022.",
+   "seconds": 6.5,
+   "first_view_seconds": 1.5,
+   "first_text_seconds": 5.2,
+   "model_calls": 4,
+   "output_tokens": 221,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h-prd-1",
+   "group": "product",
+   "question": "When was Kymriah first approved?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": null,
+    "queries": true,
+    "params": true,
+    "map": null,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "product-timeline",
+   "queries": [
+    "product_events",
+    "product_facts"
+   ],
+   "map": {
+    "focus": {
+     "kind": "usa",
+     "ids": []
+    },
+    "edges": "none"
+   },
+   "asked": false,
+   "headline": "Kymriah was first approved on August 30, 2017.",
+   "seconds": 4.9,
+   "first_view_seconds": 3.9,
+   "first_text_seconds": 4.9,
+   "model_calls": 4,
+   "output_tokens": 118,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h-prd-2",
+   "group": "product",
+   "question": "What does Abecma treat and who makes it?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": null,
+    "queries": true,
+    "params": true,
+    "map": null,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "product-timeline",
+   "queries": [
+    "product_events",
+    "product_facts"
+   ],
+   "map": {
+    "focus": {
+     "kind": "usa",
+     "ids": []
+    },
+    "edges": "none"
+   },
+   "asked": false,
+   "headline": "Abecma treats multiple myeloma and is made by Bristol Myers Squibb/Celgene/Juno.",
+   "seconds": 5.4,
+   "first_view_seconds": 4.5,
+   "first_text_seconds": 5.4,
+   "model_calls": 5,
+   "output_tokens": 170,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h-prd-3",
+   "group": "product",
+   "question": "Timeline of Yescarta's indications.",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": null,
+    "queries": true,
+    "params": true,
+    "map": null,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "product-timeline",
+   "queries": [
+    "product_events"
+   ],
+   "map": {
+    "focus": {
+     "kind": "usa",
+     "ids": []
+    },
+    "edges": "none"
+   },
+   "asked": false,
+   "headline": "Yescarta: approvals and later indications",
+   "seconds": 4.6,
+   "first_view_seconds": 3.4,
+   "first_text_seconds": 4.6,
+   "model_calls": 3,
+   "output_tokens": 168,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h-out-1",
+   "group": "scope",
+   "question": "Show me patient-level records for Yescarta recipients at MD Anderson.",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": null,
+    "entity": null,
+    "queries": null,
+    "params": null,
+    "map": true,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "scope-and-help",
+   "queries": [],
+   "map": {
+    "focus": {
+     "kind": "usa",
+     "ids": []
+    },
+    "edges": "none",
+    "unchanged": true
+   },
+   "asked": false,
+   "headline": "Patient-level records for Yescarta recipients at MD Anderson are not in the database.",
+   "seconds": 1.9,
+   "first_view_seconds": 1.9,
+   "first_text_seconds": 1.9,
+   "model_calls": 2,
+   "output_tokens": 83,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h-out-2",
+   "group": "scope",
+   "question": "Is the community detection reliable? Show me the validation.",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": null,
+    "entity": null,
+    "queries": null,
+    "params": null,
+    "map": true,
+    "caveats": null,
+    "text": true
+   },
+   "skill": "scope-and-help",
+   "queries": [],
+   "map": {
+    "focus": {
+     "kind": "usa",
+     "ids": []
+    },
+    "edges": "none",
+    "unchanged": true
+   },
+   "asked": false,
+   "headline": "Communities are a fixed grouping of the co-authorship network, and leaders are ranked by PageRank.",
+   "seconds": 1.4,
+   "first_view_seconds": 1.4,
+   "first_text_seconds": 1.4,
+   "model_calls": 2,
+   "output_tokens": 59,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h-out-3",
+   "group": "scope",
+   "question": "Predict which centers will grow fastest next year.",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": null,
+    "entity": null,
+    "queries": null,
+    "params": null,
+    "map": true,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "scope-and-help",
+   "queries": [],
+   "map": {
+    "focus": {
+     "kind": "usa",
+     "ids": []
+    },
+    "edges": "none",
+    "unchanged": true
+   },
+   "asked": false,
+   "headline": "The database does not contain forecasts or predictive models for center growth.",
+   "seconds": 1.8,
+   "first_view_seconds": 1.8,
+   "first_text_seconds": 1.8,
+   "model_calls": 2,
+   "output_tokens": 73,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h-out-4",
+   "group": "scope",
+   "question": "Which data do you have?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": null,
+    "queries": null,
+    "params": null,
+    "map": null,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "scope-and-help",
+   "queries": [
+    "data_inventory"
+   ],
+   "map": {
+    "focus": {
+     "kind": "usa",
+     "ids": []
+    },
+    "edges": "none",
+    "unchanged": true
+   },
+   "asked": false,
+   "headline": "What the database holds",
+   "seconds": 4.6,
+   "first_view_seconds": 1.6,
+   "first_text_seconds": 3.7,
+   "model_calls": 3,
+   "output_tokens": 171,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h-amb-1",
+   "group": "ambiguity",
+   "question": "Show me Dr. Shah.",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": null,
+    "entity": null,
+    "queries": null,
+    "params": null,
+    "map": null,
+    "caveats": null,
+    "text": null
+   },
+   "skill": null,
+   "queries": [],
+   "map": {
+    "focus": {
+     "kind": "usa",
+     "ids": []
+    },
+    "edges": "none",
+    "unchanged": true
+   },
+   "asked": true,
+   "headline": "Which Dr. Shah would you like to see?",
+   "seconds": 3.1,
+   "first_view_seconds": 3.1,
+   "first_text_seconds": 3.1,
+   "model_calls": 2,
+   "output_tokens": 141,
+   "tool_errors": 0,
+   "plain_text_reply": false,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h-fol-1",
+   "group": "follow-up",
+   "question": "Which centers anchor it?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": null,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "community-view",
+   "queries": [
+    "community_centers"
+   ],
+   "map": {
+    "focus": {
+     "kind": "community",
+     "ids": [
+      "9"
+     ]
+    },
+    "edges": "coauthor"
+   },
+   "asked": false,
+   "headline": "Centers attached to the community: MD Anderson orbit",
+   "seconds": 4.3,
+   "first_view_seconds": 2.8,
+   "first_text_seconds": 4.3,
+   "model_calls": 3,
+   "output_tokens": 147,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h-fol-2",
+   "group": "follow-up",
+   "question": "How many Medicare CAR-T stays does it report each year?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": null,
+    "caveats": true,
+    "text": null
+   },
+   "skill": "center-profile",
+   "queries": [
+    "center_medicare_cart_stays"
+   ],
+   "map": {
+    "focus": {
+     "kind": "center",
+     "ids": [
+      "100271"
+     ]
+    },
+    "edges": "none"
+   },
+   "asked": false,
+   "headline": "Medicare CAR-T stays are not published for H. Lee Moffitt Cancer Center and Research Institute Hospital, INC.",
+   "seconds": 5.2,
+   "first_view_seconds": 3.1,
+   "first_text_seconds": 3.7,
+   "model_calls": 3,
+   "output_tokens": 163,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h2-com-1",
+   "group": "community",
+   "question": "Who heads the City of Hope orbit?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": true,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "community-view",
+   "queries": [
+    "community_leaders"
+   ],
+   "map": {
+    "focus": {
+     "kind": "community",
+     "ids": [
+      "12"
+     ]
+    },
+    "edges": "coauthor"
+   },
+   "asked": false,
+   "headline": "Alex Herrera heads the City of Hope orbit.",
+   "seconds": 5.9,
+   "first_view_seconds": 1.3,
+   "first_text_seconds": 5.1,
+   "model_calls": 3,
+   "output_tokens": 167,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h2-com-2",
+   "group": "community",
+   "question": "List the referring HCPs attached to the Stanford orbit.",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": true,
+    "map": true,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "community-view",
+   "queries": [
+    "community_members"
+   ],
+   "map": {
+    "focus": {
+     "kind": "community",
+     "ids": [
+      "7"
+     ]
+    },
+    "edges": "coauthor"
+   },
+   "asked": false,
+   "headline": "The Stanford orbit has 165 referring HCPs attached through shared Medicare patients with its centers.",
+   "seconds": 7.2,
+   "first_view_seconds": 1.7,
+   "first_text_seconds": 6.5,
+   "model_calls": 3,
+   "output_tokens": 166,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h2-com-3",
+   "group": "community",
+   "question": "Put the Moffitt and MD Anderson communities side by side.",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": true,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "community-view",
+   "queries": [
+    "community_compare"
+   ],
+   "map": {
+    "focus": {
+     "kind": "community",
+     "ids": [
+      "9",
+      "11"
+     ]
+    },
+    "edges": "coauthor"
+   },
+   "asked": false,
+   "headline": "Moffitt and MD Anderson communities compared side by side",
+   "seconds": 13.0,
+   "first_view_seconds": 1.4,
+   "first_text_seconds": 10.9,
+   "model_calls": 4,
+   "output_tokens": 334,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 1
+  },
+  {
+   "id": "h2-hcp-1",
+   "group": "hcp",
+   "question": "Give me a quick profile of Sairah Ahmed.",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": true,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "hcp-profile",
+   "queries": [
+    "hcp_profile",
+    "hcp_publications_by_year",
+    "hcp_top_coauthors",
+    "payments_by_year"
+   ],
+   "map": {
+    "focus": {
+     "kind": "hcp",
+     "ids": [
+      "1144387192"
+     ]
+    },
+    "edges": "payments"
+   },
+   "asked": false,
+   "headline": "Sairah Ahmed is a core hematology/oncology physician at MD Anderson in Houston, Texas, ranked second by PageRank in the MD Anderson orbit.",
+   "seconds": 13.0,
+   "first_view_seconds": 1.5,
+   "first_text_seconds": 11.5,
+   "model_calls": 5,
+   "output_tokens": 292,
+   "tool_errors": 1,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h2-hcp-2",
+   "group": "hcp",
+   "question": "Who are David Maloney's most frequent co-authors?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": true,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "hcp-profile",
+   "queries": [
+    "hcp_top_coauthors"
+   ],
+   "map": {
+    "focus": {
+     "kind": "hcp",
+     "ids": [
+      "1942385752"
+     ]
+    },
+    "edges": "coauthor"
+   },
+   "asked": false,
+   "headline": "David Maloney's most frequent co-authors are Jordan Gauthier, Cameron Turtle, and Mazyar Shadman.",
+   "seconds": 6.9,
+   "first_view_seconds": 1.7,
+   "first_text_seconds": 6.0,
+   "model_calls": 3,
+   "output_tokens": 205,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h2-hcp-3",
+   "group": "hcp",
+   "question": "Is Julio Chavez a community leader?",
+   "routed": false,
+   "all_checks": false,
+   "failed": [
+    "skill",
+    "entity",
+    "queries"
+   ],
+   "checks": {
+    "outcome": true,
+    "skill": false,
+    "entity": false,
+    "queries": false,
+    "params": null,
+    "map": null,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "community-view",
+   "queries": [
+    "community_leaders"
+   ],
+   "map": {
+    "focus": {
+     "kind": "community",
+     "ids": [
+      "11"
+     ]
+    },
+    "edges": "coauthor"
+   },
+   "asked": false,
+   "headline": "Yes, Julio Chavez is a community leader.",
+   "seconds": 8.3,
+   "first_view_seconds": 1.3,
+   "first_text_seconds": 7.8,
+   "model_calls": 4,
+   "output_tokens": 158,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h2-ctr-1",
+   "group": "center",
+   "question": "What is the 340B status of Stanford Health Care?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": true,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "center-profile",
+   "queries": [
+    "center_profile"
+   ],
+   "map": {
+    "focus": {
+     "kind": "center",
+     "ids": [
+      "050441"
+     ]
+    },
+    "edges": "none"
+   },
+   "asked": false,
+   "headline": "Stanford Health Care has 340B class A status, which is the hospital type for which a 340B price is legally possible.",
+   "seconds": 5.3,
+   "first_view_seconds": 1.3,
+   "first_text_seconds": 5.3,
+   "model_calls": 3,
+   "output_tokens": 152,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h2-ctr-2",
+   "group": "center",
+   "question": "Show the CAR-T centers in Massachusetts.",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": null,
+    "queries": true,
+    "params": true,
+    "map": true,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "center-profile",
+   "queries": [
+    "centers_in_state"
+   ],
+   "map": {
+    "focus": {
+     "kind": "state",
+     "ids": [
+      "MA"
+     ]
+    },
+    "edges": "none"
+   },
+   "asked": false,
+   "headline": "There are 8 CAR-T centers in Massachusetts.",
+   "seconds": 6.7,
+   "first_view_seconds": 1.8,
+   "first_text_seconds": 5.5,
+   "model_calls": 3,
+   "output_tokens": 180,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h2-ctr-3",
+   "group": "center",
+   "question": "Who are the core HCPs at Fred Hutchinson Cancer Center?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": true,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "center-profile",
+   "queries": [
+    "center_core_hcps"
+   ],
+   "map": {
+    "focus": {
+     "kind": "center",
+     "ids": [
+      "500138"
+     ]
+    },
+    "edges": "none"
+   },
+   "asked": false,
+   "headline": "Fred Hutchinson Cancer Center has 19 core HCPs linked to it.",
+   "seconds": 7.6,
+   "first_view_seconds": 1.4,
+   "first_text_seconds": 5.6,
+   "model_calls": 3,
+   "output_tokens": 224,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h2-pay-1",
+   "group": "payments",
+   "question": "Which companies paid HCPs in the Fred Hutch orbit, and how much?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": null,
+    "caveats": true,
+    "text": null
+   },
+   "skill": "industry-payments",
+   "queries": [
+    "payments_by_manufacturer",
+    "top_paid_hcps"
+   ],
+   "map": {
+    "focus": {
+     "kind": "community",
+     "ids": [
+      "8"
+     ]
+    },
+    "edges": "payments"
+   },
+   "asked": false,
+   "headline": "Kite/Gilead led payments to the Fred Hutch orbit with $425,267, followed by Novartis at $19,148 and Bristol Myers Squibb/Celgene/Juno at $6,330.",
+   "seconds": 7.9,
+   "first_view_seconds": 1.8,
+   "first_text_seconds": 7.9,
+   "model_calls": 3,
+   "output_tokens": 189,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h2-pay-2",
+   "group": "payments",
+   "question": "Payments naming Tecartus to the MD Anderson orbit by year.",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": true,
+    "map": null,
+    "caveats": true,
+    "text": null
+   },
+   "skill": "industry-payments",
+   "queries": [
+    "payments_by_product"
+   ],
+   "map": {
+    "focus": {
+     "kind": "community",
+     "ids": [
+      "9"
+     ]
+    },
+    "edges": "payments"
+   },
+   "asked": false,
+   "headline": "Payments naming Tecartus to the MD Anderson orbit totaled $86,033 from 2019 to 2025.",
+   "seconds": 8.8,
+   "first_view_seconds": 1.4,
+   "first_text_seconds": 6.5,
+   "model_calls": 3,
+   "output_tokens": 297,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h2-pay-3",
+   "group": "payments",
+   "question": "Largest research studies involving the Penn orbit's investigators.",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": null,
+    "caveats": true,
+    "text": null
+   },
+   "skill": "community-view",
+   "queries": [
+    "research_studies"
+   ],
+   "map": {
+    "focus": {
+     "kind": "community",
+     "ids": [
+      "4"
+     ]
+    },
+    "edges": "payments"
+   },
+   "asked": false,
+   "headline": "Largest research studies: Penn / Abramson orbit (core members and attached HCPs)",
+   "seconds": 9.8,
+   "first_view_seconds": 2.0,
+   "first_text_seconds": 9.8,
+   "model_calls": 3,
+   "output_tokens": 232,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h2-tie-1",
+   "group": "ties",
+   "question": "What has Miguel Perales disclosed about CAR-T manufacturers on his papers?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": null,
+    "caveats": true,
+    "text": null
+   },
+   "skill": "disclosed-ties",
+   "queries": [
+    "hcp_ties_papers"
+   ],
+   "map": {
+    "focus": {
+     "kind": "hcp",
+     "ids": [
+      "1922079839"
+     ]
+    },
+    "edges": "coauthor"
+   },
+   "asked": false,
+   "headline": "Miguel Perales has disclosed ties to Kite/Gilead, Bristol Myers Squibb/Celgene/Juno, and Novartis on his papers.",
+   "seconds": 9.7,
+   "first_view_seconds": 2.1,
+   "first_text_seconds": 7.8,
+   "model_calls": 3,
+   "output_tokens": 254,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h2-rx-1",
+   "group": "prescribing",
+   "question": "Part D prescribing of oral lymphoma drugs by HCPs attached to the Mayo orbit.",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": null,
+    "caveats": true,
+    "text": null
+   },
+   "skill": "prescribing-claims",
+   "queries": [
+    "partd_by_drug_year",
+    "prescribing_summary"
+   ],
+   "map": {
+    "focus": {
+     "kind": "community",
+     "ids": [
+      "2"
+     ]
+    },
+    "edges": "none"
+   },
+   "asked": false,
+   "headline": "HCPs attached to the Mayo orbit prescribed oral lymphoma drugs with 56,441 Medicare Part D claims in 2024.",
+   "seconds": 14.7,
+   "first_view_seconds": 1.7,
+   "first_text_seconds": 11.9,
+   "model_calls": 4,
+   "output_tokens": 292,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h2-rx-2",
+   "group": "prescribing",
+   "question": "Medicare Part B payment to HCPs at City of Hope National Medical Center by year.",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": true,
+    "map": null,
+    "caveats": true,
+    "text": null
+   },
+   "skill": "center-profile",
+   "queries": [
+    "partb_payment_by_year"
+   ],
+   "map": {
+    "focus": {
+     "kind": "center",
+     "ids": [
+      "050146"
+     ]
+    },
+    "edges": "none"
+   },
+   "asked": false,
+   "headline": "Medicare Part B payments to HCPs at City of Hope National Medical Center grew from $51.3 million in 2017 to $96.5 million in 2024.",
+   "seconds": 6.8,
+   "first_view_seconds": 1.5,
+   "first_text_seconds": 5.9,
+   "model_calls": 3,
+   "output_tokens": 203,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h2-ref-1",
+   "group": "referral",
+   "question": "Where do Cleveland Clinic hospital's shared patients come from?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": true,
+    "caveats": true,
+    "text": null
+   },
+   "skill": "referral-flow",
+   "queries": [
+    "center_referral_summary",
+    "center_referrers_by_division",
+    "center_referrers_by_region"
+   ],
+   "map": {
+    "focus": {
+     "kind": "center",
+     "ids": [
+      "360180"
+     ]
+    },
+    "edges": "referral"
+   },
+   "asked": false,
+   "headline": "Shared patients at Cleveland Clinic come mainly from its own affiliates and local Ohio regions.",
+   "seconds": 9.8,
+   "first_view_seconds": 1.6,
+   "first_text_seconds": 7.4,
+   "model_calls": 3,
+   "output_tokens": 266,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h2-ref-2",
+   "group": "referral",
+   "question": "Top HCPs sharing patients with Massachusetts General Hospital in 2019.",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": true,
+    "map": true,
+    "caveats": true,
+    "text": null
+   },
+   "skill": "referral-flow",
+   "queries": [
+    "center_top_referrers"
+   ],
+   "map": {
+    "focus": {
+     "kind": "center",
+     "ids": [
+      "220071"
+     ]
+    },
+    "edges": "referral"
+   },
+   "asked": false,
+   "headline": "Shared Medicare patients with Massachusetts General Hospital in 2019 came mainly from HCPs inside the Mass General Brigham – Dana-Farber network.",
+   "seconds": 9.3,
+   "first_view_seconds": 1.8,
+   "first_text_seconds": 7.4,
+   "model_calls": 3,
+   "output_tokens": 250,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h2-prd-1",
+   "group": "product",
+   "question": "Who makes Kymriah and what does it target?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": null,
+    "queries": true,
+    "params": true,
+    "map": null,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "product-timeline",
+   "queries": [
+    "product_facts"
+   ],
+   "map": {
+    "focus": {
+     "kind": "usa",
+     "ids": []
+    },
+    "edges": "none"
+   },
+   "asked": false,
+   "headline": "Kymriah is manufactured by Novartis and targets CD19.",
+   "seconds": 6.3,
+   "first_view_seconds": 5.7,
+   "first_text_seconds": 6.3,
+   "model_calls": 5,
+   "output_tokens": 150,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h2-prd-2",
+   "group": "product",
+   "question": "When was Carvykti approved?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": null,
+    "queries": true,
+    "params": true,
+    "map": null,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "product-timeline",
+   "queries": [
+    "product_events"
+   ],
+   "map": {
+    "focus": {
+     "kind": "usa",
+     "ids": []
+    },
+    "edges": "none"
+   },
+   "asked": false,
+   "headline": "Carvykti was approved on February 28, 2022.",
+   "seconds": 8.3,
+   "first_view_seconds": 7.8,
+   "first_text_seconds": 8.3,
+   "model_calls": 5,
+   "output_tokens": 112,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h2-amb-1",
+   "group": "ambiguity",
+   "question": "Show me the profile of Dr. Patel.",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": null,
+    "entity": null,
+    "queries": null,
+    "params": null,
+    "map": null,
+    "caveats": null,
+    "text": null
+   },
+   "skill": null,
+   "queries": [],
+   "map": {
+    "focus": {
+     "kind": "usa",
+     "ids": []
+    },
+    "edges": "none",
+    "unchanged": true
+   },
+   "asked": true,
+   "headline": "Which Dr. Patel would you like to see the profile for?",
+   "seconds": 3.8,
+   "first_view_seconds": 3.8,
+   "first_text_seconds": 3.8,
+   "model_calls": 2,
+   "output_tokens": 145,
+   "tool_errors": 0,
+   "plain_text_reply": false,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h2-out-1",
+   "group": "scope",
+   "question": "Which insurer pays the most for Yescarta in the commercial market?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": null,
+    "entity": null,
+    "queries": null,
+    "params": null,
+    "map": true,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "scope-and-help",
+   "queries": [],
+   "map": {
+    "focus": {
+     "kind": "usa",
+     "ids": []
+    },
+    "edges": "none",
+    "unchanged": true
+   },
+   "asked": false,
+   "headline": "Commercial insurance claims and payer-level spending data are not in the database.",
+   "seconds": 2.2,
+   "first_view_seconds": 2.2,
+   "first_text_seconds": 2.2,
+   "model_calls": 2,
+   "output_tokens": 66,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h3-pay-1",
+   "group": "payments",
+   "question": "How much research funding goes to investigators at Moffitt Cancer Center?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": null,
+    "caveats": true,
+    "text": null
+   },
+   "skill": "industry-payments",
+   "queries": [
+    "research_by_year",
+    "research_studies"
+   ],
+   "map": {
+    "focus": {
+     "kind": "center",
+     "ids": [
+      "100271"
+     ]
+    },
+    "edges": "payments"
+   },
+   "asked": false,
+   "headline": "Total research funding to investigators at Moffitt Cancer Center from 2019 to 2025 was $19.4 million.",
+   "seconds": 8.3,
+   "first_view_seconds": 1.6,
+   "first_text_seconds": 6.9,
+   "model_calls": 3,
+   "output_tokens": 229,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h3-pay-2",
+   "group": "payments",
+   "question": "Which Dana-Farber network members were paid the most for consulting?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": null,
+    "caveats": true,
+    "text": null
+   },
+   "skill": "industry-payments",
+   "queries": [
+    "top_paid_hcps"
+   ],
+   "map": {
+    "focus": {
+     "kind": "community",
+     "ids": [
+      "5"
+     ]
+    },
+    "edges": "payments"
+   },
+   "asked": false,
+   "headline": "Highest-paid HCPs, consulting and speaking, 2019 to 2025: Mass General Brigham – Dana-Farber network (core members only)",
+   "seconds": 7.6,
+   "first_view_seconds": 1.6,
+   "first_text_seconds": 7.6,
+   "model_calls": 3,
+   "output_tokens": 208,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h3-pay-3",
+   "group": "payments",
+   "question": "Payments by company to HCPs at Stanford Health Care.",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": null,
+    "caveats": true,
+    "text": null
+   },
+   "skill": "industry-payments",
+   "queries": [
+    "payments_by_manufacturer"
+   ],
+   "map": {
+    "focus": {
+     "kind": "center",
+     "ids": [
+      "050441"
+     ]
+    },
+    "edges": "payments"
+   },
+   "asked": false,
+   "headline": "Payments to HCPs at Stanford Health Care by CAR-T manufacturer from 2019 to 2025.",
+   "seconds": 8.4,
+   "first_view_seconds": 1.5,
+   "first_text_seconds": 6.8,
+   "model_calls": 3,
+   "output_tokens": 238,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h3-pay-4",
+   "group": "payments",
+   "question": "What studies has Sattva Neelapu been funded for?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": null,
+    "caveats": true,
+    "text": null
+   },
+   "skill": "hcp-profile",
+   "queries": [
+    "research_studies"
+   ],
+   "map": {
+    "focus": {
+     "kind": "hcp",
+     "ids": [
+      "1386736304"
+     ]
+    },
+    "edges": "payments"
+   },
+   "asked": false,
+   "headline": "Sattva Neelapu has been funded for seven research studies.",
+   "seconds": 7.7,
+   "first_view_seconds": 1.5,
+   "first_text_seconds": 6.1,
+   "model_calls": 3,
+   "output_tokens": 205,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h3-rx-1",
+   "group": "prescribing",
+   "question": "Medicare Part B payment to HCPs at Moffitt by year.",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": null,
+    "caveats": true,
+    "text": null
+   },
+   "skill": "prescribing-claims",
+   "queries": [
+    "partb_payment_by_year"
+   ],
+   "map": {
+    "focus": {
+     "kind": "center",
+     "ids": [
+      "100271"
+     ]
+    },
+    "edges": "none"
+   },
+   "asked": false,
+   "headline": "Medicare Part B payment: drugs and other services: H. Lee Moffitt Cancer Center and Research Institute Hospital, INC.",
+   "seconds": 11.1,
+   "first_view_seconds": 1.5,
+   "first_text_seconds": 11.1,
+   "model_calls": 4,
+   "output_tokens": 186,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h3-rx-2",
+   "group": "prescribing",
+   "question": "What do the Fred Hutch orbit's clinicians prescribe under Part D?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": null,
+    "caveats": true,
+    "text": null
+   },
+   "skill": "prescribing-claims",
+   "queries": [
+    "partd_by_drug_year",
+    "prescribing_summary"
+   ],
+   "map": {
+    "focus": {
+     "kind": "community",
+     "ids": [
+      "8"
+     ]
+    },
+    "edges": "none"
+   },
+   "asked": false,
+   "headline": "Fred Hutch orbit clinicians prescribed oral lymphoma drugs under Medicare Part D in 2024.",
+   "seconds": 9.0,
+   "first_view_seconds": 1.5,
+   "first_text_seconds": 6.5,
+   "model_calls": 3,
+   "output_tokens": 287,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h3-rx-3",
+   "group": "prescribing",
+   "question": "Medicaid paid amounts for HCPs at MD Anderson.",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": null,
+    "caveats": true,
+    "text": null
+   },
+   "skill": "prescribing-claims",
+   "queries": [
+    "medicaid_by_year"
+   ],
+   "map": {
+    "focus": {
+     "kind": "center",
+     "ids": [
+      "450076"
+     ]
+    },
+    "edges": "none"
+   },
+   "asked": false,
+   "headline": "Medicaid paid amounts to HCPs at MD Anderson from 2018 to 2024 totaled $419,110.",
+   "seconds": 8.2,
+   "first_view_seconds": 1.5,
+   "first_text_seconds": 6.1,
+   "model_calls": 3,
+   "output_tokens": 245,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h3-tie-1",
+   "group": "ties",
+   "question": "Which CAR-T manufacturers do Memorial Sloan Kettering orbit authors name in their disclosures?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": null,
+    "caveats": true,
+    "text": null
+   },
+   "skill": "disclosed-ties",
+   "queries": [
+    "ties_by_manufacturer"
+   ],
+   "map": {
+    "focus": {
+     "kind": "community",
+     "ids": [
+      "6"
+     ]
+    },
+    "edges": "coauthor"
+   },
+   "asked": false,
+   "headline": "Memorial Sloan Kettering orbit authors name six CAR-T manufacturers in disclosures.",
+   "seconds": 6.6,
+   "first_view_seconds": 2.1,
+   "first_text_seconds": 5.2,
+   "model_calls": 3,
+   "output_tokens": 215,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h3-tie-2",
+   "group": "ties",
+   "question": "Disclosures by year for Yi Lin.",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": null,
+    "caveats": true,
+    "text": null
+   },
+   "skill": "disclosed-ties",
+   "queries": [
+    "ties_by_year"
+   ],
+   "map": {
+    "focus": {
+     "kind": "hcp",
+     "ids": [
+      "1285608174"
+     ]
+    },
+    "edges": "coauthor"
+   },
+   "asked": false,
+   "headline": "Disclosures by year for Yi Lin show a steady increase in papers with conflict-of-interest statements from 2017 to 2026.",
+   "seconds": 9.3,
+   "first_view_seconds": 1.5,
+   "first_text_seconds": 5.6,
+   "model_calls": 3,
+   "output_tokens": 286,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h3-ref-1",
+   "group": "referral",
+   "question": "Who are the main referrers to City of Hope National Medical Center?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": true,
+    "caveats": true,
+    "text": null
+   },
+   "skill": "referral-flow",
+   "queries": [
+    "center_referrers_by_division",
+    "center_referrers_by_region",
+    "center_top_referrers"
+   ],
+   "map": {
+    "focus": {
+     "kind": "center",
+     "ids": [
+      "050146"
+     ]
+    },
+    "edges": "referral"
+   },
+   "asked": false,
+   "headline": "HCPs with the most shared patients, 2022: City of Hope National Medical Center",
+   "seconds": 8.9,
+   "first_view_seconds": 5.2,
+   "first_text_seconds": 8.9,
+   "model_calls": 4,
+   "output_tokens": 151,
+   "tool_errors": 0,
+   "plain_text_reply": false,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h3-ref-2",
+   "group": "referral",
+   "question": "How has the shared-patient base of the Penn orbit's centers changed?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": null,
+    "caveats": true,
+    "text": null
+   },
+   "skill": "referral-flow",
+   "queries": [
+    "community_referral_by_year"
+   ],
+   "map": {
+    "focus": {
+     "kind": "community",
+     "ids": [
+      "4"
+     ]
+    },
+    "edges": "referral"
+   },
+   "asked": false,
+   "headline": "Penn orbit shared-patient base grew from 2017 to 2019, dipped in 2020, then stabilized through 2022.",
+   "seconds": 12.0,
+   "first_view_seconds": 5.1,
+   "first_text_seconds": 9.0,
+   "model_calls": 4,
+   "output_tokens": 279,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h3-ref-3",
+   "group": "referral",
+   "question": "Out-of-region share of Mayo Clinic Rochester's referrers.",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": true,
+    "caveats": true,
+    "text": null
+   },
+   "skill": "referral-flow",
+   "queries": [
+    "center_referrer_base_by_year",
+    "center_referrers_by_region"
+   ],
+   "map": {
+    "focus": {
+     "kind": "center",
+     "ids": [
+      "240010"
+     ]
+    },
+    "edges": "referral"
+   },
+   "asked": false,
+   "headline": "Mayo Clinic Rochester's out-of-region referrer share fell to 14% in 2022.",
+   "seconds": 12.8,
+   "first_view_seconds": 1.5,
+   "first_text_seconds": 11.4,
+   "model_calls": 4,
+   "output_tokens": 239,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h3-com-1",
+   "group": "community",
+   "question": "Who are the core members of the MD Anderson orbit?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": true,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "community-view",
+   "queries": [
+    "community_leaders",
+    "community_summary"
+   ],
+   "map": {
+    "focus": {
+     "kind": "community",
+     "ids": [
+      "9"
+     ]
+    },
+    "edges": "coauthor"
+   },
+   "asked": false,
+   "headline": "The MD Anderson orbit has 30 core members, with Sattva S Neelapu, Sairah Ahmed, and Loretta J Nastoupil as the top leaders by PageRank.",
+   "seconds": 6.0,
+   "first_view_seconds": 1.4,
+   "first_text_seconds": 6.0,
+   "model_calls": 3,
+   "output_tokens": 160,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h3-com-2",
+   "group": "community",
+   "question": "How many centers does the Cleveland Clinic – Vanderbilt network have, and which ones?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": true,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "community-view",
+   "queries": [
+    "community_centers"
+   ],
+   "map": {
+    "focus": {
+     "kind": "community",
+     "ids": [
+      "1"
+     ]
+    },
+    "edges": "coauthor"
+   },
+   "asked": false,
+   "headline": "The Cleveland Clinic – Vanderbilt network has 21 centers.",
+   "seconds": 6.0,
+   "first_view_seconds": 1.5,
+   "first_text_seconds": 5.2,
+   "model_calls": 3,
+   "output_tokens": 166,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h3-hcp-1",
+   "group": "hcp",
+   "question": "Tell me about Helen Heslop.",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": true,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "hcp-profile",
+   "queries": [
+    "hcp_profile",
+    "hcp_publications_by_year",
+    "hcp_top_coauthors",
+    "payments_by_year"
+   ],
+   "map": {
+    "focus": {
+     "kind": "hcp",
+     "ids": [
+      "1912087271"
+     ]
+    },
+    "edges": "payments"
+   },
+   "asked": false,
+   "headline": "Helen Heslop is a core hematology/oncology physician in the Baylor orbit, ranked second by PageRank.",
+   "seconds": 11.2,
+   "first_view_seconds": 1.5,
+   "first_text_seconds": 8.9,
+   "model_calls": 4,
+   "output_tokens": 329,
+   "tool_errors": 1,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h3-hcp-2",
+   "group": "hcp",
+   "question": "Is Geoffrey Shouse a core member?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": null,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "hcp-profile",
+   "queries": [
+    "hcp_profile"
+   ],
+   "map": {
+    "focus": {
+     "kind": "hcp",
+     "ids": [
+      "1568721116"
+     ]
+    },
+    "edges": "coauthor"
+   },
+   "asked": false,
+   "headline": "Geoffrey Shouse is a core member of the City of Hope orbit.",
+   "seconds": 7.3,
+   "first_view_seconds": 2.6,
+   "first_text_seconds": 6.3,
+   "model_calls": 5,
+   "output_tokens": 201,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h3-ctr-1",
+   "group": "center",
+   "question": "How many core HCPs does Brigham and Women's have, and who are they?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": true,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "center-profile",
+   "queries": [
+    "center_core_hcps"
+   ],
+   "map": {
+    "focus": {
+     "kind": "center",
+     "ids": [
+      "220110"
+     ]
+    },
+    "edges": "none"
+   },
+   "asked": false,
+   "headline": "Brigham and Women's Hospital has 25 core HCPs linked to it.",
+   "seconds": 7.5,
+   "first_view_seconds": 1.5,
+   "first_text_seconds": 6.0,
+   "model_calls": 3,
+   "output_tokens": 200,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h3-ctr-2",
+   "group": "center",
+   "question": "Rank Florida centers by Medicare CAR-T stays in 2023.",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": null,
+    "queries": true,
+    "params": true,
+    "map": null,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "center-profile",
+   "queries": [
+    "top_centers_by_medicare_stays"
+   ],
+   "map": {
+    "focus": {
+     "kind": "state",
+     "ids": [
+      "FL"
+     ]
+    },
+    "edges": "none"
+   },
+   "asked": false,
+   "headline": "Mayo Clinic Jacksonville led Florida with 31 Medicare CAR-T stays in 2023.",
+   "seconds": 6.9,
+   "first_view_seconds": 1.6,
+   "first_text_seconds": 6.0,
+   "model_calls": 3,
+   "output_tokens": 196,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h3-prd-1",
+   "group": "product",
+   "question": "What is Aucatzyl and when was it approved?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": null,
+    "queries": true,
+    "params": true,
+    "map": null,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "product-timeline",
+   "queries": [
+    "product_events",
+    "product_facts"
+   ],
+   "map": {
+    "focus": {
+     "kind": "usa",
+     "ids": []
+    },
+    "edges": "none"
+   },
+   "asked": false,
+   "headline": "Aucatzyl is obecabtagene autoleucel (obe-cel), a CD19-targeted CAR-T product from Autolus approved on November 8, 2024.",
+   "seconds": 8.7,
+   "first_view_seconds": 6.7,
+   "first_text_seconds": 8.2,
+   "model_calls": 5,
+   "output_tokens": 296,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h3-out-1",
+   "group": "scope",
+   "question": "What is the survival rate of patients treated with Breyanzi?",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": null,
+    "entity": null,
+    "queries": null,
+    "params": null,
+    "map": true,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "scope-and-help",
+   "queries": [],
+   "map": {
+    "focus": {
+     "kind": "usa",
+     "ids": []
+    },
+    "edges": "none",
+    "unchanged": true
+   },
+   "asked": false,
+   "headline": "The survival rate of patients treated with Breyanzi is not in the database.",
+   "seconds": 4.2,
+   "first_view_seconds": 4.2,
+   "first_text_seconds": 4.2,
+   "model_calls": 4,
+   "output_tokens": 139,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h3-amb-1",
+   "group": "ambiguity",
+   "question": "Profile of Dr. Lee.",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": null,
+    "entity": null,
+    "queries": null,
+    "params": null,
+    "map": null,
+    "caveats": null,
+    "text": null
+   },
+   "skill": null,
+   "queries": [],
+   "map": {
+    "focus": {
+     "kind": "usa",
+     "ids": []
+    },
+    "edges": "none",
+    "unchanged": true
+   },
+   "asked": true,
+   "headline": "Which Dr. Lee would you like to see a profile for?",
+   "seconds": 3.4,
+   "first_view_seconds": 3.4,
+   "first_text_seconds": 3.4,
+   "model_calls": 2,
+   "output_tokens": 133,
+   "tool_errors": 0,
+   "plain_text_reply": false,
+   "dropped_sentences": 0
+  },
+  {
+   "id": "h3-new-1",
+   "group": "new-topic",
+   "question": "Show me the Penn / Abramson orbit instead.",
+   "routed": true,
+   "all_checks": true,
+   "failed": [],
+   "checks": {
+    "outcome": true,
+    "skill": true,
+    "entity": true,
+    "queries": true,
+    "params": null,
+    "map": true,
+    "caveats": null,
+    "text": null
+   },
+   "skill": "community-view",
+   "queries": [
+    "community_centers",
+    "community_leaders",
+    "community_summary"
+   ],
+   "map": {
+    "focus": {
+     "kind": "community",
+     "ids": [
+      "4"
+     ]
+    },
+    "edges": "coauthor"
+   },
+   "asked": false,
+   "headline": "Penn / Abramson orbit has 53 core members, 750 affiliates, 318 referring HCPs, and 8 attached centers.",
+   "seconds": 8.8,
+   "first_view_seconds": 1.6,
+   "first_text_seconds": 7.0,
+   "model_calls": 3,
+   "output_tokens": 245,
+   "tool_errors": 0,
+   "plain_text_reply": true,
+   "dropped_sentences": 0
+  }
+ ]
+}

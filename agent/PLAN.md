@@ -359,11 +359,33 @@ also Yescarta payments to the Stanford orbit and a refusal (map not moved, panel
 replies: a panel redrawn by `add_panel`, a map year changed by `set_map`, and a failure after pieces were
 already drawn.
 
+### 8.1b A second model server (2026-11-22)
+
+The loop now speaks two protocols: Ollama's, and the OpenAI chat protocol that MTPLX serves (`ENGINES` and
+`openai_events` in `loop.py`; `--engine` on the serve and eval commands). Nothing in the prompt or the skills
+changed. Asked once on MTPLX 2.13.2: working set 104 of 106 on every check with a median of 8.0 seconds (Ollama:
+106 and 9.8), held-out set 82 of 83 routed with a median of 6.0 (Ollama: 81 and 8.9). The Mac was short of
+memory that day; on the same 40 working questions the same day Ollama took 12.6 seconds and MTPLX 8.9. With
+memory free a 16-question sample on MTPLX had a median of 6.2. `agent/README.md` has the table and how to read it.
+
+What this showed:
+
+- **Memory decides MTPLX's speed here.** It refuses a request it cannot allocate for and drops its saved prompt
+  under pressure, so it needs a memory limit on a busy Mac and the loop needs its one paused retry.
+- **The 6-bit weights move a few choices.** Two working questions regressed (`pay-05`, `out-05`).
+- **Answer sentences are written only a little faster (45 to 51 tokens a second against about 40);** tool calls
+  much faster. Cutting the words the model writes is still the main lever for the last reply.
+- **A fine-tuned model can be packed for MTPLX** (`mtplx forge build` converts and verifies local weights). Not
+  tried; whether a tuned model keeps the drafting speed has to be measured.
+
 ### 8.2 Open
 
 - **About half the working-set answers and a fifth of the held-out ones take more than 10 seconds** (slowest 16
   to 19). The remaining time is the model writing about 200 tokens per answer and, on some questions, one push
   to load a skill or run a query. The next gain would be to resolve names in code before the first reply.
+- **MTPLX is the default server since 2026-11-22**, at the user's choice. It was faster in every run but refuses
+  requests when memory is short and regressed two working questions (`pay-05`, `out-05`, see 8.1b); neither is
+  fixed. A clean timing run with the Mac's memory free has not been done.
 - **Refusals with something shown.** A question outside the database that names a product or a person is
   sometimes refused in words while that product's or person's panel is drawn (one of 22 newest held-out
   questions). The words are right; the panel is beside the point.

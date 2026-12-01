@@ -5,7 +5,7 @@ part that is not in this repository, and how to ask it questions. [README.md](RE
 works inside, and [PLAN.md](PLAN.md) holds its design and the open work.
 
 The tool is an academic, non-commercial demonstration. It runs on your own machine: a small local language model
-(Qwen3.5-9B, run by Ollama) reads your question and chooses which views of the project's tables to show. The
+(Qwen3.5-9B, run by a local model server) reads your question and chooses which views of the project's tables to show. The
 tables are about CAR-T lymphoma clinicians (HCPs, healthcare professionals), treatment centers and the
 co-authorship communities the clinicians form.
 
@@ -14,21 +14,20 @@ co-authorship communities the clinicians form.
 | | |
 |---|---|
 | Computer | The tool was built and timed on an Apple M5 Pro laptop. No other machine has been tested; a slower one gives slower answers. |
-| Software | [uv](https://docs.astral.sh/uv/getting-started/installation/), which installs Python 3.12 for the project; [Ollama](https://ollama.com/download), which runs the model; a current web browser. |
+| Software | [uv](https://docs.astral.sh/uv/getting-started/installation/), which installs Python 3.12 for the project; a model server, either [MTPLX](https://www.mtplx.com/models/qwen3.5-9b/) (the default, Apple Silicon Macs only) or [Ollama](https://ollama.com/download); a current web browser. |
 | Internet | For the downloads below, and the first time the page opens, because it loads two libraries (MapLibre GL and D3) from cdnjs. Questions and answers stay on your machine. |
-| Disk space | 6.6 GB for the model, about 350 MB for the built data pack, 231 MB for the three table folders, and 900 MB more if you build the map locations yourself. |
+| Disk space | 8.7 GB for the model (6.6 GB with Ollama), about 350 MB for the built data pack, 231 MB for the three table folders, and 900 MB more if you build the map locations yourself. |
 
 ## Set up
 
-Until the branch is merged the tool lives on the `cart-kol-navigator` branch. From the repository folder:
+From the repository folder:
 
 ```bash
-git switch cart-kol-navigator
 uv sync --locked                          # the locked Python environment
-ollama pull qwen3.5:9b                    # the model, 6.6 GB
 ```
 
-Then get the data (next section) and run these three commands in order. The first two are needed once.
+Then install and start the model server (next section), get the data (the section after), and run these three
+commands in order. The first two are needed once.
 
 ```bash
 uv run python -m kolproject.agent.geo     # map outlines and the location of each center and clinician
@@ -36,9 +35,42 @@ uv run kolproject-agent-pack              # the data pack: about 12 seconds
 uv run kolproject-agent-serve             # the tool, at http://127.0.0.1:8790
 ```
 
-Open http://127.0.0.1:8790 in the browser. The server loads the model when it starts, so the first question is
-as fast as the later ones. On the Apple M5 Pro the map moves about 3 seconds after a question and the answer is
-complete after about 9 to 10 seconds.
+Open http://127.0.0.1:8790 in the browser. The tool has the model read its instructions when it starts, so the
+first question is as fast as the later ones. On the Apple M5 Pro with MTPLX the map moves about 1.5 to 2 seconds
+after a question and the answer is complete after about 6 to 8 seconds; with Ollama, about 3 and 9 to 10.
+
+## The model server
+
+The tool talks to a model server on your machine. There are two to choose from, running the same model.
+
+**MTPLX, the default.** [MTPLX](https://www.mtplx.com/models/qwen3.5-9b/) runs on Apple Silicon Macs only. It took
+between two thirds and four fifths of the time Ollama took in our runs ([README.md](README.md) has the figures and
+their caveats). The model is an 8.7 GB download.
+
+```bash
+brew install youssofal/mtplx/mtplx
+mtplx serve --model Youssofal/Qwen3.5-9B-MTPLX-Optimized-Speed --download --yes --no-auth --reasoning off --context-window 16384
+```
+
+- The second command downloads the model the first time and keeps serving on `127.0.0.1:8000`; leave it running
+  and start the tool in another terminal. `--reasoning off` matters: the tool expects answers without a thinking
+  phase.
+- If Homebrew refuses to install it (it did here, asking for newer Xcode Command Line Tools), the same release
+  installs into its own Python 3.13 environment:
+  `python3.13 -m venv ~/.local/share/mtplx/venv-2.13.2`, then
+  `~/.local/share/mtplx/venv-2.13.2/bin/pip install https://github.com/youssofal/MTPLX/releases/download/v2.13.2/mtplx-2.13.2-cp313-cp313-macosx_14_0_arm64.whl`.
+  The command is then `~/.local/share/mtplx/venv-2.13.2/bin/mtplx`.
+- MTPLX refuses requests when the Mac is short of memory, where Ollama slows down instead. On a Mac with many
+  other apps open, add `--allow-swap --memory-limit 12G` to the serve command. The model needs about 11 GB.
+
+**Ollama, the alternative.** It works on any machine Ollama supports and needs no flags, but answers more slowly.
+
+```bash
+ollama pull qwen3.5:9b                         # the model, 6.6 GB
+uv run kolproject-agent-serve --engine ollama
+```
+
+`--engine` also works on `kolproject-agent-eval`, and `KOL_AGENT_ENGINE=ollama` sets it for both commands.
 
 ## Get the data
 
@@ -52,7 +84,7 @@ published tables under `Data/processed/`, and three of those table folders are n
 | Tables of 2026-11-11, 2026-11-19 and 2026-11-20: payments, claims, disclosed ties, co-authorship beyond the core 500, shared-patient links | **No** | 231 MB | Copy or rebuild, see below |
 | Two address files from the Centers for Medicare & Medicaid Services (CMS) | No | 900 MB and 2.5 MB | Download, see below |
 | State and ZIP outlines, and the location of each address | No | 67 MB | The geography step downloads them |
-| The model | No | 6.6 GB | `ollama pull qwen3.5:9b` |
+| The model | No | 8.7 GB | The model server downloads it, see "The model server" |
 
 ### Shortest route: copy a built pack
 
@@ -197,8 +229,9 @@ validated.
 | "The geography step needs two CMS address files" | Download or copy the two files, see "The two address files". |
 | "The data pack is missing. Build it first" | Run `uv run kolproject-agent-pack`. |
 | `kolproject-evaluate` fails with `volume_billing_snapshot_missing, extensions_snapshot_missing` | The three table folders are not in place, see "Get the data". |
-| "The model server is not answering" | Start Ollama, then run `ollama pull qwen3.5:9b` if the model is not yet downloaded. |
+| "The model server is not answering" | Start the model server: the `mtplx serve` command under "The model server", or Ollama together with `--engine ollama`. |
 | The port is already in use | Start the tool on another port: `uv run kolproject-agent-serve --port 8795`. |
+| "The model server could not take this question" | MTPLX had no free memory. Close other apps, or restart it with `--allow-swap --memory-limit 12G`; see "The model server". |
 | The page has no map | The browser could not load MapLibre GL from cdnjs; check the internet connection and reload. |
 | The map has no points | The pack was built before the geography step. Run the geography step, then the pack step again. |
 
@@ -208,7 +241,7 @@ validated.
 uv run pytest tests/test_agent_*.py          # the tool's tests; they need no model and no data pack
 uv run kolproject-agent-pack --check         # re-run the pack's own checks on the built file
 uv run kolproject-agent-eval --check         # the test questions name only skills, queries and ids that exist (needs the pack)
-uv run kolproject-agent-eval                 # ask the 106 working questions with the model and score them, about 17 minutes
+uv run kolproject-agent-eval                 # ask the 106 working questions with the model and score them, about 15 minutes
 uv run kolproject-evaluate                   # the project's check of every published table (needs the three table folders)
 ```
 

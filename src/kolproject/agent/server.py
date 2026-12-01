@@ -3,8 +3,8 @@
     uv run kolproject-agent-serve            # http://127.0.0.1:8790
 
 It serves the interface, the map layers, and a chat endpoint that streams the agent's steps, the map and the
-panels as each is ready, and then the final view. It reads the pack read-only and talks to the model through the local Ollama server; nothing leaves
-this machine.
+panels as each is ready, and then the final view. It reads the pack read-only and talks to the model through a local model
+server (MTPLX, or Ollama with `--engine ollama`); nothing leaves this machine.
 """
 from __future__ import annotations
 
@@ -121,7 +121,7 @@ def chat(request: Question):
                         sessions[request.session] = event.pop('memory')
                     yield json.dumps(event, ensure_ascii=False, default=str) + '\n'
             except urllib.error.URLError:
-                yield json.dumps({'type': 'error', 'message': f'The model server is not answering. Start Ollama (model {loop.MODEL}) and ask again.'}) + '\n'
+                yield json.dumps({'type': 'error', 'message': f"The model server ({loop.ENGINES[loop.ENGINE]['label']}) is not answering. {loop.ENGINES[loop.ENGINE]['start']} Then ask again."}) + '\n'
             except Exception as error:  # the interface must always get a final line it can show
                 traceback.print_exc()
                 yield json.dumps({'type': 'error', 'message': f'The agent could not finish this answer ({type(error).__name__}). Ask again or rephrase the question.'}) + '\n'
@@ -156,14 +156,17 @@ def warm_model():
     with model_lock:
         seconds = loop.warm()
     print(f'Model {loop.MODEL} is loaded and has read the prompt ({seconds} s).' if seconds is not None
-          else f'The model server is not answering at {loop.OLLAMA}. Start Ollama and pull {loop.MODEL}; questions will fail until then.', flush=True)
+          else f"The model server is not answering at {loop.SERVER}. {loop.ENGINES[loop.ENGINE]['start']} Questions will fail until then.", flush=True)
 
 
 def main():
     import uvicorn
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--port', type=int, default=PORT)
+    parser.add_argument('--engine', choices=list(loop.ENGINES), help='the model server to use (default: KOL_AGENT_ENGINE, else mtplx)')
     args = parser.parse_args()
+    if args.engine:
+        loop.use_engine(args.engine)
     if not DB.exists():
         raise SystemExit('The data pack is missing. Build it first: uv run kolproject-agent-pack')
     threading.Thread(target=warm_model, daemon=True).start()

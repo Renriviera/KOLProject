@@ -13,7 +13,9 @@ and passed on sentence by sentence, each one only after the number check has acc
 from __future__ import annotations
 
 import json
+import os
 import re
+import time
 import urllib.error
 import urllib.request
 
@@ -23,10 +25,34 @@ from . import mapdata, prompt, queries, search, verify
 from .packbase import connect
 from .paths import SCHEMAS
 
-MODEL = 'qwen3.5:9b'
-OLLAMA = 'http://localhost:11434/api/chat'
+# The model servers the loop can talk to. Both run the same model on this machine; they differ in how fast they
+# write. MTPLX is the default since 2026-11-22 (faster in every run); KOL_AGENT_ENGINE, or --engine on the serve
+# and eval commands, picks the other.
+DEFAULT_ENGINE = 'mtplx'
+ENGINES = {
+    'ollama': {'label': 'Ollama', 'protocol': 'ollama', 'url': 'http://localhost:11434/api/chat', 'model': 'qwen3.5:9b',
+               'start': 'Start Ollama and pull qwen3.5:9b.'},
+    'mtplx': {'label': 'MTPLX', 'protocol': 'openai', 'url': 'http://127.0.0.1:8000/v1/chat/completions',
+              'model': 'mtplx-qwen35-9b-optimized-speed',
+              'start': 'Start it with: mtplx serve --model Youssofal/Qwen3.5-9B-MTPLX-Optimized-Speed --yes --no-auth --reasoning off '
+                       '--context-window 16384 (or use Ollama: --engine ollama).'},
+}
+
+
+def use_engine(name):
+    """Choose the model server for every later call; returns its settings."""
+    global ENGINE, MODEL, SERVER
+    if name not in ENGINES:
+        raise SystemExit(f'Unknown engine {name!r}. Choose one of: ' + ', '.join(ENGINES))
+    ENGINE, MODEL, SERVER = name, ENGINES[name]['model'], ENGINES[name]['url']
+    return ENGINES[name]
+
+
+ENGINE = MODEL = SERVER = None
+use_engine(os.environ.get('KOL_AGENT_ENGINE', DEFAULT_ENGINE))
 MAX_STEPS = 9
 MAX_UNREADABLE = 3  # replies in a row the model server could not parse before the turn gives up
+REFUSAL_PAUSE = 4  # seconds to wait before the one second try after the model server refuses a request
 KEEP_ALIVE = '2h'  # how long the model stays loaded after a question
 PREVIEW_FOR_MODEL = 14
 TEXT_CELL = 70  # characters of a text cell the model reads in a preview
@@ -74,17 +100,20 @@ def tool_specs():
     ]  # There is no tool for the answer: it is written as plain text, so it can be shown while it is written.
 
 
-def chat_events(messages, tools, model=MODEL, temperature=None):
-    """One model call through the local Ollama server, thinking off, read as it is written.
+def chat_events(messages, tools, model=None, temperature=None):
+    """One model call through the chosen local model server, thinking off, read as it is written.
 
     Yields ('text', piece) as the model writes plain text and ('call', tool_call) as soon as each tool call is
     complete, then ('reply', message) once with the whole reply: its text, every tool call, where the time went,
     and 'server_error' if the call failed. `temperature` overrides the usual low setting for a retry.
     """
     options = OPTIONS if temperature is None else {**OPTIONS, 'temperature': temperature}
-    body = {'model': model, 'stream': True, 'think': False, 'options': options, 'messages': messages, 'tools': tools,
+    if ENGINES[ENGINE]['protocol'] == 'openai':
+        yield from openai_events(messages, tools, model or MODEL, options)
+        return
+    body = {'model': model or MODEL, 'stream': True, 'think': False, 'options': options, 'messages': messages, 'tools': tools,
             'keep_alive': KEEP_ALIVE}
-    request = urllib.request.Request(OLLAMA, data=json.dumps(body).encode(), headers={'Content-Type': 'application/json'})
+    request = urllib.request.Request(SERVER, data=json.dumps(body).encode(), headers={'Content-Type': 'application/json'})
     content, calls, last, problem = [], [], {}, None
     try:
         with urllib.request.urlopen(request, timeout=600) as response:
@@ -114,6 +143,117 @@ def chat_events(messages, tools, model=MODEL, temperature=None):
     yield 'reply', reply
 
 
+def openai_messages(messages):
+    """The loop's messages in the OpenAI chat format: arguments as JSON text, and each tool result tied to its call.
+
+    A call keeps the id the server gave it, so the same conversation is written the same way on every later
+    call and the server can reuse what it has already read.
+    """
+    out, waiting = [], []
+    for message in messages:
+        if message['role'] == 'assistant' and message.get('tool_calls'):
+            calls = [{'id': call.get('id') or f'call_{len(out)}_{i}', 'type': 'function',
+                      'function': {'name': call['function']['name'],
+                                   'arguments': json.dumps(call['function'].get('arguments') or {}, ensure_ascii=False)}}
+                     for i, call in enumerate(message['tool_calls'])]
+            waiting = [call['id'] for call in calls]
+            out.append({'role': 'assistant', 'content': message.get('content') or None, 'tool_calls': calls})
+        elif message['role'] == 'tool':
+            out.append({'role': 'tool', 'tool_call_id': waiting.pop(0) if waiting else f'call_{len(out)}', 'content': message['content']})
+        else:
+            waiting = []
+            out.append({'role': message['role'], 'content': message.get('content', '')})
+    return out
+
+
+def openai_body(messages, tools, model, options, stream=True):
+    body = {'model': model, 'stream': stream, 'messages': openai_messages(messages), 'tools': tools,
+            'temperature': options['temperature'], 'top_p': options['top_p'], 'presence_penalty': options['presence_penalty'],
+            'max_tokens': options['num_predict']}
+    if stream:
+        body['stream_options'] = {'include_usage': True}
+    return json.dumps(body).encode()
+
+
+def openai_events(messages, tools, model, options):
+    """`chat_events` for a server that speaks the OpenAI chat protocol (server-sent events), such as MTPLX.
+
+    A tool call's arguments arrive as JSON text, possibly in pieces; the call is passed on the moment the text
+    read so far is a whole JSON object. Arguments that never become one are reported as a reply the server
+    could not read, which is what Ollama reports for the same mistake.
+    """
+    request = urllib.request.Request(SERVER, data=openai_body(messages, tools, model, options), headers={'Content-Type': 'application/json'})
+    content, calls, building, usage, problem, refused = [], [], {}, {}, None, False
+    start = time.monotonic()
+    first = None
+
+    def finished(index):
+        """The call at `index` if its arguments are complete, else None."""
+        part = building[index]
+        try:
+            arguments = json.loads(part['arguments']) if part['arguments'].strip() else None
+        except ValueError:
+            return None
+        if not isinstance(arguments, dict) or not part['name']:
+            return None
+        part['done'] = True
+        return {'id': part['id'], 'function': {'name': part['name'], 'arguments': arguments}}
+
+    try:
+        with urllib.request.urlopen(request, timeout=600) as response:
+            for raw in response:
+                line = raw.decode('utf-8', 'replace').strip()
+                if not line.startswith('data:') or line[5:].strip() == '[DONE]':
+                    continue
+                chunk = json.loads(line[5:])
+                if chunk.get('error'):
+                    error = chunk['error']
+                    problem, refused = str(error.get('message', error) if isinstance(error, dict) else error)[:400], True
+                    break
+                usage = chunk.get('usage') or usage
+                delta = (chunk.get('choices') or [{}])[0].get('delta') or {}
+                if first is None and (delta.get('content') or delta.get('tool_calls')):
+                    first = time.monotonic() - start
+                if delta.get('content'):
+                    content.append(delta['content'])
+                    yield 'text', delta['content']
+                for piece in delta.get('tool_calls') or []:
+                    part = building.setdefault(piece.get('index', 0), {'id': None, 'name': '', 'arguments': '', 'done': False})
+                    function = piece.get('function') or {}
+                    part['id'] = piece.get('id') or part['id']
+                    part['name'] += function.get('name') or ''
+                    part['arguments'] += function.get('arguments') or ''
+                    call = None if part['done'] else finished(piece.get('index', 0))
+                    if call:
+                        calls.append(call)
+                        yield 'call', call
+    except urllib.error.HTTPError as error:
+        problem, refused = error.read().decode('utf-8', 'replace')[:400], True
+    for index in sorted(building):
+        part = building[index]
+        if part['done'] or problem:
+            continue
+        if part['name'] and not part['arguments'].strip():  # a call with no arguments at all
+            part['arguments'] = '{}'
+        call = finished(index)
+        if call:
+            calls.append(call)
+            yield 'call', call
+        else:
+            problem = f"The tool call {part['name'] or '(unnamed)'} could not be read: {part['arguments'][:200]}"
+    total = time.monotonic() - start
+    wait = total if first is None else first
+    reply = {'content': ''.join(content), 'tool_calls': calls,
+             'stats': {'prompt_tokens': usage.get('prompt_tokens', 0), 'output_tokens': usage.get('completion_tokens', 0),
+                       'cached_tokens': (usage.get('prompt_tokens_details') or {}).get('cached_tokens', 0), 'load_s': 0.0,
+                       'prompt_s': round(wait, 2), 'output_s': round(total - wait, 2), 'total_s': round(total, 2)}}
+    if problem:
+        reply['server_error'] = problem
+    if refused:  # the server itself failed (out of memory, for one); asking the model again would not help
+        reply['refused'] = True
+    yield 'reply', reply
+
+
 def as_events(message):
     """A whole reply as the events `chat_events` yields; for a scripted model in tests."""
     if message.get('content'):
@@ -123,19 +263,25 @@ def as_events(message):
     yield 'reply', message
 
 
-def warm(model=MODEL):
+def warm(model=None):
     """Load the model and have it read the system prompt and the tools once.
 
     The model server keeps what it has read, so every later question only pays for its own words. Returns the
     seconds it took, or None when the model server is not running.
     """
-    body = {'model': model, 'stream': False, 'think': False, 'options': {**OPTIONS, 'num_predict': 1}, 'tools': tool_specs(),
-            'messages': [{'role': 'system', 'content': prompt.system_prompt()}, {'role': 'user', 'content': 'Hello.'}],
-            'keep_alive': KEEP_ALIVE}
-    request = urllib.request.Request(OLLAMA, data=json.dumps(body).encode(), headers={'Content-Type': 'application/json'})
+    messages = [{'role': 'system', 'content': prompt.system_prompt()}, {'role': 'user', 'content': 'Hello.'}]
+    options = {**OPTIONS, 'num_predict': 1}
+    if ENGINES[ENGINE]['protocol'] == 'openai':
+        data = openai_body(messages, tool_specs(), model or MODEL, options, stream=False)
+    else:
+        data = json.dumps({'model': model or MODEL, 'stream': False, 'think': False, 'options': options, 'tools': tool_specs(),
+                           'messages': messages, 'keep_alive': KEEP_ALIVE}).encode()
+    request = urllib.request.Request(SERVER, data=data, headers={'Content-Type': 'application/json'})
+    start = time.monotonic()
     try:
         with urllib.request.urlopen(request, timeout=600) as response:
-            return round(json.load(response).get('total_duration', 0) / 1e9, 1)
+            response.read()
+            return round(time.monotonic() - start, 1)
     except (urllib.error.URLError, OSError):
         return None
 
@@ -669,7 +815,7 @@ def run_call(turn, step, call, outputs, sent):
         yield {'type': 'panels', 'panels': [dict(p) for p in turn.panels], 'results': new}
 
 
-def events(question, con=None, memory=None, model=MODEL):
+def events(question, con=None, memory=None, model=None):
     """Run one turn. Yields {'type': 'step'}, {'type': 'map'} and {'type': 'panels'} as tools run, then
     {'type': 'answer'} with the checked sentences so far as the model writes them, and finally
     {'type': 'final', 'view', 'results', 'trace'}, which is the whole checked answer and replaces anything drawn
@@ -684,7 +830,7 @@ def events(question, con=None, memory=None, model=MODEL):
                    'community or a place itself, it is about that one: look it up and ignore this note. Only if the question names none and says '
                    '"it", "its", "their" or "this" does it mean the one in this note: then use its kind and id as given here.)')
     messages = [{'role': 'system', 'content': prompt.system_prompt()}, {'role': 'user', 'content': question + context}]
-    sent, unreadable = set(), 0
+    sent, unreadable, refusals = set(), 0, 0
     try:
         for step in range(MAX_STEPS):
             outputs, reply = [], {}
@@ -716,6 +862,18 @@ def events(question, con=None, memory=None, model=MODEL):
                 messages.append({'role': 'assistant', 'content': reply.get('content', ''), 'tool_calls': calls})
                 messages += outputs
             if turn.final or turn.ask:
+                break
+            if reply.get('refused'):
+                turn.trace.append({'step': step, 'server_error': reply['server_error'], 'refused': True})
+                refusals += 1
+                if refusals == 1:  # a server short of memory frees its caches and usually takes the same request a moment later
+                    time.sleep(REFUSAL_PAUSE)
+                    continue
+                if not turn.results:
+                    memory_short = 'memory' in reply['server_error'].lower()
+                    turn.final = {'headline': 'The model server could not take this question.',
+                                  'text': ('It ran out of free memory. Close other apps, or ask again in a moment.' if memory_short
+                                           else 'It reported an error. Ask again in a moment.')}
                 break
             if reply.get('server_error'):
                 unreadable += 1
@@ -760,7 +918,7 @@ def events(question, con=None, memory=None, model=MODEL):
             con.close()
 
 
-def answer(question, con=None, memory=None, model=MODEL):
+def answer(question, con=None, memory=None, model=None):
     """Run one turn to the end and return the final event."""
     final = None
     for event in events(question, con, memory, model):
