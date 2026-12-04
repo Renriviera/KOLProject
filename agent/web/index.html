@@ -17,7 +17,10 @@
     <input id="q" type="text" placeholder="Ask about a community, a clinician, a center or a CAR-T product" aria-label="Question" maxlength="600">
     <button id="send" type="submit">Ask</button>
   </form>
-  <div id="examples" class="chips" aria-label="Example questions"></div>
+  <div class="examples">
+    <span class="examples-label">Try asking</span>
+    <div id="examples" role="group" aria-label="Example questions"></div>
+  </div>
   <ol id="steps" class="steps" aria-live="polite"></ol>
 </header>
 <main id="main">

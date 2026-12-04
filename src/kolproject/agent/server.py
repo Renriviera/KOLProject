@@ -25,14 +25,30 @@ from .paths import DB, MANIFEST, WEB
 
 HOST, PORT = '127.0.0.1', 8790
 EXAMPLES = [
-    'Show me the Moffitt orbit and who leads it.',
-    'Which centers anchor the Penn / Abramson orbit?',
-    'Where does MD Anderson get its shared patients from, and how has that changed since 2017?',
-    'Payments naming Yescarta to the Stanford orbit by year, with approval dates marked.',
-    'Prescribing of oral lymphoma drugs by the City of Hope orbit, 2017 to 2024.',
-    'Compare the Mayo Clinic and Memorial Sloan Kettering orbits.',
-    'When was Breyanzi approved, and for what?',
-    'What can I ask?',
+    {'category': 'Communities', 'questions': [
+        'Show me the Moffitt orbit and who leads it.',
+        'Compare the Mayo Clinic and Memorial Sloan Kettering orbits.',
+    ]},
+    {'category': 'Clinicians', 'questions': [
+        'Show me Frederick Locke’s profile.',
+        'Who does Caron Jacobson co-author with most?',
+    ]},
+    {'category': 'Centers', 'questions': [
+        'Tell me about Moffitt Cancer Center.',
+        'Which CAR-T centers are in Texas?',
+    ]},
+    {'category': 'Payments and disclosures', 'questions': [
+        'Which companies pay the MD Anderson community the most?',
+        'What industry ties has Frederick Locke disclosed?',
+        'Show Yescarta payments to the Stanford orbit by year, with approval dates.',
+    ]},
+    {'category': 'Prescribing and shared patients', 'questions': [
+        'Who are the top prescribers of ibrutinib in the Moffitt orbit?',
+        'Where does MD Anderson get its shared patients from, and how has that changed since 2017?',
+    ]},
+    {'category': 'CAR-T products', 'questions': [
+        'When was Breyanzi approved, and for what?',
+    ]},
 ]
 
 app = FastAPI(title='CAR-T KOL Navigator', docs_url=None, redoc_url=None)

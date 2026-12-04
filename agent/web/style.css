@@ -34,6 +34,14 @@ button, input, select { font: inherit; color: inherit; }
 #q:focus-visible, select:focus-visible, button:focus-visible, #splitter:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 #send, #everything { padding: 9px 16px; border: 1px solid var(--ink); border-radius: 8px; background: var(--ink); color: var(--surface); cursor: pointer; }
 #send[disabled] { opacity: .5; cursor: progress; }
+.examples { margin-top: 6px; }
+.examples-label { display: block; margin-bottom: 4px; color: var(--muted); font-size: .76rem; }
+#examples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-height: min(230px, 30vh); overflow-y: auto; }
+.example-category { min-width: 0; padding: 4px 8px; border-left: 1px solid var(--grid); }
+.example-category-title { margin: 0 0 2px; color: var(--ink-2); font-size: .78rem; font-weight: 600; }
+.example-question { display: block; width: 100%; padding: 3px 4px; border: 0; border-radius: 5px; background: transparent;
+  color: var(--ink-2); font-size: .78rem; line-height: 1.3; text-align: left; cursor: pointer; }
+.example-question:hover { color: var(--ink); background: var(--surface-2); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .chip { padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface-2); color: var(--ink-2);
   font-size: .82rem; cursor: pointer; }
@@ -82,7 +90,8 @@ button, input, select { font: inherit; color: inherit; }
 .panel { grid-column: span 12; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px 12px; min-width: 0; }
 .panel.half { grid-column: span 6; }
 .panel.third { grid-column: span 4; }
-@media (max-width: 900px) { .panel.half, .panel.third { grid-column: span 12; } .legend { width: 210px; } }
+@media (max-width: 900px) { .panel.half, .panel.third { grid-column: span 12; } .legend { width: 210px; } #examples { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { #examples { grid-template-columns: 1fr; max-height: 30vh; } }
 .panel h2 { font-size: .98rem; margin: 0 0 2px; }
 .panel .sub { color: var(--muted); font-size: .8rem; margin: 0 0 10px; }
 .panel .foot { display: flex; gap: 12px; justify-content: space-between; align-items: baseline; margin-top: 10px; color: var(--muted); font-size: .76rem; }

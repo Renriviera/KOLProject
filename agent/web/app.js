@@ -115,7 +115,6 @@ async function ask(question) {
   state.live = null;
   $('steps').replaceChildren();
   $('choices').replaceChildren();
-  $('examples').hidden = true;
   setBusy(true);
   step('Reading the question');
   try {
@@ -173,10 +172,22 @@ function splitter() {
   });
 }
 
+function renderExamples(groups) {
+  $('examples').replaceChildren(...groups.map(({ category, questions }) => el('section', { class: 'example-category' }, [
+    el('h2', { class: 'example-category-title', text: category }),
+    ...questions.map((question) => el('button', {
+      class: 'example-question',
+      type: 'button',
+      text: question,
+      onclick: () => ask(question),
+    })),
+  ])));
+}
+
 async function start() {
   state.meta = await fetch('/api/meta').then((r) => r.json());
   $('notice').textContent = `${state.meta.notice} Data as of ${state.meta.data_as_of || 'the latest build'}.` + (state.meta.products_verified ? '' : ' Product dates not yet verified.');
-  $('examples').replaceChildren(...state.meta.examples.map((text) => el('button', { class: 'chip', type: 'button', text, onclick: () => ask(text) })));
+  renderExamples(state.meta.examples);
   $('year').replaceChildren(...[2017, 2018, 2019, 2020, 2021, 2022].map((y) => el('option', { value: y, text: String(y) })));
   $('ask').addEventListener('submit', (event) => { event.preventDefault(); ask($('q').value); });
   // Questions work as soon as the page is up; the map joins when its first frame has drawn.
