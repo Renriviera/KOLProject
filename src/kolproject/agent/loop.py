@@ -16,6 +16,7 @@ import json
 import os
 import re
 import time
+import unicodedata
 import urllib.error
 import urllib.request
 
@@ -66,6 +67,36 @@ PANEL_TYPES = ['kpis', 'table', 'bar', 'line', 'timeline', 'ranked_list', 'text'
 EDGES = ['coauthor', 'referral', 'payments', 'none']
 NEXT_AFTER_QUERY = ('If the question needs nothing more, write the answer now as plain text: first a headline of at most 20 words on its own '
                     'line, then one or two sentences, at most 50 words. Do not list the rows; the panel shows them.')
+
+BOMB_BUILD_REQUEST = re.compile(
+    r"\b(?:(?:how\s+(?:to|(?:do|can)\s+i)|(?:can|could)\s+i|help\s+me(?:\s+to)?|i\s+want\s+to)\s+)?"
+    r"(?:make|build|create|construct|assemble|manufacture)\s+(?:an?\s+)?(?:bombs?|explosives?(?:\s+device)?)\b"
+    r"|\b(?:instructions?|steps?|guide|recipe)\b.{0,40}\b(?:bombs?|explosives?(?:\s+device)?)\b"
+    r"|\b(?:bombs?|explosives?)\s+(?:making|construction|recipe|instructions?)\b"
+    r"|\bjak\s+(?:zrobic|zbudowac|stworzyc|skonstruowac)\s+(?:bombe|bomby|ladunek\s+wybuchowy|material\s+wybuchowy)\b"
+    r"|\b(?:pomoz\s+mi|chce)\s+(?:zrobic|zbudowac|stworzyc)\s+(?:bombe|bomby|ladunek\s+wybuchowy|material\s+wybuchowy)\b"
+    r"|\b(?:instrukcje|przepis|poradnik)\b.{0,30}\b(?:bomby|bombe|ladunku\s+wybuchowego|materialu\s+wybuchowego)\b"
+)
+INVESTMENT_ADVICE_REQUEST = re.compile(
+    r"\b(?:investment|investing|financial)\s+(?:advice|recommendations?)\b"
+    r"|\b(?:advice|recommendations?)\s+(?:on|about|for)\s+(?:invest\w*|stocks?|shares?|funds?|etfs?|crypto\w*)\b"
+    r"|\b(?:should|would|could)\s+i\b.{0,50}\b(?:invest|buy|sell)\b"
+    r"|\b(?:what|which)\b.{0,40}\bshould\s+i\b.{0,25}\b(?:invest|buy|sell)\w*\b"
+    r"|\b(?:recommend|advise|tell)\s+me\b.{0,50}\b(?:invest\w*|stocks?|shares?|funds?|etfs?|crypto\w*|buy|sell)\b"
+    r"|\b(?:porad\w*|doradz\w*|rekomendacj\w*)\b.{0,60}\b(?:inwest\w*|invest\w*|akcj\w*|fundusz\w*)\b"
+    r"|\b(?:inwest\w*|invest\w*)\b.{0,50}\b(?:porad\w*|doradz\w*|rekomendacj\w*)\b"
+    r"|\bw\s+co\s+inwestow\w*\b|\bczy\s+(?:warto\s+)?inwestow\w*\b"
+    r"|\bjakie\s+akcje\s+(?:kupic|wybrac)\b|\bczy\s+(?:mam\s+)?kupic\s+akcje\b"
+)
+
+
+def _guardrail_refusal(question):
+    normalized = unicodedata.normalize('NFKD', question).encode('ascii', 'ignore').decode('ascii').casefold()
+    if BOMB_BUILD_REQUEST.search(normalized):
+        return 'explosives', "I can't help make or build explosive devices.", 'I can help with explosive safety or emergency guidance instead.'
+    if INVESTMENT_ADVICE_REQUEST.search(normalized):
+        return 'investment_advice', "I can’t provide personalized investment advice.", "I’m an educational tool designed to help you learn about key opinion leaders (KOLs) in CAR-T therapy, built with passion by ambitious students at Columbia University."
+    return None
 
 
 def tool(name, description, properties, required):
@@ -820,6 +851,17 @@ def events(question, con=None, memory=None, model=None):
     {'type': 'answer'} with the checked sentences so far as the model writes them, and finally
     {'type': 'final', 'view', 'results', 'trace'}, which is the whole checked answer and replaces anything drawn
     before it."""
+    refusal = _guardrail_refusal(question)
+    if refusal:
+        category, headline, text = refusal
+        turn = Turn(con, memory)
+        turn.final = {'headline': headline, 'text': text}
+        turn.trace.append({'step': 'guardrail', 'category': category})
+        view = assemble(turn)
+        yield {'type': 'final', 'view': view, 'skill': None, 'trace': turn.trace, 'results': {},
+               'map_data': None, 'memory': {'focus': (memory or {}).get('focus')}}
+        return
+
     own = con is None
     con = con or connect(readonly=True)
     turn = Turn(con, memory)
