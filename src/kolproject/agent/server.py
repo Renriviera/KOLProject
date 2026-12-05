@@ -9,13 +9,16 @@ server (MTPLX, or Ollama with `--engine ollama`); nothing leaves this machine.
 from __future__ import annotations
 
 import argparse
+import base64
 import json
+import os
+import secrets
 import threading
 import traceback
 import urllib.error
 
-from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -54,6 +57,29 @@ EXAMPLES = [
 app = FastAPI(title='CAR-T KOL Navigator', docs_url=None, redoc_url=None)
 sessions = {}
 model_lock = threading.Lock()  # one question at a time: the model runs on this machine
+
+
+@app.middleware('http')
+async def basic_auth(request: Request, call_next):
+    password = os.environ.get('KOL_AGENT_PASSWORD', '')
+    if not password or request.url.path == '/healthz':
+        return await call_next(request)
+    expected_user = os.environ.get('KOL_AGENT_USER', 'kol')
+    header = request.headers.get('authorization', '')
+    if header.startswith('Basic '):
+        try:
+            decoded = base64.b64decode(header[6:]).decode('utf-8')
+            user, _, given = decoded.partition(':')
+            if ':' in decoded and secrets.compare_digest(user, expected_user) and secrets.compare_digest(given, password):
+                return await call_next(request)
+        except Exception:
+            pass
+    return Response('Authentication required.', status_code=401, headers={'WWW-Authenticate': 'Basic realm="CAR-T KOL Navigator"'})
+
+
+@app.get('/healthz')
+def healthz():
+    return {'ok': True}
 
 
 class Question(BaseModel):
@@ -178,7 +204,8 @@ def warm_model():
 def main():
     import uvicorn
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument('--port', type=int, default=PORT)
+    parser.add_argument('--host', default=os.environ.get('HOST', HOST))
+    parser.add_argument('--port', type=int, default=int(os.environ.get('PORT', PORT)))
     parser.add_argument('--engine', choices=list(loop.ENGINES), help='the model server to use (default: KOL_AGENT_ENGINE, else mtplx)')
     args = parser.parse_args()
     if args.engine:
@@ -186,7 +213,7 @@ def main():
     if not DB.exists():
         raise SystemExit('The data pack is missing. Build it first: uv run kolproject-agent-pack')
     threading.Thread(target=warm_model, daemon=True).start()
-    uvicorn.run(app, host=HOST, port=args.port, log_level='warning')
+    uvicorn.run(app, host=args.host, port=args.port, log_level='warning')
 
 
 if __name__ == '__main__':

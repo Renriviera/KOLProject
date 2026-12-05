@@ -620,3 +620,31 @@ def test_guardrails_refuse_disallowed_requests_without_calling_the_model(questio
 ])
 def test_guardrails_allow_educational_questions(question):
     assert loop._guardrail_refusal(question) is None
+
+
+def test_server_basic_auth_protects_routes_when_password_is_set(monkeypatch):
+    import asyncio
+    import base64
+    from starlette.requests import Request
+    from starlette.responses import Response
+    from kolproject.agent import server
+
+    async def call_next(request):
+        return Response('ok', status_code=200)
+
+    def send(path, auth_header=None):
+        headers = [(b'authorization', auth_header.encode())] if auth_header else []
+        req = Request({'type': 'http', 'method': 'GET', 'path': path, 'headers': headers})
+        return asyncio.run(server.basic_auth(req, call_next))
+
+    monkeypatch.delenv('KOL_AGENT_PASSWORD', raising=False)
+    assert send('/').status_code == 200
+
+    monkeypatch.setenv('KOL_AGENT_PASSWORD', 'secret-pass')
+    monkeypatch.setenv('KOL_AGENT_USER', 'student')
+    assert send('/healthz').status_code == 200
+    assert send('/').status_code == 401
+    wrong = 'Basic ' + base64.b64encode(b'student:wrong').decode()
+    assert send('/', wrong).status_code == 401
+    right = 'Basic ' + base64.b64encode(b'student:secret-pass').decode()
+    assert send('/', right).status_code == 200

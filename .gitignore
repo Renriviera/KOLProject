@@ -59,3 +59,9 @@ Data/manifests/*/extension_file_checksums.csv
 
 # The agent data pack holds street-level coordinates and is rebuilt from published tables.
 agent/pack/
+
+# Local Terraform state and provider cache
+deploy/terraform/.terraform/
+deploy/terraform/*.tfstate
+deploy/terraform/*.tfstate.*
+deploy/terraform/*.tfvars

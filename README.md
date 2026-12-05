@@ -136,6 +136,70 @@ local project. That directory also preserves earlier versions of files replaced
 during consolidation and the verification inventories. It is a recovery archive,
 not a second working copy, and is not included in a fresh clone.
 
+## Deploy the agent UI to Google Cloud (with GPU)
+
+The `deploy/` folder contains a `Dockerfile`, Cloud Build config (`deploy/cloudbuild.yaml`),
+and Terraform setup (`deploy/terraform/`) to run the CAR-T KOL Navigator behind an
+External HTTP Load Balancer with password protection (HTTP Basic Auth) and an NVIDIA L4 GPU.
+
+### 1. Install prerequisites
+
+Even if you build the container in Google Cloud Build, install these tools locally first:
+
+* **[Google Cloud CLI (`gcloud`)](https://cloud.google.com/sdk/docs/install)** — log in with:
+  ```bash
+  gcloud auth login
+  gcloud auth application-default login
+  ```
+* **[Terraform](https://developer.hashicorp.com/terraform/install)** (`>= 1.5`)
+* **[Docker](https://docs.docker.com/get-docker/)** — needed if you build or test the container locally (make sure Docker Desktop is running)
+* A built `agent/pack/` directory (see [`agent/USAGE.md`](agent/USAGE.md)) and a GCP project with billing enabled and GPU quota (`GPUS_ALL_REGIONS >= 1`).
+
+### 2. First-time setup
+
+```bash
+export PROJECT_ID="YOUR_PROJECT_ID"
+export TF_VAR_app_password="CHOOSE_A_PASSWORD"
+
+gcloud services enable compute.googleapis.com artifactregistry.googleapis.com \
+  secretmanager.googleapis.com cloudbuild.googleapis.com --project="$PROJECT_ID"
+
+# Create the private Artifact Registry repository and Secret Manager password
+terraform -chdir=deploy/terraform init
+terraform -chdir=deploy/terraform apply -var="project_id=$PROJECT_ID" -var="region=us-east4" -var="deploy_service=false"
+
+# Build the container image (includes Ollama + qwen3.5:9b + agent/pack)
+gcloud builds submit --project="$PROJECT_ID" --region=us-east4 --config=deploy/cloudbuild.yaml \
+  --substitutions="_IMAGE=us-east4-docker.pkg.dev/$PROJECT_ID/kolproject/kol-navigator:v1" .
+
+# Deploy the GPU VM (pick a zone where g2-standard-4 is available) and Load Balancer
+terraform -chdir=deploy/terraform apply \
+  -var="project_id=$PROJECT_ID" -var="region=europe-west4" -var="zone=europe-west4-c" \
+  -var="deploy_service=true" \
+  -var="image=us-east4-docker.pkg.dev/$PROJECT_ID/kolproject/kol-navigator:v1"
+```
+
+Terraform prints `service_url` (open it in a browser and log in with username `kol` and your password).
+
+### 3. Updating after code changes
+
+Changing files in `src/` or `agent/` requires rebuilding the image with a new tag and restarting the VM:
+
+```bash
+gcloud builds submit --project="$PROJECT_ID" --region=us-east4 --config=deploy/cloudbuild.yaml \
+  --substitutions="_IMAGE=us-east4-docker.pkg.dev/$PROJECT_ID/kolproject/kol-navigator:v2" .
+
+terraform -chdir=deploy/terraform apply \
+  -var="project_id=$PROJECT_ID" -var="region=europe-west4" -var="zone=europe-west4-c" \
+  -var="deploy_service=true" \
+  -var="image=us-east4-docker.pkg.dev/$PROJECT_ID/kolproject/kol-navigator:v2"
+
+# Soft-reset the VM so it pulls the new image without releasing the GPU
+gcloud compute instances reset kol-navigator --zone=europe-west4-c --project="$PROJECT_ID"
+```
+
+To save credits when idle, stop the VM (`gcloud compute instances stop kol-navigator --zone=europe-west4-c --project="$PROJECT_ID"`) and start it again before your next demo.
+
 ## Interpretation
 
 This is a publication-selected academic cohort, not a representative physician
