@@ -38,7 +38,11 @@ OUT = {'working': 'agent_routing', 'holdout': 'agent_routing_holdout'}
 
 def result_file(which):
     """Where a full run of a set is written: one file per set and model server, so one run never replaces the other's."""
-    return ROOT / 'evaluations' / (OUT[which] + ('' if loop.ENGINE == 'ollama' else f'_{loop.ENGINE}') + '.json')
+    suffix = '' if loop.ENGINE == 'ollama' else f'_{loop.ENGINE}'
+    if loop.ENGINE == 'openai':
+        model = ''.join(c if c.isalnum() or c in ('-', '_') else '-' for c in loop.MODEL.lower())
+        suffix += f'_{model}'
+    return ROOT / 'evaluations' / (OUT[which] + suffix + '.json')
 OUTCOMES = ('view', 'ask', 'decline', 'help')
 ROUTING = ('outcome', 'skill', 'entity')  # the three checks that make up "routed correctly"
 CHECKS = ROUTING + ('queries', 'params', 'map', 'caveats', 'text')
@@ -254,9 +258,10 @@ def main():
                                       'agent_routing_holdout.json for the held-out set, for a full run)')
     parser.add_argument('--check', action='store_true', help='check both sets against the queries and the pack, ask nothing')
     parser.add_argument('--engine', choices=list(loop.ENGINES), help='the model server to ask (default: KOL_AGENT_ENGINE, else mtplx)')
+    parser.add_argument('--model', help='model name to use (overrides KOL_AGENT_MODEL for OpenAI)')
     args = parser.parse_args()
-    if args.engine:
-        loop.use_engine(args.engine)
+    if args.engine or args.model:
+        loop.use_engine(args.engine or loop.ENGINE, args.model)
     if not DB.exists():
         raise SystemExit('The data pack is missing. Build it first: uv run kolproject-agent-pack')
     con = connect(readonly=True)
