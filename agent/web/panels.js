@@ -155,7 +155,8 @@ function spans(panels) {
 
 function card(panel, width, result, meta, ask) {
   const options = panel.options || {};
-  const node = el('article', { class: 'panel ' + width });
+  const compact = result?.name === 'hcp_profile' && panel.type === 'kpis' ? ' profile-kpis' : '';
+  const node = el('article', { class: 'panel ' + width + compact });
   node.append(el('h2', { text: panel.title }));
   if (panel.type === 'text') { node.append(el('p', { text: options.body || '' })); return node; }
   if (!result) return null;

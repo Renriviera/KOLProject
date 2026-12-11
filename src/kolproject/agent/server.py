@@ -33,14 +33,9 @@ EXAMPLES = [
         'Show me Frederick Locke’s profile.',
         'Who does Caron Jacobson co-author with most?',
     ]},
-    {'category': 'Centers', 'questions': [
-        'Tell me about Moffitt Cancer Center.',
-        'Which CAR-T centers are in Texas?',
-    ]},
-    {'category': 'Payments and disclosures', 'questions': [
-        'Which companies pay the MD Anderson community the most?',
-        'What industry ties has Frederick Locke disclosed?',
-        'Show Yescarta payments to the Stanford orbit by year, with approval dates.',
+    {'category': 'Key Opinion Leader', 'questions': [
+        'Who are the leading KOLs in the Moffitt orbit?',
+        'Show the profile of the leading KOL in the Mayo Clinic orbit.',
     ]},
     {'category': 'Prescribing and shared patients', 'questions': [
         'Who are the top prescribers of ibrutinib in the Moffitt orbit?',

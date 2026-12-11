@@ -247,16 +247,15 @@ def test_community_coauthor_by_year_fills_every_year_and_leaves_the_share_blank_
 
 def test_hcp_profile_keeps_blanks_for_people_without_papers_or_community(pack):
     ada = run(pack, 'hcp_profile', npi=ADA)[0]
-    assert ada == {'name': 'Ada Example', 'credentials': 'MD, PHD', 'specialty': 'Hematology', 'city': 'Tampa', 'state': 'FL', 'division': 'Core',
-                   'community': 'Alpha orbit', 'community_basis': 'Core member of the community', 'institution': 'Alpha Institute',
-                   'center': 'Alpha Cancer Center', 'pagerank_rank': 1, 'papers_held': 3, 'papers_new': 1, 'first_year': 2019, 'last_year': 2026,
-                   'coauthors': 4, 'citation_links': 4, 'npi': ADA, 'center_ccn': '100001'}
+    assert ada == {'name': 'Ada Example', 'specialty': 'Hematology', 'community': 'Alpha orbit',
+                   'institution': 'Alpha Institute', 'center': 'Alpha Cancer Center', 'pagerank_rank': 1,
+                   'papers_held': 3, 'coauthors': 4, 'npi': ADA}
     flo = run(pack, 'hcp_profile', npi=FLO)[0]
-    assert flo['division'] == 'Other hematology-oncology' and flo['community_basis'] == 'Not attached to a community'
-    assert all(flo[c] is None for c in ('credentials', 'city', 'community', 'center', 'pagerank_rank', 'papers_held', 'papers_new', 'first_year',
-                                        'coauthors', 'citation_links', 'center_ccn'))
+    assert flo['specialty'] == 'Hematology'
+    assert all(flo[c] is None for c in ('community', 'institution', 'center', 'pagerank_rank',
+                                        'papers_held', 'coauthors'))
     di = run(pack, 'hcp_profile', npi=DI)[0]
-    assert (di['pagerank_rank'], di['papers_held'], di['papers_new'], di['coauthors']) == (None, 1, 1, 3)
+    assert (di['pagerank_rank'], di['papers_held'], di['coauthors']) == (None, 1, 3)
     with pytest.raises(queries.QueryError, match='No HCP with id 1999999999. Call find_entity first'):
         run(pack, 'hcp_profile', npi='1999999999')
 
