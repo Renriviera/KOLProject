@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import threading
 import traceback
 import urllib.error
@@ -23,7 +24,8 @@ from . import loop, mapdata, prompt
 from .packbase import connect
 from .paths import DB, MANIFEST, WEB
 
-HOST, PORT = '127.0.0.1', 8790
+HOST = os.environ.get('KOL_AGENT_HOST', '127.0.0.1')
+PORT = int(os.environ.get('PORT', '8790'))
 EXAMPLES = [
     {'category': 'Communities', 'questions': [
         'Show me the Moffitt orbit and who leads it.',
@@ -156,6 +158,11 @@ class FreshFiles(StaticFiles):
         return response
 
 
+@app.get('/healthz')
+def healthz():
+    return {'ok': True, 'engine': loop.ENGINE, 'model': loop.MODEL}
+
+
 @app.get('/')
 def index():
     return FileResponse(WEB / 'index.html', headers={'Cache-Control': 'no-cache'})
@@ -184,6 +191,7 @@ def warm_model():
 def main():
     import uvicorn
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('--host', default=HOST, help='interface to bind (default: KOL_AGENT_HOST, else 127.0.0.1)')
     parser.add_argument('--port', type=int, default=PORT)
     parser.add_argument('--engine', choices=list(loop.ENGINES), help='the model server to use (default: KOL_AGENT_ENGINE, else mtplx)')
     parser.add_argument('--model', help='model name to use (overrides KOL_AGENT_MODEL for OpenAI)')
@@ -193,7 +201,7 @@ def main():
     if not DB.exists():
         raise SystemExit('The data pack is missing. Build it first: uv run kolproject-agent-pack')
     threading.Thread(target=warm_model, daemon=True).start()
-    uvicorn.run(app, host=HOST, port=args.port, log_level='warning')
+    uvicorn.run(app, host=args.host, port=args.port, log_level='warning')
 
 
 if __name__ == '__main__':
