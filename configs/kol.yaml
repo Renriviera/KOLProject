@@ -30,9 +30,11 @@ axes:
   impact: [mean_citation_pct]
   leadership: [senior_rate]
   momentum: [recent_share]
-  industry: [log_consulting_usd, log_cart_product_usd]
 
-# Weights per composite must be nonnegative and sum to one.
+# Weights are relative and must be nonnegative: each composite's weights are scaled to
+# sum to one when a run starts. Each line below adds to 0.90 because a sixth axis built
+# from 2024 industry payments (0.10 in every composite) was removed on 2026-12-13 and the
+# other weights were kept as they were, so their proportions did not change.
 composites:
   academic_authority:
     prestige: 0.35
@@ -40,21 +42,18 @@ composites:
     impact: 0.25
     leadership: 0.20
     momentum: 0.05
-    industry: 0.10
   network_connector:
     prestige: 0.20
     bridging: 0.40
     impact: 0.10
     leadership: 0.10
     momentum: 0.10
-    industry: 0.10
   rising_voice:
     prestige: 0.15
     bridging: 0.10
     impact: 0.15
     leadership: 0.10
     momentum: 0.40
-    industry: 0.10
 
 top_k: 25            # "leader" cutoff for robustness probabilities
 top_n_overlap: 50    # list length compared across ablations
@@ -70,7 +69,6 @@ movers:
   home_share: 0.15       # a community counts as one of an HCP's homes at this share of runs
   min_publications: 5    # evidence needed before instability is read as a real split (cohort median)
   min_degree: 10         # cohort coauthors needed, for the same reason
-  breadth_bootstrap: 1000
 perturbation:
   draws: 2000
   concentration: 30  # Dirichlet concentration around stated weights; higher = closer

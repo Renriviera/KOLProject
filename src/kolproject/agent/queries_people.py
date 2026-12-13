@@ -16,7 +16,7 @@ TOP_N = lambda default: {'type': 'integer', 'minimum': 1, 'maximum': 50, 'defaul
 CORE_LABELS = ('CORE_ONLY', 'LABELS')
 FAMILIES = (('People and places', ('dim_hcp', 'dim_center', 'hcp_center')), ('Communities', ('dim_community',)),
             ('CAR-T products', ('dim_product', 'product_event')),
-            ('Publications', ('pub', 'authorship', 'coauthor_', 'hcp_pub_')), ('Industry payments', ('pay_', 'ownership')),
+            ('Publications', ('pub', 'authorship', 'coauthor_', 'hcp_pub_')),
             ('Disclosed ties', ('tie_',)), ('Prescribing and claims', ('mcr_', 'mcd_')),
             ('Hospital CAR-T volume', ('center_medicare', 'national_spending')), ('Referral links', ('ref_',)))
 COMMUNITY = 'm.short_label'
@@ -96,6 +96,32 @@ def family(table):
 def community_summary(con, community_id):
     need_community(con, community_id)
     return fetch(con, SUMMARY, (community_id,))
+
+
+def network_cards(con, leaders=3, centers=3, states=3):
+    """One card of basic facts per named community, for the page's Networks section.
+
+    The counts come from the same statement as `community_summary`, the leaders from the same ranking as
+    `community_leaders` and the centers from the same order as `community_centers`, so a card never disagrees
+    with the answer to a question about it. The name is the short one the map legend uses. Groups outside the
+    main network get no card.
+    """
+    cards = []
+    for row in fetch(con, "select community_id, short_label as label, color_light, color_dark from dim_community where kind = 'named' order by community_id"):
+        cid = row['community_id']
+        facts = fetch(con, SUMMARY, (cid,))[0]
+        cards.append({
+            **row, 'region': facts['region'], 'core_members': facts['core_members'], 'centers': facts['centers'], 'papers': facts['papers'],
+            'attached_hcps': facts['affiliate_hcps'] + facts['referring_hcps'] + facts['other_hcps'],
+            'leaders': fetch(con, '''select name, institution, state from dim_hcp where community_id = ? and is_core = 1
+                                     order by pagerank_rank, npi limit ?''', (cid, leaders)),
+            'top_centers': fetch(con, '''select name, city, state, core_hcps from dim_center where community_id = ?
+                                         order by core_hcps desc, name, ccn limit ?''', (cid, centers)),
+            'states': fetch(con, '''select state, count(*) as core_hcps from dim_hcp
+                                    where community_id = ? and is_core = 1 and coalesce(state, '') <> ''
+                                    group by state order by core_hcps desc, state limit ?''', (cid, states)),
+        })
+    return cards
 
 
 @query('community_compare', 'The headline numbers of two communities, one row each, in the order given.',

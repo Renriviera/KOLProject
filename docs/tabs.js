@@ -124,18 +124,6 @@
     drawHeat();
     c6.append(el('p', { class: 'small muted', text: 'Column numbers are community ids; hover a cell for the community name. Cells show the percentage when it is 15% or more.' }));
 
-    const c7 = el('div', { class: 'card' }); sec5.append(c7);
-    c7.append(el('h3', { text: 'Do movers already work with more manufacturers?' }));
-    c7.append(el('p', { class: 'small lede', text: 'Partial Spearman correlation between a mover signal and the number of distinct manufacturers paying the HCP in 2024, after removing publication count, degree, and PageRank. Positive means movers have broader industry relationships than anchored peers of the same size. This is contemporaneous and descriptive; it does not show openness to future marketing.' }));
-    const bt = st.mover_breadth_test;
-    dotWhisker(c7, bt.map((r) => ({
-      label: `${r.signal === 'mover_score' ? 'Mover score' : 'Participation coefficient'} → ${r.outcome === 'manufacturers_2024' ? 'manufacturers' : 'products named'} (${r.scope})`,
-      value: r.partial_spearman, lo: r.ci_low, hi: r.ci_high, color: r.signal === 'mover_score' ? seriesColor(0) : seriesColor(1), hl: r.scope === 'HCPs with evidence' && r.signal === 'mover_score' && r.outcome === 'manufacturers_2024',
-      tip: `<b>${esc(r.signal)} → ${esc(r.outcome)}</b><br>${esc(r.scope)}, n=${r.n}<br>Partial ρ ${fmt.signed(r.partial_spearman)} [${fmt.signed(r.ci_low)}, ${fmt.signed(r.ci_high)}]<br>Raw ρ ${fmt.signed(r.raw_spearman)}<br>Controls: ${esc(r.controls)}`,
-    })), { domain: [-0.1, 0.4], ref: 0, left: 330, width: 720, title: 'Partial Spearman with 95% bootstrap CI', xLabel: 'partial ρ', fmtv: (v) => fmt.signed(v) });
-    const strata = st.mover_breadth_strata;
-    c7.append(el('h3', { text: 'Median manufacturers by publication tertile' }));
-    table(c7, strata, [{ label: 'Publications', key: 'publication_tertile' }, { label: 'Mover class', key: 'mover_class' }, { label: 'HCPs', key: 'hcps', num: true }, { label: 'Median manufacturers', key: 'median_manufacturers', num: true }, { label: 'Mean', value: (r) => fmt.num(r.mean_manufacturers, 1), num: true }]);
   });
 
   function dumbbell(container, rows, opts) {
@@ -162,43 +150,42 @@
   KOL.register('labels', function (data) {
     const root = document.getElementById('labels-content');
     const L = data.labels;
-    document.getElementById('labels-lede').textContent = 'Two weak labels stand in for independent recognition: authorship of the 2023 ASTCT DLBCL guideline, which the build withheld from every feature, and receipt of 2024 consulting or speaking payments on records naming a lymphoma CAR-T product. Agreement is a sanity check, not validation of influence.';
-    const labelName = { guideline_panel: '2023 ASTCT guideline panel', cart_industry_advisor: 'CAR-T industry advisors (2024)' };
-    const scoreName = (s) => s.replace(' (published)', '').replace('baseline_exploratory_score', 'Published baseline').replace('equal_weight_consensus', 'Equal-weight consensus').replace(/^(academic_authority|network_connector|rising_voice)$/, (m) => COMPOSITE_LABEL[m]).replace('mean_citation_pct', 'Citation percentile').replace('senior_rate', 'Senior-author rate').replace('recent_share', 'Recent share').replace('log_consulting_usd', 'Consulting payments').replace(/^publications$/, 'Publication count').replace(/^pagerank$/, 'PageRank').replace(/^betweenness$/, 'Betweenness').replace(/^participation$/, 'Participation');
+    document.getElementById('labels-lede').textContent = 'One weak label stands in for independent recognition: authorship of the 2023 ASTCT DLBCL guideline, which the build withheld from every feature. Agreement is a sanity check, not validation of influence.';
+    const labelName = { guideline_panel: '2023 ASTCT guideline panel' };
+    const scoreName = (s) => s.replace(' (published)', '').replace('baseline_exploratory_score', 'Published baseline').replace('equal_weight_consensus', 'Equal-weight consensus').replace(/^(academic_authority|network_connector|rising_voice)$/, (m) => COMPOSITE_LABEL[m]).replace('mean_citation_pct', 'Citation percentile').replace('senior_rate', 'Senior-author rate').replace('recent_share', 'Recent share').replace(/^publications$/, 'Publication count').replace(/^pagerank$/, 'PageRank').replace(/^betweenness$/, 'Betweenness').replace(/^participation$/, 'Participation');
     const composites = new Set(['academic_authority', 'network_connector', 'rising_voice', 'equal_weight_consensus', 'baseline_exploratory_score (published)']);
     const palette = {}; let k = 0;
     const colorFor = (s) => { if (!(s in palette)) palette[s] = composites.has(s) ? seriesColor(k++) : css('--muted'); return palette[s]; };
     ['academic_authority', 'network_connector', 'rising_voice', 'equal_weight_consensus', 'baseline_exploratory_score (published)'].forEach(colorFor);
 
-    const seg = el('div', { class: 'seg' }); root.append(el('div', { class: 'row', style: 'margin-bottom:1rem' }, [el('span', { class: 'kicker', text: 'Label' }), seg]));
+    const seg = el('div', { class: 'seg' });
+    if (Object.keys(labelName).length > 1) root.append(el('div', { class: 'row', style: 'margin-bottom:1rem' }, [el('span', { class: 'kicker', text: 'Label' }), seg]));
     const host = el('div'); root.append(host);
     const render = (label) => {
       seg.querySelectorAll('.btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === label)));
       host.innerHTML = '';
       const rows = L.face_validity.filter((r) => r.label === label).slice().sort((a, b) => b.auc - a.auc);
-      host.append(el('div', { class: 'stat-row' }, [stat(L.positives[label], 'positives out of 500'), stat(fmt.num(rows.filter((r) => !r.circular)[0].auc, 2), `best non-circular AUC: ${scoreName(rows.filter((r) => !r.circular)[0].score)}`), stat(fmt.num(rows.find((r) => r.score === 'publications').auc, 2), 'AUC of publication count alone')]));
+      host.append(el('div', { class: 'stat-row' }, [stat(L.positives[label], 'positives out of 500'), stat(fmt.num(rows[0].auc, 2), `best AUC: ${scoreName(rows[0].score)}`), stat(fmt.num(rows.find((r) => r.score === 'publications').auc, 2), 'AUC of publication count alone')]));
       const grid = el('div', { class: 'grid-2' }); host.append(grid);
       const c1 = el('div', { class: 'card' }); grid.append(c1);
       const curves = L.roc_curves[label];
       const series = Object.entries(curves).map(([s, pts]) => {
         const row = rows.find((r) => r.score === s) || {};
-        return { name: `${scoreName(s)} · AUC ${fmt.num(row.auc, 2)}${row.circular ? ' (circular)' : ''}`, color: colorFor(s), dashed: !!row.circular, width: composites.has(s) ? 2.2 : 1.4, opacity: composites.has(s) ? 1 : 0.7, points: pts, note: row.circular ? 'Includes the industry axis, which overlaps this label' : '' };
+        return { name: `${scoreName(s)} · AUC ${fmt.num(row.auc, 2)}`, color: colorFor(s), width: composites.has(s) ? 2.2 : 1.4, opacity: composites.has(s) ? 1 : 0.7, points: pts };
       }).sort((a, b) => (a.width - b.width));
       lines(c1, series, { width: 520, height: 440, xDomain: [0, 1], yDomain: [0, 1], xLabel: 'false positive rate', yLabel: 'true positive rate', title: `ROC: ${labelName[label]}`, diagonal: true });
-      c1.append(legend([...Object.entries(palette).filter(([s]) => composites.has(s)).map(([s, c]) => ({ color: c, label: scoreName(s), line: true })), { color: css('--muted'), label: 'single features (grey)', line: true }, ...(label === 'cart_industry_advisor' ? [{ color: css('--ink-2'), label: 'dashed = circular (uses industry axis)', line: true, dashed: true }] : [])]));
+      c1.append(legend([...Object.entries(palette).filter(([s]) => composites.has(s)).map(([s, c]) => ({ color: c, label: scoreName(s), line: true })), { color: css('--muted'), label: 'single features (grey)', line: true }]));
       const c2 = el('div', { class: 'card' }); grid.append(c2);
-      dotWhisker(c2, rows.map((r) => ({ label: scoreName(r.score), value: r.auc, lo: r.auc_ci_low, hi: r.auc_ci_high, color: colorFor(r.score), dashed: r.circular, hl: composites.has(r.score), note: r.circular ? '(circular)' : '',
-        tip: `<b>${esc(scoreName(r.score))}</b><br>AUC ${fmt.num(r.auc, 3)} [${fmt.num(r.auc_ci_low, 2)}, ${fmt.num(r.auc_ci_high, 2)}]<br>Precision@25 ${fmt.pct(r.precision_at_25)} · lift@50 ${fmt.num(r.lift_at_50, 1)}×<br>Average precision ${fmt.num(r.average_precision, 2)}${r.circular ? '<br><i>Circular: score includes 2024 industry payments</i>' : ''}` })),
+      dotWhisker(c2, rows.map((r) => ({ label: scoreName(r.score), value: r.auc, lo: r.auc_ci_low, hi: r.auc_ci_high, color: colorFor(r.score), hl: composites.has(r.score),
+        tip: `<b>${esc(scoreName(r.score))}</b><br>AUC ${fmt.num(r.auc, 3)} [${fmt.num(r.auc_ci_low, 2)}, ${fmt.num(r.auc_ci_high, 2)}]<br>Precision@25 ${fmt.pct(r.precision_at_25)} · lift@50 ${fmt.num(r.lift_at_50, 1)}×<br>Average precision ${fmt.num(r.average_precision, 2)}` })),
         { domain: [0.4, 1], ref: 0.5, left: 190, width: 560, rowH: 26, title: 'ROC AUC with 95% bootstrap CI', sub: 'Bold rows are composites; grey rows are single features', xLabel: 'AUC' });
       const c3 = el('div', { class: 'card' }); host.append(c3);
       table(c3, rows.map((r) => ({ ...r, _hl: composites.has(r.score) })), [
-        { label: 'Score', value: (r) => scoreName(r.score) + (r.circular ? ' ⚠ circular' : '') }, { label: 'Type', value: (r) => composites.has(r.score) ? 'composite' : 'single feature' },
+        { label: 'Score', value: (r) => scoreName(r.score) }, { label: 'Type', value: (r) => composites.has(r.score) ? 'composite' : 'single feature' },
         { label: 'AUC', value: (r) => `${fmt.num(r.auc, 2)} [${fmt.num(r.auc_ci_low, 2)}, ${fmt.num(r.auc_ci_high, 2)}]`, num: true },
         { label: 'Avg precision', value: (r) => fmt.num(r.average_precision, 2), num: true }, { label: 'Precision @25', value: (r) => fmt.pct(r.precision_at_25), num: true },
         { label: 'Recall @50', value: (r) => fmt.pct(r.recall_at_50), num: true }, { label: 'Lift @50', value: (r) => fmt.num(r.lift_at_50, 1) + '×', num: true }]);
-      host.append(el('p', { class: 'note', html: label === 'guideline_panel'
-        ? 'PageRank alone matches the guideline panel best. No weighted composite beats it, and the confidence intervals overlap heavily with only 16 positives. The composites earn their place through explanation and segmentation, not through better retrieval.'
-        : 'Scores that include the industry axis are marked circular: they contain 2024 payments, and the label is defined from 2024 payments. Among non-circular scores, publication count alone matches the advisor list best. Industry chooses high-volume authors; this does not show influence.' }));
+      host.append(el('p', { class: 'note', html: 'PageRank alone matches the guideline panel best. No weighted composite beats it, and the confidence intervals overlap heavily with only 16 positives. The composites earn their place through explanation and segmentation, not through better retrieval.' }));
     };
     Object.keys(labelName).forEach((label, i) => seg.append(el('button', { class: 'btn', 'data-l': label, 'aria-pressed': String(i === 0), onclick: () => render(label), text: labelName[label] })));
     render('guideline_panel');
@@ -208,13 +195,12 @@
   KOL.register('backtesting', function (data) {
     const root = document.getElementById('backtesting-content');
     const T = data.temporal, cutoff = T.cutoff_year, S = data.meta.summaries.temporal || {};
-    document.getElementById('backtesting-lede').textContent = `Every score is recomputed from papers published through ${cutoff} only, with the industry axis removed because 2024 payments postdate the window. The test asks whether those scores line up with what happened in ${cutoff + 1}–2025: new papers, new coauthors, and 2024 consulting. Publication count through ${cutoff} is the null every score must beat.`;
+    document.getElementById('backtesting-lede').textContent = `Every score is recomputed from papers published through ${cutoff} only. The test asks whether those scores line up with what happened in ${cutoff + 1}–2025: new papers and new coauthors. Publication count through ${cutoff} is the null every score must beat.`;
     root.append(el('div', { class: 'stat-row' }, [stat(S.pre_period_edges?.toLocaleString() ?? '–', `coauthor pairs through ${cutoff}`), stat(S.post_period_new_edges?.toLocaleString() ?? '–', `new coauthor pairs ${cutoff + 1}–2025`), stat(S.hcps_without_pre_period_papers ?? '–', `HCPs with no paper through ${cutoff}`)]));
     const scoreName = (s) => s.replace(/^(academic_authority|network_connector|rising_voice)/, (m) => COMPOSITE_LABEL[m]).replace('publications (volume-only null)', 'Publication count (null)').replace('pagerank alone', 'PageRank alone').replace('mean_citation_pct alone', 'Citation percentile alone');
     const targets = [
       { key: 'new_coauthors_2023_2025', label: `New coauthors ${cutoff + 1}–2025`, emphasis: true },
       { key: 'publications_2023_2025', label: `Publications ${cutoff + 1}–2025` },
-      { key: 'log_consulting_usd_2024', label: 'Consulting payments 2024 (log)' },
     ].filter((t) => T.table[0][`spearman_${t.key}`] !== undefined);
     const colorFor = (s) => s.startsWith('academic') ? seriesColor(0) : s.startsWith('network') ? seriesColor(1) : s.startsWith('rising') ? seriesColor(2) : css('--muted');
 
@@ -228,7 +214,7 @@
       }));
       dotWhisker(c, rows, { domain: [-0.4, 0.2], ref: 0, left: 275, width: 600, rowH: 24, title: t.label, sub: `null ρ = ${fmt.num(T.table.find((r) => r.score.startsWith('publications'))[`spearman_${t.key}`], 2)} · bold = beats the null`, xLabel: 'Δ Spearman vs publication count', fmtv: (v) => fmt.signed(v) });
     });
-    sec1.append(el('p', { class: 'note', html: `Network Connector without the industry axis is the one composite that beats publication count, and it does so on predicting <strong>new coauthors</strong> (${esc(S.best_on_new_coauthors_2023_2025 || '')}). Rising Voice does worse than counting papers on every target: a momentum score built from a handful of recent papers has little to say about the next three years. Citation percentiles were observed in 2026, so the "no impact" variants bound how much of any signal could be citation look-ahead.` }));
+    sec1.append(el('p', { class: 'note', html: `Network Connector is the one composite that beats publication count with its stated weights, and it does so on predicting <strong>new coauthors</strong> (best score: ${esc(S.best_on_new_coauthors_2023_2025 || '')}). Rising Voice does not beat counting papers on either target and is clearly worse on future publications: a momentum score built from a handful of recent papers has little to say about the next three years. Citation percentiles were observed in 2026, so the "no impact" variants bound how much of any signal could be citation look-ahead.` }));
 
     const sec2 = section(root, `Pre-${cutoff} score against new coauthors, one dot per HCP`, 'Pick the score on the x-axis. Dot size is publication count through the cutoff; blue dots are 2023 guideline panelists.');
     const c2 = el('div', { class: 'card' }); sec2.append(c2);
@@ -263,7 +249,7 @@
         .on('mousemove', (e, h) => showTip(e, `<b>${esc(h.name)}</b><br>${scoreName(score)} percentile ${fmt.pct(h._x)}<br>${h.pre_publications} papers through ${cutoff} → ${h[target]} new coauthors${h.guideline_panel ? '<br>2023 guideline panelist' : ''}`)).on('mouseleave', hideTip);
     };
     T.score_columns.forEach((s) => picker.append(el('option', { value: s, text: scoreName(s) })));
-    drawScatter(T.score_columns.find((s) => s.startsWith('network_connector (no industry)')) || T.score_columns[0]);
+    drawScatter(T.score_columns.find((s) => s === 'network_connector') || T.score_columns[0]);
 
     const sec3 = section(root, `Pre-${cutoff} scores against the 2023 guideline panel`, 'The panel was published in 2023, so a score built from papers through 2022 is a genuinely prospective test of recognition. AUC with 95% bootstrap CI.');
     const c3 = el('div', { class: 'card' }); sec3.append(c3);
@@ -286,7 +272,7 @@
     /* Source cards */
     const sec1 = section(root, 'Sources', 'The sources that feed the cohort, the graph, the scores, and the weak labels: what each contributes, how much of it there is, and what it cannot tell you.');
     const grid = el('div', { class: 'grid-2' }); sec1.append(grid);
-    const MAIN = ['Europe PMC / PubMed MED', 'CMS NPPES NPI Registry', 'CMS Open Payments', '2023 ASTCT DLBCL clinical practice recommendations'];
+    const MAIN = ['Europe PMC / PubMed MED', 'CMS NPPES NPI Registry', '2023 ASTCT DLBCL clinical practice recommendations'];
     Sx.sources.filter((s) => MAIN.includes(s.name)).forEach((s) => {
       const dl = el('dl');
       const add = (k, v) => { if (v != null && v !== '') { dl.append(el('dt', { text: k })); dl.append(el('dd', { text: v })); } };
@@ -334,7 +320,7 @@
     table(c3, gl.map(([k, v]) => ({ k, v })), [{ label: 'Feature', key: 'k' }, { label: 'Definition', key: 'v' }]);
 
     /* Composite weights */
-    const sec4 = section(root, 'Composite weights', 'Weights are stated, sum to one, and every HCP\'s score decomposes into per-axis contributions.');
+    const sec4 = section(root, 'Composite weights', 'Weights are stated, sum to one (shown rounded), and every HCP\'s score decomposes into per-axis contributions.');
     const c4 = el('div', { class: 'card' }); sec4.append(c4);
     const axes = Object.keys(m.axes);
     table(c4, axes.map((a) => ({ a, ...Object.fromEntries(Object.entries(m.composites).map(([c, w]) => [c, w[a] ?? 0])) })), [{ label: 'Axis', key: 'a' }, ...Object.keys(m.composites).map((c) => ({ label: COMPOSITE_LABEL[c], value: (r) => fmt.num(r[c], 2), num: true }))]);
@@ -348,21 +334,19 @@
   function pipelineSvg(Sx, m) {
     const pmc = Sx.sources.find((s) => s.name.startsWith('Europe PMC')) || { counts: {} };
     const npi = Sx.sources.find((s) => s.name.includes('NPPES')) || { counts: {} };
-    const pay = Sx.sources.find((s) => s.name === 'CMS Open Payments') || { counts: {} };
     const box = (x, y, w, title, sub, date) => `<rect class="box" x="${x}" y="${y}" width="${w}" height="54" rx="8"/><text x="${x + w / 2}" y="${y + 20}" text-anchor="middle" font-weight="600">${esc(title)}</text><text x="${x + w / 2}" y="${y + 36}" text-anchor="middle" class="date">${esc(sub)}</text>${date ? `<text x="${x + w / 2}" y="${y + 48}" text-anchor="middle" class="date">${esc(date)}</text>` : ''}`;
     const arrow = (x1, y1, x2, y2) => `<path class="arrow" d="M${x1},${y1} C${(x1 + x2) / 2},${y1} ${(x1 + x2) / 2},${y2} ${x2},${y2}"/>`;
     return `<svg viewBox="0 0 960 300" role="img" aria-label="Pipeline from sources to scores">
       <defs><marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="${css('--ink-2')}"/></marker></defs>
-      ${box(10, 20, 190, 'Europe PMC / PubMed', `${(pmc.counts.records || 0).toLocaleString()} records · ${(pmc.counts.included || 0).toLocaleString()} included`, `observed ${(pmc.observed || []).join('–')}`)}
-      ${box(10, 100, 190, 'NPPES NPI Registry', `${npi.counts.qualified_pool || ''} qualified → ${npi.counts.hcps || ''} HCPs`, 'identity verified per paper')}
-      ${box(10, 180, 190, 'Open Payments 2024', `${(pay.counts.records || 0).toLocaleString()} records · ${pay.counts.hcps_with_payments || ''} HCPs`, `release ${pay.release_date || ''}`)}
-      ${arrow(200, 47, 260, 127)}${arrow(200, 127, 260, 127)}${arrow(200, 207, 260, 127)}
+      ${box(10, 60, 190, 'Europe PMC / PubMed', `${(pmc.counts.records || 0).toLocaleString()} records · ${(pmc.counts.included || 0).toLocaleString()} included`, `observed ${(pmc.observed || []).join('–')}`)}
+      ${box(10, 140, 190, 'NPPES NPI Registry', `${npi.counts.qualified_pool || ''} qualified → ${npi.counts.hcps || ''} HCPs`, 'identity verified per paper')}
+      ${arrow(200, 87, 260, 127)}${arrow(200, 167, 260, 127)}
       ${box(260, 100, 170, 'Cohort of 500 HCPs', `${(pmc.counts.authorship_links || 0).toLocaleString()} authorship links`, `snapshot ${Sx.cohort_snapshot_date}`)}
       ${arrow(430, 127, 490, 127)}
       ${box(490, 100, 170, 'Coauthorship graph', `${(pmc.counts.coauthor_edges || 0).toLocaleString()} fractional edges`, 'rebuilt from authorships')}
       ${arrow(660, 127, 720, 67)}${arrow(660, 127, 720, 187)}
       ${box(720, 40, 230, 'Leiden communities', `resolution ${m.resolution} · ${m.seeds} seeds · tiers`, `run ${m.run_id}`)}
-      ${box(720, 160, 230, 'Features and composites', 'six axes · three composite scores', 'plus 11 robustness experiments')}
+      ${box(720, 160, 230, 'Features and composites', `${Object.keys(m.axes).length} axes · three composite scores`, 'plus 11 robustness experiments')}
       <text x="10" y="275" class="date">Medicare utilization (2024 services, collected ${Sx.utilization_snapshot_date}) is published alongside but feeds no score: only 7 of 500 HCPs have a selected drug code.</text>
     </svg>`;
   }

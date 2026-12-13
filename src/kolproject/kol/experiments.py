@@ -336,18 +336,6 @@ def node_removal(ctx: Context) -> tuple[dict, dict]:
 
 
 # 5 ─────────────────────────────────────────────────────────────────────────────
-def _residual_ranks(values: np.ndarray, controls: np.ndarray) -> np.ndarray:
-    ranked = rankdata(values)
-    model = LinearRegression().fit(controls, ranked)
-    return ranked - model.predict(controls)
-
-
-def _partial_spearman(x: np.ndarray, y: np.ndarray, controls: np.ndarray) -> float:
-    """Spearman correlation of x and y after removing the rank-linear effect of the controls."""
-    ranked_controls = np.column_stack([rankdata(c) for c in controls.T])
-    return float(np.corrcoef(_residual_ranks(x, ranked_controls), _residual_ranks(y, ranked_controls))[0, 1])
-
-
 def movers(ctx: Context) -> tuple[dict, dict]:
     """Find HCPs whose community membership splits across runs: candidate movers between groups.
 
@@ -356,12 +344,9 @@ def movers(ctx: Context) -> tuple[dict, dict]:
     communities. An HCP split across two or more communities with enough
     publications and coauthors is a multi-community mover; one who is unstable
     with little evidence is data-thin, and the instability may only reflect sparse
-    data. The breadth test asks whether movers already receive 2024 payments from
-    more distinct manufacturers than anchored peers of similar publication volume.
-    It describes current industry engagement and does not show future openness.
+    data.
     """
     cfg = ctx.cfg['movers']
-    rng = np.random.default_rng(ctx.seed + 4)
     primary = ctx.primary.membership
     runs = list(ctx.ensemble) + list(ctx.cache.get('perturbed_memberships', []))
     shares = membership_shares(runs, primary)
@@ -386,51 +371,15 @@ def movers(ctx: Context) -> tuple[dict, dict]:
         order = np.argsort(-row)
         return '; '.join(f'{k + 1}: {names[k + 1]} group {row[k]:.0%}' for k in order if row[k] >= home_share)
 
-    pay = ctx.cohort.payments
-    manufacturers = pay.groupby('hcp_id').manufacturer.nunique().reindex(hcps.index).fillna(0)
-    product_breadth = (pay.assign(product=pay.products.fillna('').str.upper().str.split(';'))
-                       .explode('product').assign(product=lambda d: d['product'].str.strip())
-                       .query("product != ''").groupby('hcp_id')['product'].nunique()
-                       .reindex(hcps.index).fillna(0))
     table = pd.DataFrame({
         'display_name': hcps.display_name, 'institution': hcps.institution, 'primary_community': primary,
         'modal_community': shares.argmax(axis=1) + 1, 'mover_score': 1 - max_share,
         'membership_entropy': entropy, 'home_communities': homes, 'community_split': [split(r) for r in shares],
         'mover_class': mover_class, 'publications': f.publications, 'degree': f.degree,
         'participation': f.participation, 'hub_role': f.hub_role,
-        'manufacturers_2024': manufacturers, 'products_named_2024': product_breadth,
     }, index=pd.Index(ctx.cohort.nodes, name='hcp_id')).sort_values(['mover_score', 'publications'],
                                                                     ascending=[False, False])
 
-    controls = np.column_stack([np.log1p(f.publications), f.degree, f.pagerank])
-    n_boot = int(cfg['breadth_bootstrap'])
-    rows = []
-    for signal in ['mover_score', 'participation']:
-        x = table.loc[f.index, signal].to_numpy(dtype=float)
-        for outcome in ['manufacturers_2024', 'products_named_2024']:
-            y = table.loc[f.index, outcome].to_numpy(dtype=float)
-            for scope, mask in [('all HCPs', np.ones(len(x), bool)), ('HCPs with evidence', evidence)]:
-                xs, ys, cs = x[mask], y[mask], controls[mask]
-                estimate = _partial_spearman(xs, ys, cs)
-                draws = []
-                for _ in range(n_boot):
-                    idx = rng.integers(0, len(xs), len(xs))
-                    draws.append(_partial_spearman(xs[idx], ys[idx], cs[idx]))
-                low, high = np.nanpercentile(draws, [2.5, 97.5])
-                rows.append({'signal': signal, 'outcome': outcome, 'scope': scope, 'n': int(mask.sum()),
-                             'raw_spearman': _spearman(xs, ys), 'partial_spearman': estimate,
-                             'ci_low': low, 'ci_high': high, 'controls': 'publications, degree, pagerank'})
-    test = pd.DataFrame(rows)
-
-    tertile = pd.qcut(f.publications.rank(method='first'), 3, labels=['low', 'mid', 'high'])
-    strata = (table.assign(publication_tertile=tertile.reindex(table.index))
-              .groupby(['publication_tertile', 'mover_class'], observed=True)
-              .agg(hcps=('mover_score', 'size'), median_manufacturers=('manufacturers_2024', 'median'),
-                   mean_manufacturers=('manufacturers_2024', 'mean'))
-              .reset_index())
-
-    main = test[(test.signal == 'mover_score') & (test.outcome == 'manufacturers_2024')
-                & (test.scope == 'HCPs with evidence')].iloc[0]
     counts = pd.Series(mover_class).value_counts()
     summary = {c: int(counts.get(c, 0)) for c in ['anchored', 'multi-community mover', 'diffuse mover',
                                                   'data-thin mover']}
@@ -438,12 +387,9 @@ def movers(ctx: Context) -> tuple[dict, dict]:
     summary['top_multi_community_movers'] = [
         f'{r.display_name.title()} ({r.community_split})'
         for r in table[table.mover_class == 'multi-community mover'].head(8).itertuples()]
-    summary['mover_vs_manufacturer_breadth (partial rho, evidenced HCPs)'] = (
-        f'{main.partial_spearman:+.2f} [{main.ci_low:+.2f}, {main.ci_high:+.2f}]')
     share_table = pd.DataFrame(shares, index=pd.Index(ctx.cohort.nodes, name='hcp_id'),
                                columns=[f'community_{k}' for k in range(1, shares.shape[1] + 1)])
-    return {'movers': table, 'mover_breadth_test': test, 'mover_breadth_strata': strata,
-            'membership_shares': share_table}, summary
+    return {'movers': table, 'membership_shares': share_table}, summary
 
 
 # 5b ─────────────────────────────────────────────────────────────────────────────
@@ -518,10 +464,8 @@ def collinearity(ctx: Context) -> tuple[dict, dict]:
     """Show which features are the same signal, and whether volume-loading changes the leaders."""
     top_n = int(ctx.cfg['top_n_overlap'])
     features = ctx.primary.features.copy()
-    features['industry_total'] = features.log_consulting_usd + features.log_cart_product_usd
     candidates = ['publications', 'recent_publications', 'strength', 'degree', 'pagerank', 'betweenness',
-                  'participation', 'within_module_z', 'mean_citation_pct', 'senior_rate', 'recent_share',
-                  'log_consulting_usd', 'log_cart_product_usd']
+                  'participation', 'within_module_z', 'mean_citation_pct', 'senior_rate', 'recent_share']
     ranked = pd.DataFrame({c: percentile(features[c]) for c in candidates})
     correlation = ranked.corr(method='spearman').rename_axis('feature')
     vif = []
@@ -556,15 +500,6 @@ def collinearity(ctx: Context) -> tuple[dict, dict]:
 
 
 # 8 ─────────────────────────────────────────────────────────────────────────────
-INDUSTRY_FEATURES = {'log_consulting_usd', 'log_cart_product_usd'}
-
-
-def _uses_industry(ctx: Context, name: str) -> bool:
-    if name in ctx.composites:
-        return any(w > 0 and set(ctx.axes_def[a]) & INDUSTRY_FEATURES for a, w in ctx.composites[name].items())
-    return name in INDUSTRY_FEATURES
-
-
 def _label_metrics(y: np.ndarray, score: np.ndarray, rng, n_boot: int) -> dict:
     order = np.argsort(-score, kind='stable')
     out = {'auc': roc_auc_score(y, score), 'average_precision': average_precision_score(y, score),
@@ -586,7 +521,7 @@ def score_panel(ctx: Context, analysis: Analysis, extra: dict | None = None) -> 
     equal = {axis: 1 / len(analysis.axes.columns) for axis in analysis.axes.columns}
     scores['equal_weight_consensus'] = composite(analysis.axes, equal).score
     for feature in ['publications', 'pagerank', 'betweenness', 'participation', 'mean_citation_pct',
-                    'senior_rate', 'recent_share', 'log_consulting_usd']:
+                    'senior_rate', 'recent_share']:
         scores[feature] = percentile(analysis.features[feature])
     scores.update(extra or {})
     return scores
@@ -604,18 +539,16 @@ def face_validity(ctx: Context) -> tuple[dict, dict]:
         for name, score in scores.items():
             metrics = _label_metrics(y, score.reindex(ctx.cohort.nodes).fillna(-np.inf).to_numpy(), rng, n_boot)
             rows.append({'label': label, 'positives': int(y.sum()), 'prevalence': y.mean(), 'score': name,
-                         'circular': label == 'cart_industry_advisor' and
-                                     (_uses_industry(ctx, name) or name == 'equal_weight_consensus'),
                          **metrics})
     table = pd.DataFrame(rows).sort_values(['label', 'auc'], ascending=[True, False])
     summary = {}
-    for label, group in table[~table.circular].groupby('label'):
+    for label, group in table.groupby('label'):
         best = group.iloc[0]
         volume = group[group.score == 'publications'].iloc[0]
         summary[f'{label}_best'] = f'{best.score} AUC {best.auc:.2f} [{best.auc_ci_low:.2f}, {best.auc_ci_high:.2f}]'
         summary[f'{label}_publication_count_auc'] = round(float(volume.auc), 2)
     curves = []
-    for label in ['guideline_panel', 'cart_industry_advisor']:
+    for label in ['guideline_panel']:
         if label not in ctx.cohort.labels:
             continue
         y = ctx.cohort.labels[label].to_numpy()
@@ -629,7 +562,6 @@ def face_validity(ctx: Context) -> tuple[dict, dict]:
 def temporal(ctx: Context) -> tuple[dict, dict]:
     """Score from papers through the cutoff year only; test against what happened afterward.
 
-    Industry is dropped from every composite (2024 payments postdate the window).
     Citation percentiles were observed in 2026, so a no-impact variant shows how
     much of any signal could come from citation look-ahead.
     """
@@ -641,8 +573,8 @@ def temporal(ctx: Context) -> tuple[dict, dict]:
     post = inc.paper_mask(min_year=cutoff + 1)
     variants = {}
     for name, weights in ctx.composites.items():
-        variants[f'{name} (no industry)'] = renormalize(weights, drop=['industry'])
-        variants[f'{name} (no industry, no impact)'] = renormalize(weights, drop=['industry', 'impact'])
+        variants[name] = renormalize(weights)
+        variants[f'{name} (no impact)'] = renormalize(weights, drop=['impact'])
     analysis = ctx.analyze(multiplicity=pre, recent_from=cutoff - 2, composites=variants)
     scores = {name: frame.score for name, frame in analysis.scores.items()}
     scores['publications (volume-only null)'] = percentile(analysis.features.publications)
@@ -659,7 +591,6 @@ def temporal(ctx: Context) -> tuple[dict, dict]:
     targets = {
         f'publications_{cutoff + 1}_2025': future_pubs,
         f'new_coauthors_{cutoff + 1}_2025': new_coauthors,
-        'log_consulting_usd_2024': ctx.primary.features.log_consulting_usd.to_numpy(),
     }
     panel = ctx.cohort.labels.guideline_panel.to_numpy()
     n_boot = int(cfg['difference_bootstrap'])
@@ -718,7 +649,6 @@ def interpretability(ctx: Context) -> tuple[dict, dict]:
     hcps = ctx.cohort.hcps
     features = ctx.primary.features
     links = ctx.cohort.links.merge(ctx.cohort.papers[['journal']], left_on='pmid', right_index=True)
-    payments = ctx.cohort.payments
     boot = ctx.cache.get('bootstrap')
     removal = ctx.cache.get('node_removal')
     mover_table = ctx.cache.get('movers')
@@ -746,8 +676,6 @@ def interpretability(ctx: Context) -> tuple[dict, dict]:
         inst = group.institution.value_counts()
         states = group.npi_state.value_counts()
         member_links = links[links.hcp_id.isin(ids)]
-        member_pay = payments[payments.hcp_id.isin(ids)]
-        manufacturers = member_pay.groupby('manufacturer').amount_usd.sum().sort_values(ascending=False)
         f = features.loc[ids]
         leaders = f.sort_values('pagerank', ascending=False).head(3).index
         connectors = f[f.hub_role.isin(['connector hub', 'kinless hub', 'connector'])
@@ -790,7 +718,6 @@ def interpretability(ctx: Context) -> tuple[dict, dict]:
             + (f'Title themes: {theme}. ' if theme else '')
             + f'Median paper year {int(member_links.publication_year.median())}. '
             f'Network leaders: {", ".join(hcps.display_name.loc[leaders].str.title())}. '
-            + (f'Largest 2024 industry payer to members: {manufacturers.index[0]}. ' if len(manufacturers) else '')
             + (f'Why {tier_name}: {reason}. ' if tier_name != 'firm' else '')
             + (f'{mover_count} multi-community mover(s).' if mover_count else '')
         ).strip()
@@ -804,7 +731,6 @@ def interpretability(ctx: Context) -> tuple[dict, dict]:
                      'top_state': states.index[0], 'state_purity': state_purity,
                      'median_paper_year': float(member_links.publication_year.median()),
                      'top_journal': member_links.journal.mode().iloc[0] if len(member_links) else '',
-                     'top_manufacturer_usd': manufacturers.index[0] if len(manufacturers) else '',
                      'leaders': '; '.join(hcps.display_name.loc[leaders]),
                      'connectors': '; '.join(hcps.display_name.loc[connectors]),
                      'hub_roles': '; '.join(f'{k}: {v}' for k, v in f.hub_role.value_counts().items()),

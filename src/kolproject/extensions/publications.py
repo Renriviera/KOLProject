@@ -1347,7 +1347,7 @@ def treater_crosscheck(rows, people):
     """Share of linked NPIs with an independent CAR-T research or treater signal, by tier, against the universe."""
     path = processed('2026-11-19', 'npi_cart_treater_evidence.csv')
     ev = {r['npi']: r for r in read_csv(path)}
-    signal = lambda n: any(ev.get(n, {}).get(k) == '1' for k in ('ev_op_cart_research_pi', 'ev_ctgov_investigator', 'ev_bmt_roster', 'ev_fact_director'))
+    signal = lambda n: any(ev.get(n, {}).get(k) == '1' for k in ('ev_ctgov_investigator', 'ev_bmt_roster', 'ev_fact_director'))
     out = {}
     for tier in sorted(TIERS):
         npis = {r['npi'] for r in rows if r['confidence_tier'] == tier}

@@ -50,7 +50,6 @@ def compute_features(cohort: Cohort, incidence: CoauthorIncidence, graph: ig.Gra
     degree = np.array(graph.degree())
     participation, z = participation_and_z(graph, membership)
 
-    hcps = cohort.hcps
     frame = pd.DataFrame({
         'publications': publications,
         'recent_publications': recent,
@@ -65,8 +64,6 @@ def compute_features(cohort: Cohort, incidence: CoauthorIncidence, graph: ig.Gra
         'participation': participation,
         'within_module_z': z,
         'community': membership,
-        'log_consulting_usd': np.log1p(hcps.consulting_usd_2024.fillna(0).to_numpy()),
-        'log_cart_product_usd': np.log1p(hcps.cart_product_mentioned_usd_2024.fillna(0).to_numpy()),
     }, index=pd.Index(cohort.nodes, name='hcp_id'))
     frame['pagerank_within_community'] = within_percentile(frame.pagerank, frame.community)
     frame['hub_role'] = [hub_role(p, zz) for p, zz in zip(participation, z)]

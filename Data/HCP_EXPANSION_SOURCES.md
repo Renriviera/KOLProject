@@ -1,6 +1,12 @@
 # Sources for expanding the HCP dataset: referring and affiliate divisions
 
 Status: source inventory, verified 2026-10-24. First collection and labeling run: see `Data/DIVISIONS_README.md`.
+
+Note of 2026-12-13: CMS Open Payments payment data is not used anywhere in this project and its tables were removed
+from the repository. The Open Payments rows below are kept as a record of what was considered in October 2026;
+none of the payment-based ideas (product-tagged payments as a referrer signal or engagement feature) was or will
+be built. The only Open Payments file the division labels read is the Teaching Hospital profile list, which is a
+list of hospital names and CCNs and holds no payment.
 Scope: US, CAR-T in lymphoma, NPI as the only identity key, same provenance
 discipline as the existing pipeline (dated requests, pinned dataset versions,
 raw responses kept locally).

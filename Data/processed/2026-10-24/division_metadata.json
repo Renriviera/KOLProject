@@ -4,7 +4,8 @@
   "label_version": "1.0.0",
   "service_year": 2024,
   "cohort_path": "Data/processed/2026-10-09/hcps.csv",
-  "cohort_sha256": "ef8849bf974222a998980c5c2ab37dfdcfb7e91f7b86f3d2aeedd1b2eefbe2b8",
+  "cohort_sha256": "8da8b82b56e1ea7c72a5b28c0752aacd028edf1fd18ea8c0feba8c02e02c9093",
+  "cohort_sha256_note": "hcps.csv lost its eight CMS Open Payments columns on 2026-12-13; its 500 rows, identifiers and every other column are unchanged. The checksum above is of the current file; this table was built from the earlier file.",
   "datasets": {
     "provider_2024": {
       "title": "Medicare Physician & Other Practitioners - by Provider : 2024-12-01",

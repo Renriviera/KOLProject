@@ -1,5 +1,5 @@
 {
-  "built_at_utc": "2026-11-20T22:15:16Z",
+  "built_at_utc": "2026-12-13T20:08:52Z",
   "collection_snapshot_date": "2026-11-20",
   "purpose": "Extends the four dataset categories of the project. No entry repeats one published in an earlier snapshot; each module records what it dropped under \"dedup\".",
   "earlier_snapshots_unchanged": true,
@@ -308,51 +308,9 @@
         "retrieved_at_utc"
       ]
     },
-    "universe_ownership_interests_2019_2025": {
-      "module": "industry",
-      "category": "Industry payments and disclosed ties",
-      "rows": 606,
-      "key": [
-        "record_id"
-      ],
-      "columns": 19,
-      "provenance_columns": [
-        "source_file",
-        "source_release_date",
-        "retrieved_at_utc"
-      ]
-    },
-    "hcp_universe_ownership_features": {
-      "module": "industry",
-      "category": "Industry payments and disclosed ties",
-      "rows": 17510,
-      "key": [
-        "npi"
-      ],
-      "columns": 15,
-      "provenance_columns": [
-        "program_years_scanned",
-        "source_release_date"
-      ]
-    },
-    "universe_cart_research_payments_2019_2025": {
-      "module": "industry",
-      "category": "Industry payments and disclosed ties",
-      "rows": 8023,
-      "key": [
-        "npi",
-        "record_id"
-      ],
-      "columns": 29,
-      "provenance_columns": [
-        "source_file",
-        "source_release_date",
-        "retrieved_at_utc"
-      ]
-    },
     "publication_industry_disclosures": {
       "module": "industry",
-      "category": "Industry payments and disclosed ties",
+      "category": "Disclosed ties on papers",
       "rows": 3363,
       "key": [
         "pmid"
@@ -366,7 +324,7 @@
     },
     "core_author_publication_industry_ties": {
       "module": "industry",
-      "category": "Industry payments and disclosed ties",
+      "category": "Disclosed ties on papers",
       "rows": 4991,
       "key": [
         "npi",
@@ -379,53 +337,9 @@
         "retrieved_at_utc"
       ]
     },
-    "core_hcp_industry_ties_summary": {
-      "module": "industry",
-      "category": "Industry payments and disclosed ties",
-      "rows": 500,
-      "key": [
-        "npi"
-      ],
-      "columns": 19,
-      "provenance_columns": [
-        "inputs",
-        "source_release_date",
-        "retrieved_at_utc"
-      ]
-    },
-    "hcp_universe_cart_general_payments_by_year": {
-      "module": "industry",
-      "category": "Industry payments and disclosed ties",
-      "rows": 39781,
-      "key": [
-        "npi",
-        "program_year"
-      ],
-      "columns": 23,
-      "provenance_columns": [
-        "source_file",
-        "source_release_date",
-        "retrieved_at_utc"
-      ]
-    },
-    "cart_general_payments_by_division_year": {
-      "module": "industry",
-      "category": "Industry payments and disclosed ties",
-      "rows": 28,
-      "key": [
-        "division_group",
-        "program_year"
-      ],
-      "columns": 14,
-      "provenance_columns": [
-        "source_table",
-        "source_release_date",
-        "retrieved_at_utc"
-      ]
-    },
     "core_hcp_disclosed_ties_by_year": {
       "module": "industry",
-      "category": "Industry payments and disclosed ties",
+      "category": "Disclosed ties on papers",
       "rows": 1996,
       "key": [
         "npi",
@@ -440,7 +354,7 @@
     },
     "new_publication_industry_disclosures": {
       "module": "industry",
-      "category": "Industry payments and disclosed ties",
+      "category": "Disclosed ties on papers",
       "rows": 699,
       "key": [
         "pmid"
@@ -454,7 +368,7 @@
     },
     "universe_author_publication_industry_ties": {
       "module": "industry",
-      "category": "Industry payments and disclosed ties",
+      "category": "Disclosed ties on papers",
       "rows": 1993,
       "key": [
         "npi",
@@ -467,23 +381,9 @@
         "retrieved_at_utc"
       ]
     },
-    "universe_hcp_industry_ties_summary": {
-      "module": "industry",
-      "category": "Industry payments and disclosed ties",
-      "rows": 618,
-      "key": [
-        "npi"
-      ],
-      "columns": 19,
-      "provenance_columns": [
-        "inputs",
-        "source_release_date",
-        "retrieved_at_utc"
-      ]
-    },
     "core_hcp_new_paper_ties": {
       "module": "industry",
-      "category": "Industry payments and disclosed ties",
+      "category": "Disclosed ties on papers",
       "rows": 292,
       "key": [
         "npi"
@@ -491,36 +391,6 @@
       "columns": 11,
       "provenance_columns": [
         "inputs",
-        "source_release_date",
-        "retrieved_at_utc"
-      ]
-    },
-    "hcp_universe_cart_research_by_year": {
-      "module": "industry",
-      "category": "Industry payments and disclosed ties",
-      "rows": 4732,
-      "key": [
-        "npi",
-        "program_year"
-      ],
-      "columns": 20,
-      "provenance_columns": [
-        "source_table",
-        "source_release_date",
-        "retrieved_at_utc"
-      ]
-    },
-    "cart_research_by_division_year": {
-      "module": "industry",
-      "category": "Industry payments and disclosed ties",
-      "rows": 28,
-      "key": [
-        "division_group",
-        "program_year"
-      ],
-      "columns": 10,
-      "provenance_columns": [
-        "source_table",
         "source_release_date",
         "retrieved_at_utc"
       ]
@@ -678,12 +548,6 @@
     }
   },
   "restricted_columns": {
-    "universe_ownership_interests_2019_2025": [
-      "terms_of_interest"
-    ],
-    "universe_cart_research_payments_2019_2025": [
-      "study_name_withheld"
-    ],
     "publication_industry_disclosures": [
       "coi_statement"
     ],
@@ -1154,11 +1018,11 @@
         "treater_crosscheck": {
           "A": {
             "npis": 289,
-            "with_signal": 164
+            "with_signal": 149
           },
           "B": {
             "npis": 229,
-            "with_signal": 122
+            "with_signal": 113
           },
           "C": {
             "npis": 0,
@@ -1166,7 +1030,7 @@
           },
           "universe_noncore": {
             "npis": 17010,
-            "with_signal": 1130
+            "with_signal": 1061
           }
         },
         "national_namesakes_by_tier_tracked": {
@@ -2271,54 +2135,8 @@
     },
     "industry": {
       "module": "industry",
-      "built_at_utc": "2026-11-20T21:45:18Z",
+      "built_at_utc": "2026-12-13T20:08:52Z",
       "tables": [
-        {
-          "table": "universe_ownership_interests_2019_2025",
-          "rows": 606,
-          "key": [
-            "record_id"
-          ],
-          "columns": 19,
-          "restricted_columns": [
-            "terms_of_interest"
-          ],
-          "provenance_columns": [
-            "source_file",
-            "source_release_date",
-            "retrieved_at_utc"
-          ]
-        },
-        {
-          "table": "hcp_universe_ownership_features",
-          "rows": 17510,
-          "key": [
-            "npi"
-          ],
-          "columns": 15,
-          "restricted_columns": [],
-          "provenance_columns": [
-            "program_years_scanned",
-            "source_release_date"
-          ]
-        },
-        {
-          "table": "universe_cart_research_payments_2019_2025",
-          "rows": 8023,
-          "key": [
-            "npi",
-            "record_id"
-          ],
-          "columns": 29,
-          "restricted_columns": [
-            "study_name_withheld"
-          ],
-          "provenance_columns": [
-            "source_file",
-            "source_release_date",
-            "retrieved_at_utc"
-          ]
-        },
         {
           "table": "publication_industry_disclosures",
           "rows": 3363,
@@ -2347,50 +2165,6 @@
           "provenance_columns": [
             "source_id",
             "pubmed_date_revised",
-            "retrieved_at_utc"
-          ]
-        },
-        {
-          "table": "core_hcp_industry_ties_summary",
-          "rows": 500,
-          "key": [
-            "npi"
-          ],
-          "columns": 19,
-          "restricted_columns": [],
-          "provenance_columns": [
-            "inputs",
-            "source_release_date",
-            "retrieved_at_utc"
-          ]
-        },
-        {
-          "table": "hcp_universe_cart_general_payments_by_year",
-          "rows": 39781,
-          "key": [
-            "npi",
-            "program_year"
-          ],
-          "columns": 23,
-          "restricted_columns": [],
-          "provenance_columns": [
-            "source_file",
-            "source_release_date",
-            "retrieved_at_utc"
-          ]
-        },
-        {
-          "table": "cart_general_payments_by_division_year",
-          "rows": 28,
-          "key": [
-            "division_group",
-            "program_year"
-          ],
-          "columns": 14,
-          "restricted_columns": [],
-          "provenance_columns": [
-            "source_table",
-            "source_release_date",
             "retrieved_at_utc"
           ]
         },
@@ -2441,20 +2215,6 @@
           ]
         },
         {
-          "table": "universe_hcp_industry_ties_summary",
-          "rows": 618,
-          "key": [
-            "npi"
-          ],
-          "columns": 19,
-          "restricted_columns": [],
-          "provenance_columns": [
-            "inputs",
-            "source_release_date",
-            "retrieved_at_utc"
-          ]
-        },
-        {
           "table": "core_hcp_new_paper_ties",
           "rows": 292,
           "key": [
@@ -2467,60 +2227,9 @@
             "source_release_date",
             "retrieved_at_utc"
           ]
-        },
-        {
-          "table": "hcp_universe_cart_research_by_year",
-          "rows": 4732,
-          "key": [
-            "npi",
-            "program_year"
-          ],
-          "columns": 20,
-          "restricted_columns": [],
-          "provenance_columns": [
-            "source_table",
-            "source_release_date",
-            "retrieved_at_utc"
-          ]
-        },
-        {
-          "table": "cart_research_by_division_year",
-          "rows": 28,
-          "key": [
-            "division_group",
-            "program_year"
-          ],
-          "columns": 10,
-          "restricted_columns": [],
-          "provenance_columns": [
-            "source_table",
-            "source_release_date",
-            "retrieved_at_utc"
-          ]
         }
       ],
       "headline": {
-        "universe_npis": 17510,
-        "ownership_rows": 606,
-        "ownership_npis": 86,
-        "ownership_value_of_interest_usd": "20526319.30",
-        "ownership_amount_invested_usd": "4922141.38",
-        "ownership_family_held_rows": 14,
-        "ownership_manufacturers": 16,
-        "cart_manufacturer_ownership_rows": 0,
-        "cart_manufacturer_ownership_npis": 0,
-        "research_rows": 8023,
-        "research_npis": 429,
-        "research_records": 7973,
-        "research_record_usd": "234135105.72",
-        "product_field_rows": 4296,
-        "product_field_npis": 239,
-        "product_field_records": 4272,
-        "product_field_record_usd": "74950073.25",
-        "text_only_rows": 3727,
-        "investigator_rows": 7954,
-        "records_with_nct_id": 194,
-        "study_names_withheld_rows": 1,
         "papers": 3363,
         "papers_returned": 3354,
         "papers_book_records": 37,
@@ -2533,34 +2242,6 @@
         "core_author_links_undetermined": 2070,
         "core_hcps_named_with_cart_manufacturer": 261,
         "core_author_links_with_own_cart_affiliation": 25,
-        "core_hcps_with_cart_product_research_and_disclosed_tie": 139,
-        "core_hcps_with_group_in_both": 130,
-        "by_year_rows": 39781,
-        "by_year_npis": 5683,
-        "by_year_rows_with_records": 13173,
-        "cart_only_usd_2019": "2411044.25",
-        "cart_only_services_usd_2019": "1898221.85",
-        "cart_only_npis_2019": 721,
-        "cart_only_usd_2020": "1161493.98",
-        "cart_only_services_usd_2020": "1054827.51",
-        "cart_only_npis_2020": 764,
-        "cart_only_usd_2021": "1346547.88",
-        "cart_only_services_usd_2021": "1287643.34",
-        "cart_only_npis_2021": 752,
-        "cart_only_usd_2022": "2115356.41",
-        "cart_only_services_usd_2022": "1856059.73",
-        "cart_only_npis_2022": 469,
-        "cart_only_usd_2023": "1537671.76",
-        "cart_only_services_usd_2023": "1310917.50",
-        "cart_only_npis_2023": 1361,
-        "cart_only_usd_2024": "1707096.86",
-        "cart_only_services_usd_2024": "1464353.31",
-        "cart_only_npis_2024": 1839,
-        "cart_only_usd_2025": "2936538.22",
-        "cart_only_services_usd_2025": "2468475.39",
-        "cart_only_npis_2025": 2887,
-        "division_year_rows": 28,
-        "core_cart_only_services_usd_all_years": "5321023.30",
         "new_papers": 699,
         "new_papers_returned": 699,
         "new_papers_with_coi_statement": 471,
@@ -2575,52 +2256,13 @@
         "non_core_npis_named_with_cart_manufacturer": 105,
         "core_hcps_with_new_papers": 292,
         "core_hcps_named_on_new_papers": 131,
-        "research_year_rows": 4732,
-        "research_year_npis": 676,
-        "research_year_core_npis": 247,
-        "research_product_field_rows_2019": 628,
-        "research_product_field_npis_2019": 143,
-        "research_product_field_investigator_rows_2019": 527,
-        "research_product_field_rows_2020": 1208,
-        "research_product_field_npis_2020": 127,
-        "research_product_field_investigator_rows_2020": 1186,
-        "research_product_field_rows_2021": 1419,
-        "research_product_field_npis_2021": 178,
-        "research_product_field_investigator_rows_2021": 1402,
-        "research_product_field_rows_2022": 1602,
-        "research_product_field_npis_2022": 218,
-        "research_product_field_investigator_rows_2022": 1558,
-        "research_product_field_rows_2023": 2021,
-        "research_product_field_npis_2023": 208,
-        "research_product_field_investigator_rows_2023": 1982,
-        "research_product_field_rows_2024": 2325,
-        "research_product_field_npis_2024": 245,
-        "research_product_field_investigator_rows_2024": 2292,
-        "research_product_field_rows_2025": 2384,
-        "research_product_field_npis_2025": 281,
-        "research_product_field_investigator_rows_2025": 2354,
         "ties_by_year_rows": 1996,
         "ties_by_year_npis": 500,
         "ties_by_year_named_with_cart_manufacturer": 1487
       },
       "dedup": {
-        "universe_ownership_interests_2019_2025": {
-          "candidate_rows": 606,
-          "dropped_already_published": 0,
-          "dropped_internal_duplicates": 0
-        },
-        "universe_cart_research_payments_2019_2025": {
-          "candidate_rows": 8023,
-          "dropped_already_published": 0,
-          "dropped_internal_duplicates": 0
-        },
         "universe_author_publication_industry_ties": {
           "candidate_rows": 1993,
-          "dropped_already_published": 0,
-          "dropped_internal_duplicates": 0
-        },
-        "hcp_universe_ownership_features": {
-          "candidate_rows": 17510,
           "dropped_already_published": 0,
           "dropped_internal_duplicates": 0
         },
@@ -2634,21 +2276,6 @@
           "dropped_already_published": 0,
           "dropped_internal_duplicates": 0
         },
-        "core_hcp_industry_ties_summary": {
-          "candidate_rows": 500,
-          "dropped_already_published": 0,
-          "dropped_internal_duplicates": 0
-        },
-        "hcp_universe_cart_general_payments_by_year": {
-          "candidate_rows": 39781,
-          "dropped_already_published": 0,
-          "dropped_internal_duplicates": 0
-        },
-        "cart_general_payments_by_division_year": {
-          "candidate_rows": 28,
-          "dropped_already_published": 0,
-          "dropped_internal_duplicates": 0
-        },
         "core_hcp_disclosed_ties_by_year": {
           "candidate_rows": 1996,
           "dropped_already_published": 0,
@@ -2659,168 +2286,13 @@
           "dropped_already_published": 0,
           "dropped_internal_duplicates": 0
         },
-        "universe_hcp_industry_ties_summary": {
-          "candidate_rows": 618,
-          "dropped_already_published": 0,
-          "dropped_internal_duplicates": 0
-        },
         "core_hcp_new_paper_ties": {
           "candidate_rows": 292,
-          "dropped_already_published": 0,
-          "dropped_internal_duplicates": 0
-        },
-        "hcp_universe_cart_research_by_year": {
-          "candidate_rows": 4732,
-          "dropped_already_published": 0,
-          "dropped_internal_duplicates": 0
-        },
-        "cart_research_by_division_year": {
-          "candidate_rows": 28,
           "dropped_already_published": 0,
           "dropped_internal_duplicates": 0
         }
       },
       "sources": [
-        {
-          "name": "CMS Open Payments program-year archives 2019-2025, Ownership and Research detail files",
-          "publisher": "Centers for Medicare & Medicaid Services (CMS)",
-          "url": "https://download.cms.gov/openpayments/",
-          "release_or_version": "publication 2026-06-30",
-          "retrieved_from_utc": "2026-11-12T03:01:20Z",
-          "retrieved_to_utc": "2026-11-12T03:02:42Z",
-          "how_obtained": "Archives on disk from the 2026-11-11 snapshot, streamed locally; no new download.",
-          "requests": 0,
-          "local_inputs": 7,
-          "terms_class": "US federal government public data",
-          "scans": {
-            "2019": {
-              "members": {
-                "ownership": {
-                  "member": "OP_DTL_OWNRSHP_PGYR2019_P06302026_06032026.csv",
-                  "bytes": 1103890,
-                  "crc32": "4b95864c"
-                },
-                "research": {
-                  "member": "OP_DTL_RSRCH_PGYR2019_P06302026_06032026.csv",
-                  "bytes": 762959011,
-                  "crc32": "c96eb712"
-                }
-              },
-              "ownership_rows_scanned": 3049,
-              "ownership_rows_kept": 62,
-              "research_rows_scanned": 807295,
-              "research_rows_kept": 1940
-            },
-            "2020": {
-              "members": {
-                "ownership": {
-                  "member": "OP_DTL_OWNRSHP_PGYR2020_P06302026_06032026.csv",
-                  "bytes": 1561565,
-                  "crc32": "0ed6c45c"
-                },
-                "research": {
-                  "member": "OP_DTL_RSRCH_PGYR2020_P06302026_06032026.csv",
-                  "bytes": 723157559,
-                  "crc32": "01e45dac"
-                }
-              },
-              "ownership_rows_scanned": 3555,
-              "ownership_rows_kept": 66,
-              "research_rows_scanned": 760295,
-              "research_rows_kept": 2351
-            },
-            "2021": {
-              "members": {
-                "ownership": {
-                  "member": "OP_DTL_OWNRSHP_PGYR2021_P06302026_06032026.csv",
-                  "bytes": 1783597,
-                  "crc32": "b1f207ad"
-                },
-                "research": {
-                  "member": "OP_DTL_RSRCH_PGYR2021_P06302026_06032026.csv",
-                  "bytes": 871858558,
-                  "crc32": "06bac053"
-                }
-              },
-              "ownership_rows_scanned": 4191,
-              "ownership_rows_kept": 101,
-              "research_rows_scanned": 894317,
-              "research_rows_kept": 2514
-            },
-            "2022": {
-              "members": {
-                "ownership": {
-                  "member": "OP_DTL_OWNRSHP_PGYR2022_P06302026_06032026.csv",
-                  "bytes": 1780884,
-                  "crc32": "c9f8f208"
-                },
-                "research": {
-                  "member": "OP_DTL_RSRCH_PGYR2022_P06302026_06032026.csv",
-                  "bytes": 956306630,
-                  "crc32": "2898edfe"
-                }
-              },
-              "ownership_rows_scanned": 4148,
-              "ownership_rows_kept": 106,
-              "research_rows_scanned": 1011616,
-              "research_rows_kept": 2542
-            },
-            "2023": {
-              "members": {
-                "ownership": {
-                  "member": "OP_DTL_OWNRSHP_PGYR2023_P06302026_06032026.csv",
-                  "bytes": 1989969,
-                  "crc32": "ed39a29e"
-                },
-                "research": {
-                  "member": "OP_DTL_RSRCH_PGYR2023_P06302026_06032026.csv",
-                  "bytes": 1046409521,
-                  "crc32": "1f047068"
-                }
-              },
-              "ownership_rows_scanned": 4426,
-              "ownership_rows_kept": 127,
-              "research_rows_scanned": 1092474,
-              "research_rows_kept": 2917
-            },
-            "2024": {
-              "members": {
-                "ownership": {
-                  "member": "OP_DTL_OWNRSHP_PGYR2024_P06302026_06032026.csv",
-                  "bytes": 2216395,
-                  "crc32": "8a9caf2a"
-                },
-                "research": {
-                  "member": "OP_DTL_RSRCH_PGYR2024_P06302026_06032026.csv",
-                  "bytes": 787357633,
-                  "crc32": "65bd7df7"
-                }
-              },
-              "ownership_rows_scanned": 4834,
-              "ownership_rows_kept": 124,
-              "research_rows_scanned": 817215,
-              "research_rows_kept": 3399
-            },
-            "2025": {
-              "members": {
-                "ownership": {
-                  "member": "OP_DTL_OWNRSHP_PGYR2025_P06302026_06032026.csv",
-                  "bytes": 1008744,
-                  "crc32": "b335c469"
-                },
-                "research": {
-                  "member": "OP_DTL_RSRCH_PGYR2025_P06302026_06032026.csv",
-                  "bytes": 897481081,
-                  "crc32": "eff5025e"
-                }
-              },
-              "ownership_rows_scanned": 2646,
-              "ownership_rows_kept": 20,
-              "research_rows_scanned": 931959,
-              "research_rows_kept": 4000
-            }
-          }
-        },
         {
           "name": "PubMed records of the 3,363 held PMIDs and the 699 PMIDs of new_publications.csv (NCBI E-utilities efetch, XML)",
           "publisher": "National Library of Medicine (NLM), NCBI",
@@ -2842,42 +2314,6 @@
         "Autolus": "\\bautolus\\b",
         "bluebird bio/2seventy bio": "\\bbluebird\\b|\\b2seventy\\b"
       },
-      "cms_manufacturer_names_matched": {
-        "Autolus": [
-          "Autolus Inc"
-        ],
-        "Bristol Myers Squibb/Celgene/Juno": [
-          "Celgene Corporation",
-          "E.R. Squibb & Sons, L.L.C."
-        ],
-        "Janssen/Johnson & Johnson": [
-          "Janssen Global Services, LLC",
-          "Janssen Research & Development, LLC",
-          "Janssen Scientific Affairs, LLC"
-        ],
-        "Kite/Gilead": [
-          "Gilead Sciences, Inc.",
-          "Kite Pharma, Inc."
-        ],
-        "Legend Biotech": [
-          "Legend Biotech USA Inc."
-        ],
-        "Novartis": [
-          "NOVARTIS PHARMACEUTICALS CORPORATION",
-          "Novartis Pharma AG",
-          "Novartis Pharmaceuticals Corporation"
-        ]
-      },
-      "ownership_cart_manufacturer_names_all_physicians": {
-        "2019": {},
-        "2020": {},
-        "2021": {},
-        "2022": {},
-        "2023": {},
-        "2024": {},
-        "2025": {}
-      },
-      "study_name_screen": "@|\\b\\d{3}[-. )]\\s?\\d{3}[-. ]\\d{4}\\b|\\b\\d+\\s+\\w+(?:\\s\\w+)?\\s(?:street|st|avenue|ave|road|rd|boulevard|blvd|drive|dr|suite|ste|lane|ln|way|parkway|pkwy)\\b|\\b(?:dr|prof)\\b\\.?\\s|\\b(?:mr|mrs|ms)\\.\\s|\\bm\\.?d\\.?,|\\bph\\.?d\\b ; or any first or last name (3+ letters) of an investigator or covered recipient on the record",
       "statement_parsing_rule": "(status, manufacturer groups) for author `index` of a paper under the statement parsing rule.\n\n    no_statement: no statement. no_cart_manufacturer: the statement names no CAR-T manufacturer, so the author is not\n    named with one. not_structured: a CAR-T manufacturer is named but no author of the paper can be found in the\n    statement, so the statement cannot be read author by author. author_not_named: other authors are found, this\n    one is not. author_named: the author is found; the groups are those named in the sentences that name the author. Passages of a statement that disclose for one author.\n\n    A passage starts at a mention of the author and runs to the next mention of another author, to a sentence\n    (ended by '.' after a lowercase word, a number or a bracket) that opens with general wording such as 'The\n    remaining authors' or 'This study' or with an author tag (initials and a colon or a reporting verb, or 'Dr'), or to\n    the end of the statement, whichever comes first. Another author\n    mentioned right after this one with only commas, semicolons, '&' or 'and' between is co-named and does not end it.",
       "statement_parsing_precision": {
         "measure": "Precision of named_with_cart_manufacturer = 1: share of positive (core NPI, PMID) rows whose passage, read by hand, is the author own disclosure and names a manufacturer of the listed groups.",
@@ -2961,43 +2397,26 @@
         "estimate": "About 1 missed tie in 40 links with value 0 or blank after the second pass (random sample), mostly from authors who share initials; before the fix, the targeted scan found about 2.5% of the pool."
       },
       "fingerprints": {
-        "universe_ownership_interests_2019_2025": "dfd6996944f774f321cc050eb7360ec111e08bc9942245c4fe3b1cda2b582932",
-        "hcp_universe_ownership_features": "2427853beab015dd99e3a2d99574fb46eb990f5b45773c15545c94b5eba8edb1",
-        "universe_cart_research_payments_2019_2025": "d58c782c4bf5c0f9214889a340a7c93d215cb37f1722cf196e7a2c56788bd4c1",
         "publication_industry_disclosures": "2c98147dd7bbdb0f7122c5949b7f23d411af05d8e094ec386b0d7f01595cbd33",
         "core_author_publication_industry_ties": "e329152399f77d23e4118abb2996513094ee92b854ab04542c3746f4ef5a8612",
-        "core_hcp_industry_ties_summary": "abb8a41a958d5e1d00db2320e66e665edba6920b9d43602a43597d5775a0477e",
-        "hcp_universe_cart_general_payments_by_year": "00cbd1740af4fe803a417b6f1c74ea1453e3b9ec8836d03e06f121022f30abc3",
-        "cart_general_payments_by_division_year": "af40aba2ee12eb34720c14e6f7f58c9c102451c6d8f819fb0e154f971989cd68",
         "core_hcp_disclosed_ties_by_year": "859afd3fc81e54d033f2a6052763c81952b22a3db36119ea0878d5b81eeedaf7",
         "new_publication_industry_disclosures": "31f0a5a42501927085b03c7a380c8c1c9280bfcd0f485a9a8c5858bd58138ac8",
         "universe_author_publication_industry_ties": "273f7d4f87ff01323d2bcb94ce06e2ca69b17fd895c33fadb4483bcf581a8bc4",
-        "universe_hcp_industry_ties_summary": "41bb72118fcf662eb0ca4b5458d6449674be01d49942d207607bc86a5a585464",
-        "core_hcp_new_paper_ties": "b9c7bf2b335a250f4ef5c7c432e42e69a09270c4e92b752f0196cc2623319797",
-        "hcp_universe_cart_research_by_year": "eca98cc8b4e40f06474e4b172e8cc3d303d988a04ebfc40b15de05940fde075f",
-        "cart_research_by_division_year": "3e183b7ae59ef195bd436524db48504d4690a733a155c453b3a5b100879bd77e"
+        "core_hcp_new_paper_ties": "b9c7bf2b335a250f4ef5c7c432e42e69a09270c4e92b752f0196cc2623319797"
       },
       "limitations": [
-        "Ownership and investment interests are reported by manufacturers and GPOs for physicians only; values are those reported for each program year, so a holding reported in several years is counted once per year in sums.",
-        "No universe NPI holds a reported ownership interest in a listed CAR-T manufacturer in 2019-2025; most universe records are interests in oncology group purchasing organizations.",
-        "Research rows cover non-core universe NPIs; the core HCPs records are in research_payments_2019_2025.csv of 2026-11-11 and are not repeated.",
-        "match_basis study_or_context_text is a text heuristic over the study name and research context (context text itself is not published) and does not confirm the trial intervention.",
-        "Study names are screened by rule for person names on the record, honorifics, e-mail addresses, telephone numbers and street addresses; a name of a person not on the record would pass.",
-        "amount_usd is the record total, repeated on every NPI row of a multi-investigator record; it is not personal income and is not additive across NPIs.",
         "PubMed carries a conflict-of-interest statement only where the publisher deposited one; a missing statement is not evidence of no ties.",
         "CAR-T manufacturer names are matched by pattern; Gilead and Novartis and Johnson & Johnson and Bristol Myers Squibb make many non-CAR-T products, so a match is a tie to the company, not to a CAR-T product.",
         "Author matching in statements uses full names, first name and surname, honorific and surname, initials with surname, and initials; authors sharing initials on one paper cannot be told apart, a surname alone or a misspelled name is not found, and value 0 can therefore hide a tie.",
         "Manufacturer group patterns match \"Legend\" (capitalised) and \"Janssen\" with any number of s, but not other misspellings such as \"Jannsen\", so groups named for an author are a floor.",
         "Authors sharing initials, or a surname, on one paper cannot be told apart; the earlier author in the PubMed list takes the mention (about 1 missed tie in 40 value-0 or blank links).",
-        "hcp_universe_cart_general_payments_by_year aggregates universe_cart_general_payments_2019_2025 (2026-11-19) only: an NPI absent from that table has no row (not zero rows), and the yearly values cover the same records as the 2026-11-19 seven-year features.",
-        "hcp_general_payments_by_year (2026-11-11) shares the key (npi, program_year) for core HCPs but holds all general payments and the looser any-slot CAR-T rule; the new yearly table adds the strict rules and is checked to agree with it on any-slot rows and dollars.",
-        "hcp_universe_cart_research_by_year takes core HCPs from research_payments_2019_2025 (2026-11-11) and other NPIs from universe_cart_research_payments_2019_2025 (2026-11-20). Both apply the same match (principal-investigator slot or covered recipient), product rule, text heuristic, lymphoma rule and sole-PI rule; the core table cart_products column also holds text-matched brands, so product_field_brands is read from the core product names instead. studies_named is not fully comparable: one non-core study name withheld by the screen is not counted.",
         "core_hcp_disclosed_ties_by_year uses the publication year of publications.csv; a statement can describe ties of an earlier period than its year."
       ],
       "defects_open": [
         "efetch returned no record for 9 held PMIDs (34700459-34700463, 34701125, 34701139, 34701146, 34701153: 2021 meeting abstracts indexed in Europe PMC); their rows are not_returned with blank flags."
       ],
-      "requests_logged": 29
+      "removed_2026_12_13": "The tables of this module that held or summarised CMS Open Payments records were removed from the snapshot on 2026-12-13. The module reads PubMed only.",
+      "requests_logged": 22
     },
     "referral": {
       "module": "referral",

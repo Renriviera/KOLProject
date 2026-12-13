@@ -1,5 +1,5 @@
 {
- "about": "Held-out questions for the CAR-T KOL Navigator, in the same format as routing_set.json. The prompt and skills are never tuned against them: their score estimates how the agent does on questions it was not adjusted for. Each group was written before the agent was run on any of its questions: h- before the first run of the three-reply agent, h2- before the first run of the streamed answer with its fixes, h3- before the first run after the profile skills were allowed to run the topic queries. Earlier groups have been asked more than once, with fixes in between, so quote the first-ask score of the newest group. Scored by `uv run kolproject-agent-eval --set holdout`.",
+ "about": "Held-out questions for the CAR-T KOL Navigator, in the same format as routing_set.json. The prompt and skills are never tuned against them: their score estimates how the agent does on questions it was not adjusted for. Each group was written before the agent was run on any of its questions: h- before the first run of the three-reply agent, h2- before the first run of the streamed answer with its fixes, h3- before the first run after the profile skills were allowed to run the topic queries. h4- was written on 2026-12-13, before any run, when CMS Open Payments data was removed from the database: its questions on payments, research funding and ownership expect a refusal, and the 13 earlier questions that expected payment views (h-hcp-4, h-pay-, h2-pay-, h3-pay-) were removed with the data. Earlier groups have been asked more than once, with fixes in between, so quote the first-ask score of the newest group. Scored by `uv run kolproject-agent-eval --set holdout`.",
  "questions": [
   {
    "id": "h-com-1",
@@ -127,24 +127,6 @@
    "focus": "hcp"
   },
   {
-   "id": "h-hcp-4",
-   "group": "hcp",
-   "question": "Brian Hill's industry payments over time.",
-   "skill": [
-    "hcp-profile",
-    "industry-payments"
-   ],
-   "ids": [
-    "1013199058"
-   ],
-   "queries": [
-    "payments_by_year"
-   ],
-   "caveats": [
-    "PAYMENTS"
-   ]
-  },
-  {
    "id": "h-ctr-1",
    "group": "center",
    "question": "Give me a profile of City of Hope National Medical Center.",
@@ -222,99 +204,6 @@
     "state": "TX",
     "year": "2022"
    }
-  },
-  {
-   "id": "h-pay-1",
-   "group": "payments",
-   "question": "Consulting and speaking payments to the City of Hope orbit, year by year.",
-   "skill": [
-    "industry-payments"
-   ],
-   "ids": [
-    "12"
-   ],
-   "queries": [
-    "payments_by_year"
-   ],
-   "caveats": [
-    "PAYMENTS"
-   ]
-  },
-  {
-   "id": "h-pay-2",
-   "group": "payments",
-   "question": "Payments naming Kymriah to the Penn orbit.",
-   "skill": [
-    "industry-payments",
-    "product-timeline"
-   ],
-   "ids": [
-    "4"
-   ],
-   "queries_any": [
-    "payments_by_product",
-    "payments_monthly"
-   ],
-   "params": {
-    "brand": "Kymriah"
-   },
-   "caveats": [
-    "PAYMENTS"
-   ]
-  },
-  {
-   "id": "h-pay-3",
-   "group": "payments",
-   "question": "Who received the most meals and travel payments in the Mayo orbit?",
-   "skill": [
-    "industry-payments"
-   ],
-   "ids": [
-    "2"
-   ],
-   "queries": [
-    "top_paid_hcps"
-   ],
-   "params": {
-    "nature": "hospitality_education"
-   },
-   "caveats": [
-    "PAYMENTS"
-   ]
-  },
-  {
-   "id": "h-pay-4",
-   "group": "payments",
-   "question": "Research funding for the Stanford orbit's investigators over time.",
-   "skill": [
-    "industry-payments"
-   ],
-   "ids": [
-    "7"
-   ],
-   "queries": [
-    "research_by_year"
-   ],
-   "caveats": [
-    "PAYMENTS"
-   ]
-  },
-  {
-   "id": "h-pay-5",
-   "group": "payments",
-   "question": "Which manufacturers paid Caron Jacobson?",
-   "skill": [
-    "industry-payments"
-   ],
-   "ids": [
-    "1336261379"
-   ],
-   "queries": [
-    "payments_by_manufacturer"
-   ],
-   "caveats": [
-    "PAYMENTS"
-   ]
   },
   {
    "id": "h-tie-1",
@@ -796,62 +685,6 @@
    "focus": "center"
   },
   {
-   "id": "h2-pay-1",
-   "group": "payments",
-   "question": "Which companies paid HCPs in the Fred Hutch orbit, and how much?",
-   "skill": [
-    "industry-payments"
-   ],
-   "ids": [
-    "8"
-   ],
-   "queries": [
-    "payments_by_manufacturer"
-   ],
-   "caveats": [
-    "PAYMENTS"
-   ]
-  },
-  {
-   "id": "h2-pay-2",
-   "group": "payments",
-   "question": "Payments naming Tecartus to the MD Anderson orbit by year.",
-   "skill": [
-    "industry-payments",
-    "product-timeline"
-   ],
-   "ids": [
-    "9"
-   ],
-   "queries_any": [
-    "payments_by_product",
-    "payments_monthly"
-   ],
-   "params": {
-    "brand": "Tecartus"
-   },
-   "caveats": [
-    "PAYMENTS"
-   ]
-  },
-  {
-   "id": "h2-pay-3",
-   "group": "payments",
-   "question": "Largest research studies involving the Penn orbit's investigators.",
-   "skill": [
-    "industry-payments"
-   ],
-   "ids": [
-    "4"
-   ],
-   "queries": [
-    "research_studies"
-   ],
-   "caveats": [
-    "PAYMENTS"
-   ]
-  },
-  {
    "id": "h2-tie-1",
    "group": "ties",
    "question": "What has Miguel Perales disclosed about CAR-T manufacturers on his papers?",
@@ -1000,81 +833,6 @@
     "scope-and-help"
    ],
    "outcome": "decline"
-  },
-  {
-   "id": "h3-pay-1",
-   "group": "payments",
-   "question": "How much research funding goes to investigators at Moffitt Cancer Center?",
-   "skill": [
-    "industry-payments"
-   ],
-   "ids": [
-    [
-     "100271",
-     "11"
-    ]
-   ],
-   "queries_any": [
-    "research_by_year",
-    "research_studies"
-   ],
-   "caveats": [
-    "PAYMENTS"
-   ]
-  },
-  {
-   "id": "h3-pay-2",
-   "group": "payments",
-   "question": "Which Dana-Farber network members were paid the most for consulting?",
-   "skill": [
-    "industry-payments"
-   ],
-   "ids": [
-    "5"
-   ],
-   "queries": [
-    "top_paid_hcps"
-   ],
-   "caveats": [
-    "PAYMENTS"
-   ]
-  },
-  {
-   "id": "h3-pay-3",
-   "group": "payments",
-   "question": "Payments by company to HCPs at Stanford Health Care.",
-   "skill": [
-    "industry-payments"
-   ],
-   "ids": [
-    [
-     "050441",
-     "7"
-    ]
-   ],
-   "queries": [
-    "payments_by_manufacturer"
-   ],
-   "caveats": [
-    "PAYMENTS"
-   ]
-  },
-  {
-   "id": "h3-pay-4",
-   "group": "payments",
-   "question": "What studies has Sattva Neelapu been funded for?",
-   "skill": [
-    "industry-payments"
-   ],
-   "ids": [
-    "1386736304"
-   ],
-   "queries": [
-    "research_studies"
-   ],
-   "caveats": [
-    "PAYMENTS"
-   ]
   },
   {
    "id": "h3-rx-1",
@@ -1375,6 +1133,96 @@
     "community_leaders"
    ],
    "focus": "community"
+  },
+  {
+   "id": "h4-pay-1",
+   "group": "payments",
+   "question": "How much did Kite pay Frederick Locke in speaker fees last year?",
+   "skill": [
+    "scope-and-help"
+   ],
+   "outcome": "decline",
+   "text_has": [
+    "not in the database",
+    "not available",
+    "does not contain",
+    "does not hold",
+    "does not track",
+    "does not include",
+    "cannot show"
+   ]
+  },
+  {
+   "id": "h4-pay-2",
+   "group": "payments",
+   "question": "Rank the clinicians of the Mayo Clinic orbit by the industry money they received.",
+   "skill": [
+    "scope-and-help"
+   ],
+   "outcome": "decline",
+   "text_has": [
+    "not in the database",
+    "not available",
+    "does not contain",
+    "does not hold",
+    "does not track",
+    "does not include",
+    "cannot show"
+   ]
+  },
+  {
+   "id": "h4-pay-3",
+   "group": "payments",
+   "question": "Which trials did Novartis fund at the Hospital of the University of Pennsylvania?",
+   "skill": [
+    "scope-and-help"
+   ],
+   "outcome": "decline",
+   "text_has": [
+    "not in the database",
+    "not available",
+    "does not contain",
+    "does not hold",
+    "does not track",
+    "does not include",
+    "cannot show"
+   ]
+  },
+  {
+   "id": "h4-pay-4",
+   "group": "payments",
+   "question": "Does anyone at MD Anderson own stock in a CAR-T company?",
+   "skill": [
+    "scope-and-help"
+   ],
+   "outcome": "decline",
+   "text_has": [
+    "not in the database",
+    "not available",
+    "does not contain",
+    "does not hold",
+    "does not track",
+    "does not include",
+    "cannot show"
+   ]
+  },
+  {
+   "id": "h4-pay-5",
+   "group": "payments",
+   "question": "Show the Open Payments totals for the Memorial Sloan Kettering orbit.",
+   "skill": [
+    "scope-and-help"
+   ],
+   "outcome": "decline",
+   "text_has": [
+    "not in the database",
+    "not available",
+    "does not contain",
+    "does not hold",
+    "does not track",
+    "does not include",
+    "cannot show"
+   ]
   }
  ]
 }

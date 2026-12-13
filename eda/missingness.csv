@@ -49,14 +49,6 @@ coauthor_fractional_strength,0,500
 pagerank,0,500
 weighted_betweenness,0,500
 community_id,0,500
-payment_query_status,0,500
-payment_retrieved_at_utc,0,500
-payment_program_year,0,500
-payment_source_release_date,0,500
-general_payment_rows_2024,0,500
-general_payments_usd_2024,0,500
-consulting_usd_2024,0,500
-cart_product_mentioned_usd_2024,0,500
 exploratory_score,0,500
 pagerank_cohort_percentile,0,500
 mean_citation_year_percentile_cohort_percentile,0,500

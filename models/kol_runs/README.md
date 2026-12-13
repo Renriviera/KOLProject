@@ -5,6 +5,12 @@ HCP on three explainable composites, and runs eleven experiments that test wheth
 the communities, the leaders, and the feature-importance claims survive
 perturbation. It reads only the published tables in `Data/processed/`.
 
+The model uses no industry payment data. Until 2026-12-13 a sixth axis built from 2024
+CMS Open Payments carried 0.10 of every composite, a weak label and a mover test were
+defined from the same data, and the site showed manufacturer counts. All of that was
+removed with the data, the remaining weights kept their proportions, and the model was
+run again; the earlier run was deleted.
+
 ```bash
 uv run kolproject-kol                                   # full run, a few minutes
 uv run kolproject-kol quick=true                        # smoke test, written to evaluations/runs/kol_quick/
@@ -22,7 +28,7 @@ identical settings on identical data overwrite the same folder.
 | File | Contents |
 |---|---|
 | `report.md` | Readable summary of every experiment, the composite definitions, and the top 15 per composite |
-| `kol_scores.csv` | One row per HCP: institution, community and its label, hub role, six axis percentiles, each composite's score, rank, per-axis contributions, bootstrap rank interval, and weight-robustness class |
+| `kol_scores.csv` | One row per HCP: institution, community and its label, hub role, five axis percentiles, each composite's score, rank, per-axis contributions, bootstrap rank interval, and weight-robustness class |
 | `features.csv` | The raw per-HCP features behind the axes |
 | `community_profiles.csv` | One row per community: label, whether it is safe to name, stability, institution and state purity, leaders, connectors, a one-paragraph description |
 | `run_metadata.json` | Resolved config, input hashes, library versions, and every experiment summary |
@@ -83,13 +89,16 @@ up to the score, so every rank can be explained as "where the points came from".
 | impact | mean citation-year percentile of papers | Attention per paper, relative to papers from the same year |
 | leadership | senior-author rate, shrunk toward the cohort mean | Drives papers rather than appears on them |
 | momentum | 2023–2025 share of papers, shrunk toward the cohort mean | Rising rather than established |
-| industry | log consulting dollars, log CAR-T-product-tagged dollars (2024) | Already advises manufacturers |
 
-| Composite | prestige | bridging | impact | leadership | momentum | industry | Question it answers |
-|---|---:|---:|---:|---:|---:|---:|---|
-| academic_authority | 0.35 | 0.05 | 0.25 | 0.20 | 0.05 | 0.10 | Who is the recognized scientific voice? |
-| network_connector | 0.20 | 0.40 | 0.10 | 0.10 | 0.10 | 0.10 | Who carries messages between institutions? |
-| rising_voice | 0.15 | 0.10 | 0.15 | 0.10 | 0.40 | 0.10 | Who is gaining visibility now? |
+| Composite | prestige | bridging | impact | leadership | momentum | Question it answers |
+|---|---:|---:|---:|---:|---:|---|
+| academic_authority | 0.389 | 0.056 | 0.278 | 0.222 | 0.056 | Who is the recognized scientific voice? |
+| network_connector | 0.222 | 0.444 | 0.111 | 0.111 | 0.111 | Who carries messages between institutions? |
+| rising_voice | 0.167 | 0.111 | 0.167 | 0.111 | 0.444 | Who is gaining visibility now? |
+
+The weights in `configs/kol.yaml` are relative (0.35, 0.05, 0.25, 0.20, 0.05 for the
+first composite) and are scaled to sum to one when a run starts. The table shows the
+scaled values, rounded; `run_metadata.json` records them in full.
 
 PageRank, coauthor strength, degree, and publication count are close to a single
 signal, with Spearman correlations of 0.90 to 0.97. Each composite therefore uses
@@ -107,13 +116,13 @@ one with forty papers and a 60% senior rate.
 | 2 | weighting | Do the conclusions depend on how edges are weighted? | Everything is recomputed under binary, shared-count, fractional, and fractional with at least two shared papers. Rank correlations, top-50 overlap, and leaders who are top-50 under every weighting are reported. |
 | 3 | bootstrap | Would the answer change with a different sample of the literature? | Each replicate either resamples papers with replacement or drops 10% of them, then rebuilds everything. The output is rank intervals and Hennig clusterwise Jaccard stability per community. |
 | 4 | node_removal | Is a community a stable network or a single person's orbit? | Remove the top-k PageRank HCPs, or each community's own leader, and rerun Leiden. The effect is the drop beyond a fresh-seed noise floor. |
-| 4b | movers | Which HCPs belong to several communities? | Membership shares across all seed runs and literature-drop replicates, aligned to the primary communities. HCPs are classed as anchored, multi-community mover, diffuse mover, or data-thin mover. A partial Spearman test, controlling for volume, checks whether movers have broader 2024 manufacturer relationships. |
+| 4b | movers | Which HCPs belong to several communities? | Membership shares across all seed runs and literature-drop replicates, aligned to the primary communities. HCPs are classed as anchored, multi-community mover, diffuse mover, or data-thin mover. |
 | 5 | leave_one_axis_out | Which axis does each composite actually depend on? | Drop one axis, renormalize the weights, and measure rank displacement of the top 50. |
 | 6 | weight_perturbation | Do the leaders depend on our exact weights? | 2,000 Dirichlet draws near the stated weights, and 2,000 drawn uniformly. The output is each HCP's probability of staying top 25 and a robustness class. |
 | 7 | collinearity | Is a composite just publication volume in disguise? | Spearman matrix and variance inflation factors. The prestige axis is swapped for four volume features and the top-50 change is measured. |
-| 8 | face_validity | Do scores agree with independent signs of standing? | AUC, average precision, and precision at 25 against three weak labels, with bootstrap CIs. |
-| 9 | temporal | Do scores computed from the past anticipate what happened next? | Score from papers through 2022 only. Test against 2023–2025 publications, new coauthors, 2024 consulting, and the 2023 guideline panel. Each score is compared with a publication-count-only null. |
-| 10 | interpretability | Can each community be described in a sentence? | Per-community institution and state purity, journals, paper years, payers, leaders, and connectors, plus the nameable flag. |
+| 8 | face_validity | Do scores agree with independent signs of standing? | AUC, average precision, and precision at 25 against the weak labels, with bootstrap CIs. |
+| 9 | temporal | Do scores computed from the past anticipate what happened next? | Score from papers through 2022 only. Test against 2023–2025 publications, new coauthors, and the 2023 guideline panel. Each score is compared with a publication-count-only null. |
+| 10 | interpretability | Can each community be described in a sentence? | Per-community institution and state purity, journals, paper years, leaders, and connectors, plus the nameable flag. |
 
 ### Movers
 
@@ -131,10 +140,7 @@ evidence sits behind the instability:
   reflect sparse data.
 
 Being split across communities shows that an HCP collaborates with several groups.
-It does not show openness to other medications. The breadth test is the closest
-proxy in this data. It measures whether movers already receive 2024 payments from
-more distinct manufacturers than peers with the same publication count, degree,
-and PageRank. Any association is contemporaneous and does not show causation.
+It does not show openness to other medications, and nothing in this data measures that.
 
 ### Weak labels
 
@@ -145,9 +151,6 @@ and PageRank. Any association is contemporaneous and does not show causation.
   exists only when the local `Data/legacy/` pilot is present, and 44 of them are in
   this cohort. It is partly circular, because those people were retained in the
   cohort by rule.
-- **cart_industry_advisor**: received 2024 consulting, speaking, or honoraria
-  payments on records naming a lymphoma CAR-T product. Scores that include the
-  industry axis are marked `circular` against this label.
 
 ## Site
 
@@ -157,11 +160,10 @@ tabs, cycled from the header bar, the arrow keys, or the URL hash: results (the
 zoomable community map and every community's tier, theme, and leaders), stability
 (seed and resolution tests, leader removal, literature perturbation, weight
 perturbation, movers), weak labels (ROC curves and AUC against the guideline
-panel and industry advisors), backtesting (the pre-2023 temporal holdout), and data sources. A community
+panel), backtesting (the pre-2023 temporal holdout), and data sources. A community
 can be deep-linked as `#results/<community-id>`. GitHub Pages serves `docs/`
 from `main` at https://renriviera.github.io/KOLProject/ once Pages is enabled in
-the repository settings. The bundle carries manufacturer counts and payment
-natures but never dollar amounts. To preview locally:
+the repository settings. To preview locally:
 
 ```bash
 python3 -m http.server 8765 --directory docs
@@ -169,7 +171,7 @@ python3 -m http.server 8765 --directory docs
 
 ## Interpretation limits
 
-These scores measure academic visibility and observed industry engagement inside a
+These scores measure academic visibility inside a
 publication-selected cohort. Coauthorship is not referral, and a high score is not
 evidence of prescribing influence, clinical quality, or patient volume. Citation
 percentiles were observed in 2026, so experiment 9 also reports variants without

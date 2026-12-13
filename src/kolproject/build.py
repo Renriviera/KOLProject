@@ -6,7 +6,6 @@ import hashlib
 import itertools
 import json
 import re
-from datetime import datetime, date
 import networkx as nx
 import pandas as pd
 
@@ -58,9 +57,6 @@ def select_people(target=500, fuzzy_threshold=88, first_threshold=80):
         ['npi', 'display_name', 'supported_publications', 'reason_not_selected', 'npi_retrieved_at_utc'])
     return selected
 
-def parse_payment_date(value):
-    return datetime.strptime(value, '%m/%d/%Y').date().isoformat() if value else ''
-
 def build_dataset(target=500, weights=None):
     built_at = now()
     people = load(INTERIM / 'selected_people.json')
@@ -95,12 +91,7 @@ def build_dataset(target=500, weights=None):
         pubdf.loc[indices, 'citation_year_percentile'] = (x.rank(method='average') - 0.5) / len(x)
     publications = pubdf.to_dict('records')
     public_map = {p['pmid']: p for p in publications}
-    hcps, authorships, withheld, payrows, payment_status = [], [], [], [], []
-    payments_by_npi = {}
-    for p in people:
-        npi = str(p['accepted']['record']['number'])
-        path = INTERIM / 'payments' / (npi + '.json')
-        payments_by_npi[npi] = load(path) if path.exists() else {'status': 'not_collected', 'records': [], 'sources': []}
+    hcps, authorships, withheld = [], [], []
     npi_to_id = {}
     for person in people:
         record = person['accepted']['record']
@@ -119,26 +110,6 @@ def build_dataset(target=500, weights=None):
                      matched_at_utc=built_at, identity_source_url=person['source']['source_url'])
         authorships.extend(links)
         withheld.extend({**a, 'hcp_id': hcp_id, 'reviewed_at_utc': built_at} for a in person['accepted']['withheld'])
-        payments = payments_by_npi[npi]
-        payment_status.append({'hcp_id': hcp_id, 'npi': npi, 'status': payments['status'],
-                               'program_year': 2024, 'source_release_date': '2026-06-30',
-                               'retrieved_at_utc': payments.get('retrieved_at_utc', ''),
-                               'record_count': payments.get('count', ''), 'error': payments.get('error', '')})
-        for r in payments['records']:
-            products = [r.get(f'name_of_drug_or_biological_or_device_or_medical_supply_{i}', '') or '' for i in range(1, 6)]
-            payrows.append({'hcp_id': hcp_id, 'npi': npi, 'record_id': str(r['record_id']),
-                            'cms_profile_id': str(r['covered_recipient_profile_id']),
-                            'program_year': int(r['program_year']), 'payment_date': parse_payment_date(r['date_of_payment']),
-                            'amount_usd': float(r['total_amount_of_payment_usdollars']),
-                            'number_of_payments': int(r['number_of_payments_included_in_total_amount']),
-                            'manufacturer': r['applicable_manufacturer_or_applicable_gpo_making_payment_name'],
-                            'payment_nature': r['nature_of_payment_or_transfer_of_value'],
-                            'payment_form': r['form_of_payment_or_transfer_of_value'],
-                            'products': ';'.join(x for x in products if x),
-                            'lymphoma_cart_product_mentioned': int(any(re.search('yescarta|kymriah|breyanzi|tecartus|axicabtagene|tisagenlecleucel|lisocabtagene|brexucabtagene', x, re.I) for x in products)),
-                            'payment_publication_date': parse_payment_date(r['payment_publication_date']),
-                            'source_release_date': '2026-06-30', 'retrieved_at_utc': payments.get('retrieved_at_utc', ''),
-                            'source_url': f'https://openpaymentsdata.cms.gov/payment/2024/General/{r["record_id"]}'})
         hcps.append({'hcp_id': hcp_id, 'npi': npi, 'legacy_hcp_id': person.get('legacy_hcp_id', ''),
                      'display_name': full_name(record), 'npi_first_name': basic.get('first_name', ''),
                      'npi_middle_name': basic.get('middle_name', ''), 'npi_last_name': basic.get('last_name', ''),
@@ -209,15 +180,10 @@ def build_dataset(target=500, weights=None):
     communities = list(nx.community.greedy_modularity_communities(graph, weight='weight'))
     communities.sort(key=lambda group: (-len(group), min(group)))
     community = {node: i + 1 for i, group in enumerate(communities) for node in group}
-    pay_by_hcp = collections.defaultdict(list)
-    for row in payrows:
-        pay_by_hcp[row['hcp_id']].append(row)
     for h in hcps:
         hcp_id = h['hcp_id']
         links = by_hcp[hcp_id]
         papers = [public_map[a['pmid']] for a in links]
-        rr = pay_by_hcp[hcp_id]
-        complete = payments_by_npi[h['npi']]['status'] == 'complete'
         h.update(recent_publications_2023_2025=sum(p['publication_year'] >= 2023 for p in papers),
                  first_or_last_author_publications=sum(a['author_position'] in [1, a['author_count']] for a in links),
                  fractional_publications=sum(1 / a['author_count'] for a in links),
@@ -225,14 +191,7 @@ def build_dataset(target=500, weights=None):
                  mean_citation_year_percentile=sum(p['citation_year_percentile'] for p in papers) / len(papers),
                  access_keyword_publications=sum(p['access_keyword_flag'] for p in papers),
                  coauthor_degree=graph.degree(hcp_id), coauthor_fractional_strength=graph.degree(hcp_id, weight='weight'),
-                 pagerank=float(pagerank[hcp_id]), weighted_betweenness=betweenness[hcp_id], community_id=community[hcp_id],
-                 payment_query_status=payments_by_npi[h['npi']]['status'],
-                 payment_retrieved_at_utc=payments_by_npi[h['npi']].get('retrieved_at_utc', ''),
-                 payment_program_year=2024, payment_source_release_date='2026-06-30',
-                 general_payment_rows_2024=len(rr) if complete else '',
-                 general_payments_usd_2024=round(sum(r['amount_usd'] for r in rr), 2) if complete else '',
-                 consulting_usd_2024=round(sum(r['amount_usd'] for r in rr if r['payment_nature'] == 'Consulting Fee'), 2) if complete else '',
-                 cart_product_mentioned_usd_2024=round(sum(r['amount_usd'] for r in rr if r['lymphoma_cart_product_mentioned']), 2) if complete else '')
+                 pagerank=float(pagerank[hcp_id]), weighted_betweenness=betweenness[hcp_id], community_id=community[hcp_id])
     df = pd.DataFrame(hcps)
     weights = weights or {'pagerank': .4, 'mean_citation_year_percentile': .3, 'recent_publications_2023_2025': .2, 'weighted_betweenness': .1}
     df['exploratory_score'] = 0.0
@@ -253,7 +212,7 @@ def build_dataset(target=500, weights=None):
                             'npi_retrieved_at_utc': r.get('source', {}).get('retrieved_at_utc', ''),
                             'screened_at_utc': r['screened_at_utc'], 'error': r.get('error', '')})
     tables = {'hcps': hcps, 'publications': publications, 'authorships': authorships,
-              'coauthor_edges': edges, 'general_payments_2024': payrows, 'payment_query_status': payment_status,
+              'coauthor_edges': edges,
               'candidate_screening': screen_rows, 'withheld_authorships': withheld}
     for name, rows in tables.items():
         write_csv(PROCESSED / (name + '.csv'), rows, None if rows else ['hcp_id', 'pmid', 'reason'])
@@ -293,10 +252,9 @@ def build_dataset(target=500, weights=None):
         'qualification_minimum_publications': 2, 'allowed_taxonomies': sorted(TAXONOMIES),
         'npi_status_required': 'A', 'npi_type_required': 'NPI-1', 'npi_country_required': 'US',
         'target_hcps': target, 'unique_qualified_pool': len(load(INTERIM / 'all_qualified_people.json')),
-        'payment_program_year': 2024, 'payment_source_release_date': '2026-06-30',
         'ranking_weights': weights, 'holdout_pmid': HOLDOUT,
         'tables': {name: len(rows) for name, rows in tables.items()},
         'scope_limitations': ['topic-query relevance is not individually adjudicated', 'registry active status is not proof of current clinical practice', 'no patient-level copays, treatment volumes or actual referrals', 'citation counts were observed in 2026 and cannot serve as historical 2025 features'],
     })
-    print('BUILT', len(hcps), 'HCPS', len(authorships), 'AUTHORSHIPS', len(edges), 'EDGES', len(payrows), 'PAYMENTS', flush=True)
+    print('BUILT', len(hcps), 'HCPS', len(authorships), 'AUTHORSHIPS', len(edges), 'EDGES', flush=True)
     return tables

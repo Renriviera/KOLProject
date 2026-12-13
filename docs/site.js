@@ -178,7 +178,7 @@ window.KOL = (function () {
     const m = state.data.meta;
     document.getElementById('brand-sub').textContent = `${m.hcps} HCPs · ${m.edges.toLocaleString()} coauthorship edges · run ${m.run_id}`;
     document.getElementById('footer-run').textContent = `Run ${m.run_id}, computed ${m.created_at_utc.slice(0, 10)}. Leiden resolution ${m.resolution}, ${m.seeds} seeds.`;
-    document.querySelectorAll('[data-limits]').forEach((p) => { p.textContent = 'Scores describe academic visibility and observed 2024 industry engagement inside a publication-selected cohort. Coauthorship is not referral, and no score is evidence of prescribing influence, clinical quality, or patient volume. ' + m.description; });
+    document.querySelectorAll('[data-limits]').forEach((p) => { p.textContent = 'Scores describe academic visibility inside a publication-selected cohort. Coauthorship is not referral, and no score is evidence of prescribing influence, clinical quality, or patient volume. ' + m.description; });
     setTab(location.hash.slice(1) || TABS[0], false);
   }
 

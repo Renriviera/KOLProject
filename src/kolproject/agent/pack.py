@@ -3,7 +3,7 @@
     uv run kolproject-agent-pack            # build
     uv run kolproject-agent-pack --check    # re-run the checks on the built pack
 
-Order: core tables, then each part (people, money, claims, referral), then cards, lookup aliases and the
+Order: core tables, then each part (people, disclosed ties, claims, referral), then cards, lookup aliases and the
 full-text index. The pack is written beside the old one and swapped in only when every check passes.
 """
 from __future__ import annotations
@@ -25,6 +25,10 @@ FORBIDDEN_PARTS = ('commercial', 'all_payer', 'remit', 'ny_sparcs', 'ca_hcai', '
                    'jaccard', 'backtest', 'mover_', 'tier_reason', 'community_split', 'coi_statement', 'kite_', 'on_bms',
                    'bmtinfonet_n_', 'terms_of_interest', 'contextual_information', 'third_party_recipient', 'adr_ln', 'address')
 FORBIDDEN_EXACT = {'tier', 'consensus', 'temporal', 'street', 'phone', 'email'}
+# Tables that must never be in the pack: CMS Open Payments data (general payments, research payments, ownership
+# interests). It was removed on 2026-12-13 and no pack part may load it again.
+FORBIDDEN_TABLE_PREFIXES = ('pay_', 'ownership', 'open_payments')
+FORBIDDEN_SOURCE_PARTS = ('payments_2019_2025', 'general_payment', 'cart_research', 'research_payments', 'ownership')
 
 
 def sha(path):
@@ -58,6 +62,16 @@ def forbidden_columns(con):
     return found
 
 
+def forbidden_tables(con):
+    """Tables whose name, or whose registered source, says they hold CMS Open Payments data."""
+    names = [r[0] for r in con.execute("select name from sqlite_master where type in ('table', 'view')")]
+    found = [n for n in names if n.lower().startswith(FORBIDDEN_TABLE_PREFIXES)]
+    if 'pack_table' in names:
+        found += [name for name, sources in con.execute('select name, sources from pack_table')
+                  if any(part in (sources or '').lower() for part in FORBIDDEN_SOURCE_PARTS)]
+    return sorted(set(found))
+
+
 def build():
     PACK.mkdir(parents=True, exist_ok=True)
     building = PACK / 'kol.building.sqlite'
@@ -80,6 +94,7 @@ def build():
     con.commit()
     bad = forbidden_columns(con)
     checks['pack_forbidden_columns'] = len(bad)
+    checks['pack_forbidden_tables'] = len(forbidden_tables(con))
     checks['pack_cards_without_text'] = con.execute("select count(*) from card where trim(coalesce(text, '')) = ''").fetchone()[0]
     tables = [dict(r) for r in con.execute('select name, grain, sources, description, years, rows from pack_table order by name')]
     sources = sorted({s.strip() for t in tables for s in t['sources'].split(';') if s.strip()[:4].isdigit()})
@@ -97,7 +112,8 @@ def build():
         'geography': {k: geo_manifest[k] for k in geo_manifest if k != 'sources'} if geo_manifest else 'not built: points have no coordinates',
         'excluded_on_purpose': ['commercial-insurance and all-payer data', 'community stability, movers, backtests and composite scores',
                                 'the 2009-2015 referral baseline', 'pair-level shared-patient edges', 'content restricted by source terms',
-                                'conference data (none held)'],
+                                'conference data (none held)',
+                                'CMS Open Payments data: industry payments, research payments and ownership interests'],
         'checks': checks, 'forbidden_columns_found': bad,
         'licence_note': 'Academic, non-commercial demonstration. Referral tables derive from CareSet Systems DocGraph (CC BY-NC-SA 4.0 with a non-commercial addendum).',
     }
@@ -127,12 +143,13 @@ def check():
     for module in parts():
         checks.update(module.check(con))
     checks['pack_forbidden_columns'] = len(forbidden_columns(con))
+    checks['pack_forbidden_tables'] = len(forbidden_tables(con))
     con.close()
     return checks
 
 
 def missing_inputs():
-    """Snapshot folders the build reads that hold no table on this machine (the three newest are not in Git)."""
+    """Snapshot folders the build reads that hold no table on this machine."""
     return [date for date in sorted(set(SNAPSHOTS.values())) if not any((PROCESSED / date).glob('*.csv'))]
 
 

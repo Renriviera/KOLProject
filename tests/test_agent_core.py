@@ -3,7 +3,7 @@ import sqlite3
 
 import pytest
 
-from kolproject.agent import mapdata, prompt, queries, verify
+from kolproject.agent import loop, mapdata, prompt, queries, verify
 from kolproject.agent.packbase import create_table
 
 RESULT = {'row_count': 3, 'rows': [
@@ -25,7 +25,7 @@ def test_numbers_backed_by_results_are_accepted(sentence):
 
 
 @pytest.mark.parametrize('sentence, bad', [
-    ('Payments reached $9.9 million in 2024.', '$9.9 million'),
+    ('Spending reached $9.9 million in 2024.', '$9.9 million'),
     ('Roughly 1,250 people were paid.', '1,250'),
     ('The group received $48,000 on average.', '$48,000'),
 ])
@@ -36,7 +36,7 @@ def test_numbers_no_result_supports_are_flagged(sentence, bad):
 def test_clean_text_drops_only_the_unsupported_sentence_and_handles_no_results():
     text, dropped = verify.clean_text('Group A received $4.9 million. Another $12.3 million went elsewhere. See the table.', [RESULT])
     assert text == 'Group A received $4.9 million. See the table.' and dropped == ['Another $12.3 million went elsewhere.']
-    text, dropped = verify.clean_text('There were 4,321 payments.', [])
+    text, dropped = verify.clean_text('There were 4,321 claims.', [])
     assert text == '' and len(dropped) == 1
     assert verify.clean_text('That is not in the database.', []) == ('That is not in the database.', [])
     listed, dropped = verify.clean_text('Three groups:\n- Group A received $4.9 million.\n- Group Z received $77 million.\n- Group B had 148 people.', [RESULT])
@@ -58,7 +58,8 @@ def test_system_prompt_fills_every_slot_from_the_reference_files():
         assert label in text
     for skill in prompt.skills():
         assert f'`{skill}`' in text
-    assert 'conferences' not in prompt.skills() and len(prompt.skills()) == 9
+    assert 'conferences' not in prompt.skills() and 'industry-payments' not in prompt.skills() and len(prompt.skills()) == 8
+    assert 'Not in the database: industry payments to clinicians' in text and 'PAYMENTS' not in text  # Open Payments data is not held
     assert 'not CAR-T referrals' in text and 'commercial-insurance' in text
     assert 'stability' in text and 'Method checks are not part of this tool' in text  # the refusal rule, not the data
 
@@ -79,7 +80,7 @@ def test_only_verified_product_events_reach_the_prompt(monkeypatch):
 def test_every_skill_names_only_known_caveats_and_default_links():
     for name, skill in prompt.skills().items():
         assert set(skill['meta'].get('caveats', [])) <= set(prompt.CAVEATS), name
-        assert skill['meta'].get('default_edges') in ('coauthor', 'referral', 'payments', 'none'), name
+        assert skill['meta'].get('default_edges') in ('coauthor', 'referral', 'none'), name
 
 
 @pytest.fixture
@@ -89,8 +90,8 @@ def registry(monkeypatch):
 
     @queries.query('demo_by_year', 'Demo rows by year.', {'scope': 'scope', 'id': 'id', 'rule': {'type': 'string', 'enum': ['a', 'b'], 'default': 'a'},
                                                           'n': {'type': 'integer', 'minimum': 1, 'maximum': 50, 'default': 5}},
-                   [('year', 'Year', 'year'), ('usd', 'Dollars', 'usd')], skills=['industry-payments'], default_panel={'type': 'line', 'x': 'year', 'y': ['usd']},
-                   caveats=['PAYMENTS'], tables=['demo'], years='2019 to 2025')
+                   [('year', 'Year', 'year'), ('usd', 'Dollars', 'usd')], skills=['disclosed-ties'], default_panel={'type': 'line', 'x': 'year', 'y': ['usd']},
+                   caveats=['TIES'], tables=['demo'], years='2019 to 2025')
     def demo(con, scope, id, rule, n):
         return [{'year': 2024, 'usd': 10.0, 'extra': 'dropped'}][:n]
     return queries.REGISTRY
@@ -122,9 +123,9 @@ def connection():
 
 def test_query_parameters_are_validated_with_messages_the_model_can_use(registry):
     con = connection()
-    result = queries.run('demo_by_year', {'scope': 'community', 'id': '1'}, con=con, skill='industry-payments')
+    result = queries.run('demo_by_year', {'scope': 'community', 'id': '1'}, con=con, skill='disclosed-ties')
     assert result['params'] == {'scope': 'community', 'id': '1', 'rule': 'a', 'n': 5}
-    assert result['rows'] == [{'year': 2024, 'usd': 10.0}] and result['caveats'] == ['PAYMENTS']
+    assert result['rows'] == [{'year': 2024, 'usd': 10.0}] and result['caveats'] == ['TIES']
     assert result['scope_label'] == 'Alpha orbit (core members and attached HCPs)'
     core = queries.run('demo_by_year', {'scope': 'community_core', 'id': '1'}, con=con)
     assert core['scope_label'] == 'Alpha orbit (core members only)'
@@ -168,8 +169,11 @@ def test_unknown_focus_ids_are_reported_and_a_missing_link_table_draws_no_links(
     assert 'No community with id 9' in mapdata.validate(con, spec('community', ['9']))
     assert 'focus.ids is empty' in mapdata.validate(con, spec('center', []))
     assert mapdata.validate(con, spec('usa', [])) is None
-    data = mapdata.view(con, spec('community', ['1'], 'payments'))
-    assert data['links'] == [] and data['legend']['links']['kind'] == 'payments'
+    bare = connection()
+    bare.execute('drop table ref_link_year')
+    data = mapdata.view(bare, spec('community', ['1'], 'referral'))
+    assert data['links'] == [] and data['legend']['links']['kind'] == 'referral'
+    assert not hasattr(mapdata, 'payment_links') and 'payments' not in loop.EDGES  # research-dollar links went with the payment data
     everything = mapdata.view(con, spec('usa', [], show='all'))
     assert everything['counts'] == {'hcps': 3, 'centers': 2, 'links': 0, 'not_placed': 0} and everything['bbox'] == [-125.0, 24.0, -66.5, 49.5]
 
@@ -177,16 +181,16 @@ def test_unknown_focus_ids_are_reported_and_a_missing_link_table_draws_no_links(
 def test_a_profile_skill_may_also_run_the_topic_queries_and_no_other_skill_gains_any():
     registry = queries.load_parts()
     assert all(name in registry for names in queries.ALSO.values() for name in names)
-    assert queries.allowed('payments_by_year', 'community-view') and queries.allowed('center_top_referrers', 'center-profile')
-    assert queries.allowed('research_studies', 'hcp-profile') and not queries.allowed('center_top_referrers', 'community-view')
-    assert not queries.allowed('payments_by_year', 'referral-flow') and not queries.allowed('community_leaders', 'center-profile')
-    assert queries.extras('industry-payments') == [] and queries.home('payments_by_year') == 'industry-payments'
-    assert 'payments_by_year' not in {s['name'] for s in queries.extras('hcp-profile')}  # already its own, so listed in full
+    assert queries.allowed('ties_by_year', 'community-view') and queries.allowed('center_top_referrers', 'center-profile')
+    assert queries.allowed('ties_by_manufacturer', 'hcp-profile') and not queries.allowed('center_top_referrers', 'community-view')
+    assert not queries.allowed('ties_by_year', 'referral-flow') and not queries.allowed('community_leaders', 'center-profile')
+    assert queries.extras('disclosed-ties') == [] and queries.home('ties_by_year') == 'disclosed-ties'
+    assert 'hcp_ties_papers' not in {s['name'] for s in queries.extras('hcp-profile')}  # already its own, so listed in full
     text = prompt.skill_text('center-profile')
     assert '## Also available here' in text and '`partb_payment_by_year(scope, id)`' in text and '`center_top_referrers(ccn, year)`' in text
     assert '## Also available here' not in prompt.skill_text('referral-flow')
     with pytest.raises(queries.QueryError, match='is not part of the skill referral-flow'):
-        queries.run('payments_by_year', {'scope': 'community', 'id': '1'}, con=sqlite3.connect(':memory:'), skill='referral-flow')
+        queries.run('ties_by_year', {'scope': 'community', 'id': '1'}, con=sqlite3.connect(':memory:'), skill='referral-flow')
 
 
 def test_an_initial_or_an_abbreviation_does_not_end_a_sentence():
@@ -209,8 +213,8 @@ def test_every_query_has_a_panel_heading_that_fills_from_its_parameters():
         title = queries.panel_title(name, params)
         fallback = name.replace('_', ' ').capitalize()  # what a query without a heading would get
         assert '{' not in title and (title != fallback or queries.TITLES[name] == fallback) and len(title) <= 70, (name, title)
-    assert queries.panel_title('payments_by_product', {'brand': 'Yescarta'}) == 'Payments naming Yescarta by year'
-    assert queries.panel_title('payments_by_product', {'brand': None}) == 'Payments by product and year'
+    assert queries.panel_title('product_facts', {'brand': 'Yescarta'}) == 'Yescarta: product facts'
+    assert queries.panel_title('product_facts', {'brand': None}) == 'Approved CAR-T products'
     assert queries.panel_title('top_centers_by_medicare_stays', {'year': 2023, 'state': ''}) == 'Centers by Medicare CAR-T stays, 2023'
     assert queries.panel_title('community_members', {'division_group': 'affiliates'}) == 'Affiliates of the community'
     assert queries.panel_title('a_query_added_later', {}) == 'A query added later'
@@ -223,8 +227,8 @@ def test_the_pack_build_names_the_table_folders_that_are_missing_instead_of_fail
         (tmp_path / date).mkdir()
         (tmp_path / date / 'table.csv').write_text('a\n1\n')
     (tmp_path / '2026-11-19').mkdir()  # a folder with no table in it is still missing
-    assert pack.missing_inputs() == ['2026-11-11', '2026-11-19', '2026-11-20']
+    assert pack.missing_inputs() == ['2026-11-19', '2026-11-20']
     monkeypatch.setattr('sys.argv', ['kolproject-agent-pack'])
     with pytest.raises(SystemExit) as stop:
         pack.main()
-    assert 'Data/processed/2026-11-11, Data/processed/2026-11-19, Data/processed/2026-11-20' in str(stop.value) and 'agent/USAGE.md' in str(stop.value)
+    assert 'Data/processed/2026-11-19, Data/processed/2026-11-20' in str(stop.value) and 'agent/USAGE.md' in str(stop.value)

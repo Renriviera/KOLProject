@@ -11,15 +11,6 @@ import pandas as pd
 from ..common import ROOT, SNAPSHOT
 from ..identity import HOLDOUT
 
-# Payment natures that represent paid advisory, consulting, or speaking work.
-ADVISORY_NATURES = frozenset({
-    'Consulting Fee',
-    'Honoraria',
-    'Compensation for services other than consulting, including serving as faculty or as a speaker '
-    'at a venue other than a continuing education program',
-    'Compensation for serving as faculty or as a speaker for a medical education program',
-})
-
 # Canonical institution names, matched in order against the latest publication affiliation.
 INSTITUTIONS = [
     ('Memorial Sloan Kettering', r'sloan.kettering|\bmskcc\b'),
@@ -90,13 +81,11 @@ class Cohort:
     hcps: one row per HCP, indexed and sorted by hcp_id.
     papers: included publications indexed by pmid.
     links: included HCP-publication authorships with a senior-author flag.
-    payments: 2024 general payment records.
     labels: weak validation labels indexed by hcp_id.
     """
     hcps: pd.DataFrame
     papers: pd.DataFrame
     links: pd.DataFrame
-    payments: pd.DataFrame
     labels: pd.DataFrame
     published_edges: pd.DataFrame
     input_hashes: dict = field(default_factory=dict)
@@ -111,12 +100,11 @@ def load_cohort(root: Path | str = ROOT) -> Cohort:
     root = Path(root)
     base = root / 'Data' / 'processed' / SNAPSHOT
     files = {name: base / f'{name}.csv' for name in
-             ['hcps', 'publications', 'authorships', 'coauthor_edges', 'general_payments_2024']}
-    ids = {'npi': str, 'hcp_id': str, 'pmid': str, 'record_id': str}
+             ['hcps', 'publications', 'authorships', 'coauthor_edges']}
+    ids = {'npi': str, 'hcp_id': str, 'pmid': str}
     hcps = pd.read_csv(files['hcps'], dtype=ids).sort_values('hcp_id').set_index('hcp_id')
     publications = pd.read_csv(files['publications'], dtype=ids)
     authorships = pd.read_csv(files['authorships'], dtype=ids)
-    payments = pd.read_csv(files['general_payments_2024'], dtype=ids)
     edges = pd.read_csv(files['coauthor_edges'], dtype=ids)
 
     papers = (publications[publications.analysis_include == 1]
@@ -139,9 +127,6 @@ def load_cohort(root: Path | str = ROOT) -> Cohort:
     # The 2023 ASTCT DLBCL guideline was withheld from every feature and edge at build time.
     panel = set(authorships.loc[authorships.pmid == HOLDOUT, 'hcp_id'])
     labels['guideline_panel'] = labels.index.isin(panel)
-    advisors = payments.loc[(payments.lymphoma_cart_product_mentioned == 1)
-                            & payments.payment_nature.isin(ADVISORY_NATURES), 'hcp_id']
-    labels['cart_industry_advisor'] = labels.index.isin(set(advisors))
     legacy = root / 'Data' / 'legacy' / 'cohort_245' / 'data' / 'hcps.csv'
     if legacy.is_file():
         seeds = pd.read_csv(legacy, dtype={'npi': str})
@@ -153,7 +138,7 @@ def load_cohort(root: Path | str = ROOT) -> Cohort:
     else:
         notes.append('curated_seed: local legacy pilot not present; label skipped.')
 
-    return Cohort(hcps=hcps, papers=papers, links=links.reset_index(drop=True), payments=payments,
+    return Cohort(hcps=hcps, papers=papers, links=links.reset_index(drop=True),
                   labels=labels, published_edges=edges,
                   input_hashes={str(p.relative_to(root)): sha256(p) for p in files.values()},
                   notes=notes)

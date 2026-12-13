@@ -108,6 +108,70 @@ function failed(message) {
   $('text').textContent = message;
 }
 
+/* The two dropdowns under the question box. One is open at a time, or none. */
+const MENUS = { examples: { tab: 'examples-tab', panel: 'examples-panel' }, networks: { tab: 'networks-tab', panel: 'networks' } };
+const EXAMPLES_HIDDEN = 'kol-agent-examples-hidden';  // the user's choice to keep the example questions closed
+
+function remember(key, on) {
+  try { if (on) localStorage.setItem(key, '1'); else localStorage.removeItem(key); } catch { /* storage is off: the choice lasts for this visit */ }
+}
+
+function recall(key) {
+  try { return localStorage.getItem(key) === '1'; } catch { return false; }
+}
+
+const openMenuName = () => Object.keys(MENUS).find((name) => !$(MENUS[name].panel).hidden) || null;
+
+/* Open one dropdown and close the other; `null` closes both. Focus never stays inside a closed panel. */
+function openMenu(name) {
+  for (const [key, { tab, panel }] of Object.entries(MENUS)) {
+    const open = key === name;
+    if (!open && $(panel).contains(document.activeElement)) $(tab).focus();
+    $(panel).hidden = !open;
+    $(tab).setAttribute('aria-expanded', String(open));
+  }
+}
+
+function menus() {
+  for (const [name, { tab }] of Object.entries(MENUS)) {
+    $(tab).addEventListener('click', () => {
+      const open = openMenuName() !== name;
+      openMenu(open ? name : null);
+      if (name === 'examples') remember(EXAMPLES_HIDDEN, !open);
+    });
+  }
+  // Escape closes the networks list from anywhere, and the example questions when the focus is on them.
+  document.addEventListener('keydown', (event) => {
+    const name = openMenuName();
+    if (event.key !== 'Escape' || !name || (name === 'examples' && !$('menus').contains(document.activeElement))) return;
+    openMenu(null);
+    if (name === 'examples') remember(EXAMPLES_HIDDEN, true);
+    $(MENUS[name].tab).focus();
+  });
+  openMenu(recall(EXAMPLES_HIDDEN) ? null : 'examples');
+}
+
+/* The Networks dropdown: one card of basic facts per named community, drawn from the same tables as the answers.
+   A card is one button: pressing it asks for that network on the map and who leads it. */
+function networks(cards) {
+  const count = (n, one, many) => `${Number(n).toLocaleString('en-US')} ${n === 1 ? one : many}`;
+  const line = (label, text) => el('span', { class: 'net-line' }, [el('span', { class: 'net-label', text: label }), el('span', { text })]);
+  const card = (c) => el('button', {
+    class: 'net-card', type: 'button', style: `--net-light:${c.color_light};--net-dark:${c.color_dark}`,
+    title: `Show the ${c.label} on the map and who leads it`, onclick: () => ask(`Show me the ${c.label} and who leads it.`),
+  }, [
+    el('span', { class: 'net-head' }, [el('span', { class: 'net-dot', 'aria-hidden': 'true' }), el('strong', { class: 'net-name', text: c.label }),
+      el('span', { class: 'net-region', text: c.region || '' })]),
+    el('span', { class: 'net-stats', text: [count(c.core_members, 'core HCP', 'core HCPs'), count(c.attached_hcps, 'attached HCP', 'attached HCPs'),
+      count(c.centers, 'center', 'centers'), count(c.papers, 'paper', 'papers')].join(' \u00b7 ') }),
+    line('Leaders', c.leaders.map((p) => p.name).join(', ') || 'Not recorded'),
+    line('Centers', c.top_centers.map((x) => x.name).join('; ') || 'Not recorded'),
+    line('States', c.states.map((s) => `${s.state} ${s.core_hcps}`).join(', ') || 'Not recorded'),
+  ]);
+  $('network-cards').replaceChildren(...cards.map(card));
+  $('networks-tab').textContent = `Networks and orbits (${cards.length})`;
+}
+
 async function ask(question) {
   if (state.busy || !question.trim()) return;
   $('q').value = question;
@@ -115,6 +179,7 @@ async function ask(question) {
   state.live = null;
   $('steps').replaceChildren();
   $('choices').replaceChildren();
+  if (openMenuName() === 'networks') openMenu(null);  // the cards give the room back to the answer; the example questions stay as the user left them
   setBusy(true);
   step('Reading the question');
   try {
@@ -188,6 +253,8 @@ async function start() {
   state.meta = await fetch('/api/meta').then((r) => r.json());
   $('notice').textContent = `${state.meta.notice} Data as of ${state.meta.data_as_of || 'the latest build'}.` + (state.meta.products_verified ? '' : ' Product dates not yet verified.');
   renderExamples(state.meta.examples);
+  networks(state.meta.networks || []);
+  menus();
   $('year').replaceChildren(...[2017, 2018, 2019, 2020, 2021, 2022].map((y) => el('option', { value: y, text: String(y) })));
   $('ask').addEventListener('submit', (event) => { event.preventDefault(); ask($('q').value); });
   // Questions work as soon as the page is up; the map joins when its first frame has drawn.

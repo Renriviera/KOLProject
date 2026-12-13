@@ -24,8 +24,6 @@
   "npi_country_required": "US",
   "target_hcps": 500,
   "unique_qualified_pool": 516,
-  "payment_program_year": 2024,
-  "payment_source_release_date": "2026-06-30",
   "ranking_weights": {
     "pagerank": 0.4,
     "mean_citation_year_percentile": 0.3,
@@ -38,8 +36,6 @@
     "publications": 3363,
     "authorships": 4991,
     "coauthor_edges": 9378,
-    "general_payments_2024": 6445,
-    "payment_query_status": 500,
     "candidate_screening": 1557,
     "withheld_authorships": 10
   },
@@ -48,5 +44,6 @@
     "registry active status is not proof of current clinical practice",
     "no patient-level copays, treatment volumes or actual referrals",
     "citation counts were observed in 2026 and cannot serve as historical 2025 features"
-  ]
+  ],
+  "removed_2026_12_13": "CMS Open Payments data was removed from this snapshot on 2026-12-13: the tables general_payments_2024 and payment_query_status, and eight payment columns of hcps. No other value was changed; built_at_utc is the original build time."
 }

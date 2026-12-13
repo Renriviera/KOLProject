@@ -45,18 +45,9 @@ TITLES = {
     'center_core_hcps': 'Core HCPs linked to the center',
     'centers_in_state': 'CAR-T centers in {state}',
     'data_inventory': 'What the database holds',
-    'payments_by_year': 'Industry payments by year',
-    'payments_by_product': ('Payments naming {brand} by year', 'Payments by product and year'),
-    'payments_by_manufacturer': 'Industry payments by company',
-    'payments_monthly': ('Payments naming {brand} by month', 'Industry payments by month'),
-    'top_paid_hcps': ('Highest-paid HCPs, {nature}, {year}', 'Highest-paid HCPs, {nature}, 2019 to 2025'),
-    'research_by_year': 'Research payment records by year',
-    'research_studies': 'Largest research studies',
-    'ownership': 'Ownership and investment interests',
     'ties_by_year': 'Conflict-of-interest disclosures on papers by year',
     'ties_by_manufacturer': 'CAR-T manufacturers named in disclosures',
     'hcp_ties_papers': 'Papers naming the HCP with a CAR-T manufacturer',
-    'ties_vs_payments': 'Disclosed ties beside reported payments',
     'product_facts': ('{brand}: product facts', 'Approved CAR-T products'),
     'product_events': ('{brand}: approvals and later indications', 'CAR-T approvals and coding events'),
     'partd_by_drug_year': 'Medicare Part D claims for oral lymphoma drugs',
@@ -120,22 +111,21 @@ def entity_label(con, values):
     return None
 
 
-# Queries a profile skill may also run. The model is told to choose the skill by what is asked (payments,
-# prescribing, ties, shared patients), but it sometimes opens the profile of the community, hospital or person the
+# Queries a profile skill may also run. The model is told to choose the skill by what is asked (prescribing,
+# ties, shared patients), but it sometimes opens the profile of the community, hospital or person the
 # question is about instead. With these it can still show the right view from there, rather than the wrong one or a
 # claim that the data is missing.
-TOPIC_BY_SCOPE = ['payments_by_year', 'payments_by_product', 'payments_by_manufacturer', 'payments_monthly', 'top_paid_hcps',
-                  'research_by_year', 'research_studies', 'ownership', 'ties_by_year', 'ties_by_manufacturer', 'ties_vs_payments',
-                  'partd_by_drug_year', 'top_prescribers', 'partb_markers_by_year', 'partb_payment_by_year', 'medicaid_by_year']
+TOPIC_BY_SCOPE = ['ties_by_year', 'ties_by_manufacturer', 'partd_by_drug_year', 'top_prescribers', 'partb_markers_by_year',
+                  'partb_payment_by_year', 'medicaid_by_year']
 ALSO = {
     'community-view': TOPIC_BY_SCOPE + ['community_referral_by_year'],
     'center-profile': TOPIC_BY_SCOPE + ['center_referral_summary', 'center_referrer_base_by_year', 'center_top_referrers',
                                         'center_referrers_by_region', 'center_referrers_by_division', 'center_core_hcp_senders',
                                         'top_centers_by_shared_patients'],
-    'hcp-profile': [q for q in TOPIC_BY_SCOPE if q not in ('top_paid_hcps', 'top_prescribers')]
+    'hcp-profile': [q for q in TOPIC_BY_SCOPE if q != 'top_prescribers']
                    + ['hcp_referral_summary', 'hcp_referral_by_year', 'hcp_core_links'],
 }
-TOPICS = {'industry-payments': 'Payments', 'disclosed-ties': 'Disclosed ties', 'prescribing-claims': 'Prescribing and claims',
+TOPICS = {'disclosed-ties': 'Disclosed ties', 'prescribing-claims': 'Prescribing and claims',
           'referral-flow': 'Shared patients'}
 
 

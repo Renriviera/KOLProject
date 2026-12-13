@@ -21,6 +21,17 @@
         "kolproject-agent-serve"
       ],
       "port": 8790
+    },
+    {
+      "name": "kol-agent-openai",
+      "runtimeExecutable": "uv",
+      "runtimeArgs": [
+        "run",
+        "kolproject-agent-serve",
+        "--engine",
+        "openai"
+      ],
+      "port": 8790
     }
   ]
 }

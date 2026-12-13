@@ -1,16 +1,17 @@
 ---
 name: community-view
-use_when: The user asks about a community or orbit (who is in it, who leads it, which centers anchor it, how it has grown), compares two communities, or names an institution's network. Not for one hospital (center-profile), and not for a community's payments, prescribing, disclosed ties or shared patients, which have their own skills.
+use_when: The user asks about a community or orbit (who is in it, who leads it, which centers anchor it, how it has grown), compares two communities, or names an institution's network. Not for one hospital (center-profile), and not for a community's prescribing, disclosed ties or shared patients, which have their own skills.
 default_edges: coauthor
 caveats: [CORE_ONLY, LABELS]
 ---
 # Community view
 
 This skill covers who is in a community, who leads it and which centers anchor it. If the question is about the
-community's payments, research studies, prescribing, disclosed ties or shared patients, the database has that
+community's prescribing, disclosed ties or shared patients, the database has that
 too: run the matching query from "Also available here" below, with `scope="community"` and this community's id
 as `id` (`scope="community_core"` for leaders or core members only). Never say such data is missing or not
-published without running its query.
+published without running its query. Industry payments, research funding and ownership interests are the
+exception: they are not in the database, so say so.
 
 1. `find_entity(text, "community")`. An institution name ("the Moffitt group") resolves to its community.
 2. Run `community_summary` and `community_leaders`. Add `community_centers` when centers matter,

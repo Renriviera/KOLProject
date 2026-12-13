@@ -45,18 +45,18 @@ def con():
 
 @pytest.fixture
 def world(monkeypatch):
-    """Two demo queries in the payments skill and a name lookup that knows one community and two Smiths."""
+    """Two demo queries in the disclosed-ties skill and a name lookup that knows one community and two Smiths."""
     monkeypatch.setattr(queries, 'REGISTRY', {})
     monkeypatch.setattr(queries, 'PARTS', [])
-    shared = dict(skills=['industry-payments'], caveats=['PAYMENTS'], tables=['pay_general'], years='2019 to 2025')
+    shared = dict(skills=['disclosed-ties'], caveats=['TIES'], tables=['demo_table'], years='2019 to 2025')
 
     @queries.query('demo_by_year', 'Demo dollars by year.', {'scope': 'scope', 'id': 'id', 'brand': {'type': 'string', 'enum': list(queries.BRANDS), 'default': None}},
-                   [('year', 'Year', 'year'), ('usd', 'Dollars', 'usd'), ('hcps', 'HCPs paid', 'count')], default_panel={'type': 'line', 'x': 'year', 'y': ['usd']}, **shared)
+                   [('year', 'Year', 'year'), ('usd', 'Dollars', 'usd'), ('hcps', 'HCPs billing', 'count')], default_panel={'type': 'line', 'x': 'year', 'y': ['usd']}, **shared)
     def by_year(con, scope, id, brand):
         return [{'year': 2023, 'usd': 4944607.6, 'hcps': 200}, {'year': 2024, 'usd': 727654.8, 'hcps': 148}]
 
     @queries.query('demo_summary', 'Demo totals in one row.', {'scope': 'scope', 'id': 'id'},
-                   [('usd', 'Dollars', 'usd'), ('hcps', 'HCPs paid', 'count')], default_panel={'type': 'kpis'}, **shared)
+                   [('usd', 'Dollars', 'usd'), ('hcps', 'HCPs billing', 'count')], default_panel={'type': 'kpis'}, **shared)
     def summary(con, scope, id):
         return [{'usd': 5672262.4, 'hcps': 348}]
 
@@ -64,7 +64,7 @@ def world(monkeypatch):
     monkeypatch.setattr(loop.search, 'find_entity', lambda text, kind, con=None, limit=5: known.get(text.lower().split()[-1], []))
 
 
-def run(monkeypatch, con, replies, question='Payments to the Alpha orbit by year.', memory=None):
+def run(monkeypatch, con, replies, question='Spending by the Alpha orbit by year.', memory=None):
     """Play scripted model replies through one turn. Returns (final event, step labels, messages the model saw last)."""
     script, seen, heat = list(replies), [], []
 
@@ -82,22 +82,22 @@ def run(monkeypatch, con, replies, question='Payments to the Alpha orbit by year
     return final, [e['label'] for e in events[:-1] if e['type'] == 'step'], seen
 
 
-OPENING = [says(call('load_skill', name='industry-payments')), says(call('find_entity', text='Alpha', kind='community'))]
+OPENING = [says(call('load_skill', name='disclosed-ties')), says(call('find_entity', text='Alpha', kind='community'))]
 QUERY = call('run_query', name='demo_by_year', params={'scope': 'community', 'id': '1'})
 
 
 def test_a_full_turn_gives_a_view_built_from_handles_with_caveats_from_skill_and_query(monkeypatch, con, world):
     final, labels, _ = run(monkeypatch, con, OPENING + [
-        says(QUERY, call('set_map', focus={'kind': 'community', 'ids': ['1']}, edges='payments', highlight='leaders'),
+        says(QUERY, call('set_map', focus={'kind': 'community', 'ids': ['1']}, edges='coauthor', highlight='leaders'),
              call('add_panel', type='line', title='Dollars by year', handle='demo_by_year', options={'x': 'year', 'y': ['usd', 'made_up_column']})),
-        says(call('final_answer', headline='Payments fell from $4.9 million to $728 thousand.', text='In 2023 there were 200 HCPs paid, and 148 in 2024.', caveats=['LABELS', 'NOT_A_CODE']))])
+        says(call('final_answer', headline='Spending fell from $4.9 million to $728 thousand.', text='In 2023 there were 200 HCPs billing, and 148 in 2024.', caveats=['LABELS', 'NOT_A_CODE']))])
     view = final['view']
     assert labels == ['Choosing how to answer', 'Looking up Alpha', 'Reading demo by year', 'Setting the map', 'Redrawing Dollars by year', 'Writing the answer']
-    assert view['map'] == {'focus': {'kind': 'community', 'ids': ['1']}, 'show': 'focus_only', 'edges': 'payments', 'highlight': 'leaders'}
+    assert view['map'] == {'focus': {'kind': 'community', 'ids': ['1']}, 'show': 'focus_only', 'edges': 'coauthor', 'highlight': 'leaders'}
     assert view['panels'] == [{'type': 'line', 'title': 'Dollars by year', 'handle': 'demo_by_year', 'options': {'x': 'year', 'y': ['usd']}}]
-    assert view['answer'] == {'headline': 'Payments fell from $4.9 million to $728 thousand.', 'text': 'In 2023 there were 200 HCPs paid, and 148 in 2024.',
-                              'caveats': ['LABELS', 'PAYMENTS']}
-    assert final['skill'] == 'industry-payments' and final['results']['demo_by_year']['row_count'] == 2
+    assert view['answer'] == {'headline': 'Spending fell from $4.9 million to $728 thousand.', 'text': 'In 2023 there were 200 HCPs billing, and 148 in 2024.',
+                              'caveats': ['LABELS', 'TIES']}
+    assert final['skill'] == 'disclosed-ties' and final['results']['demo_by_year']['row_count'] == 2
     assert {p['id'] for p in final['map_data']['points']} == {'hcp:1000000001', 'hcp:1000000002', 'center:100001'}
     assert final['memory'] == {'focus': 'community 1 (Alpha orbit)'}
     # The interface was sent each piece when its tool ran, before the model wrote the answer: the map as soon
@@ -113,29 +113,29 @@ def test_a_full_turn_gives_a_view_built_from_handles_with_caveats_from_skill_and
 def test_a_model_that_only_runs_a_query_still_gets_a_map_panels_and_an_honest_text(monkeypatch, con, world):
     final, _, _ = run(monkeypatch, con, OPENING + [says(QUERY), says(call('final_answer', headline='', text='', caveats=[]))])
     view = final['view']
-    assert view['map'] == {'focus': {'kind': 'community', 'ids': ['1']}, 'show': 'focus_only', 'edges': 'payments', 'highlight': 'leaders'}
+    assert view['map'] == {'focus': {'kind': 'community', 'ids': ['1']}, 'show': 'focus_only', 'edges': 'coauthor', 'highlight': 'leaders'}
     assert [(p['type'], p['handle'], p['options']) for p in view['panels']] == [('line', 'demo_by_year', {'x': 'year', 'y': ['usd']})]
     assert view['answer']['headline'] == 'Demo by year: Alpha orbit (core members and attached HCPs)' and view['answer']['text'].startswith('The panels below show')
-    assert view['answer']['caveats'] == ['PAYMENTS']
+    assert view['answer']['caveats'] == ['TIES']
 
 
 def test_numbers_no_result_supports_never_reach_the_user(monkeypatch, con, world):
     final, _, _ = run(monkeypatch, con, OPENING + [says(QUERY), says(call(
-        'final_answer', headline='Payments reached $9.9 million.', text='In 2023 there were 200 HCPs paid. Another 1,250 HCPs were paid abroad.', caveats=[]))])
+        'final_answer', headline='Spending reached $9.9 million.', text='In 2023 there were 200 HCPs billing. Another 1,250 HCPs billed abroad.', caveats=[]))])
     answer = final['view']['answer']
-    assert answer['text'] == 'In 2023 there were 200 HCPs paid.' and '9.9' not in answer['headline']
-    assert final['trace'][-1] == {'step': 'assemble', 'dropped_sentences': ['Another 1,250 HCPs were paid abroad.']}
+    assert answer['text'] == 'In 2023 there were 200 HCPs billing.' and '9.9' not in answer['headline']
+    assert final['trace'][-1] == {'step': 'assemble', 'dropped_sentences': ['Another 1,250 HCPs billed abroad.']}
 
 
 def test_a_plain_text_reply_is_taken_as_the_answer(monkeypatch, con, world):
-    final, _, _ = run(monkeypatch, con, OPENING + [says(QUERY), says(content='**Payments fell in 2024.** There were 148 HCPs paid.\nCaveats: PAYMENTS')])
-    assert final['view']['answer']['headline'] == 'Payments fell in 2024.' and final['view']['answer']['text'] == 'There were 148 HCPs paid.'
+    final, _, _ = run(monkeypatch, con, OPENING + [says(QUERY), says(content='**Spending fell in 2024.** There were 148 HCPs billing.\nCaveats: TIES')])
+    assert final['view']['answer']['headline'] == 'Spending fell in 2024.' and final['view']['answer']['text'] == 'There were 148 HCPs billing.'
 
 
 def test_an_unreadable_tool_call_or_an_empty_reply_is_retried_not_fatal(monkeypatch, con, world):
     final, labels, _ = run(monkeypatch, con, [{'content': '', 'tool_calls': [], 'server_error': 'could not parse tool call'}, says()] + OPENING + [
-        says(QUERY), says(call('final_answer', headline='Two years of payments.', text='', caveats=[]))])
-    assert labels[-2:] == ['Reading demo by year', 'Writing the answer'] and final['view']['answer']['headline'] == 'Two years of payments.'
+        says(QUERY), says(call('final_answer', headline='Two years of spending.', text='', caveats=[]))])
+    assert labels[-2:] == ['Reading demo by year', 'Writing the answer'] and final['view']['answer']['headline'] == 'Two years of spending.'
     assert final['trace'][0]['server_error'] == 'could not parse tool call'
     assert final['heat'][:3] == [None, 0.4, None]  # the retry is written with more variety, then the usual setting returns
     broken = {'content': '', 'tool_calls': [], 'server_error': 'could not parse tool call'}
@@ -156,8 +156,8 @@ def test_a_query_called_as_if_it_were_a_tool_is_run(monkeypatch, con, world):
 
 def test_the_map_follows_the_queries_when_the_model_sets_none(monkeypatch, con, world):
     # A follow-up names nothing to look up: the map goes to what the query was run for, when its panel arrives.
-    final, _, _ = run(monkeypatch, con, [says(call('load_skill', name='industry-payments')), says(QUERY), says(call('final_answer', headline='Two years.', text=''))],
-                      question='And their payments?', memory={'focus': 'community 1 (Alpha orbit)'})
+    final, _, _ = run(monkeypatch, con, [says(call('load_skill', name='disclosed-ties')), says(QUERY), says(call('final_answer', headline='Two years.', text=''))],
+                      question='And their spending?', memory={'focus': 'community 1 (Alpha orbit)'})
     assert [e['type'] for e in final['drawn']] == ['map', 'panels'] and final['view']['map']['focus'] == {'kind': 'community', 'ids': ['1']}
     turn = loop.Turn(con)
     turn.skill = 'hcp-profile'
@@ -166,12 +166,12 @@ def test_the_map_follows_the_queries_when_the_model_sets_none(monkeypatch, con, 
     # What was queried wins over what was looked up; a referral query switches the links and gives the year.
     assert loop.default_map(turn) == {'focus': {'kind': 'hcp', 'ids': ['1000000001']}, 'show': 'focus_and_linked', 'edges': 'referral',
                                       'highlight': ['1000000001'], 'year': 2019}
-    # A profile skill that ran a payment query draws payment links; its own queries keep its own links.
+    # A profile skill that ran a topic query draws that topic's map (prescribing has no links); its own queries keep its own links.
     turn.skill, turn.entities = 'community-view', []
     turn.results = {'a': {'name': 'community_summary', 'params': {'community_id': 1}, 'caveats': []},
-                    'b': {'name': 'payments_by_year', 'params': {'scope': 'community', 'id': '1'}, 'caveats': ['PAYMENTS']}}
-    monkeypatch.setattr(queries, 'REGISTRY', {'payments_by_year': {'skills': ['industry-payments', 'hcp-profile']}, 'community_summary': {'skills': ['community-view']}})
-    assert loop.default_map(turn) == {'focus': {'kind': 'community', 'ids': ['1']}, 'show': 'focus_only', 'edges': 'payments', 'highlight': 'leaders'}
+                    'b': {'name': 'partd_by_drug_year', 'params': {'scope': 'community', 'id': '1'}, 'caveats': ['MEDICARE']}}
+    monkeypatch.setattr(queries, 'REGISTRY', {'partd_by_drug_year': {'skills': ['prescribing-claims']}, 'community_summary': {'skills': ['community-view']}})
+    assert loop.default_map(turn) == {'focus': {'kind': 'community', 'ids': ['1']}, 'show': 'focus_only', 'edges': 'none', 'highlight': 'leaders'}
     del turn.results['b']
     assert loop.default_map(turn)['edges'] == 'coauthor'
     turn.skill, turn.entities = 'center-profile', []
@@ -197,14 +197,14 @@ def test_queries_need_a_loaded_skill_and_must_belong_to_it(monkeypatch, con, wor
 
 def test_panels_tolerate_invented_handles_and_wrong_types_but_not_duplicates_or_floods(monkeypatch, con, world):
     turn = loop.Turn(con)
-    turn.load_skill('industry-payments')
+    turn.load_skill('disclosed-ties')
     assert 'Drawn on the canvas as a line panel' in turn.run_query('demo_by_year', {'scope': 'community', 'id': '1'})['note']
     turn.run_query('demo_summary', {'scope': 'community', 'id': '1'})
     # Each query drew its own standard panel, the fact box first although it was run second.
     assert turn.panels == [{'type': 'kpis', 'title': 'Demo summary', 'handle': 'demo_summary', 'options': {}},
                            {'type': 'line', 'title': 'Demo by year', 'handle': 'demo_by_year', 'options': {'x': 'year', 'y': ['usd']}}]
     assert 'already ran this' in turn.run_query('demo_by_year', {'scope': 'community', 'id': '1'})['note'] and len(turn.results) == 2 and len(turn.panels) == 2
-    assert 'Unknown handle' in turn.add_panel('bar', 'Nothing', 'payments_table')['error'] and 'type must be one of' in turn.add_panel('pie', 'Pie', 'demo_summary')['error']
+    assert 'Unknown handle' in turn.add_panel('bar', 'Nothing', 'missing_table')['error'] and 'type must be one of' in turn.add_panel('pie', 'Pie', 'demo_summary')['error']
     # The model's own panel for a result replaces the standard one where it stands.
     assert turn.add_panel('kpis', 'Facts', 'demo_summary_11')['ok'] and turn.panels[0] == {'type': 'kpis', 'title': 'Facts', 'handle': 'demo_summary', 'options': {}}
     assert turn.add_panel('kpis', 'Years', 'demo_by_year')['ok'] and turn.panels[1]['type'] == 'line' and turn.panels[1]['title'] == 'Years'  # a fact box shows one row
@@ -218,7 +218,7 @@ def test_panels_tolerate_invented_handles_and_wrong_types_but_not_duplicates_or_
 
 def test_a_one_product_time_chart_carries_that_products_approval_dates(monkeypatch, con, world):
     turn = loop.Turn(con)
-    turn.load_skill('industry-payments')
+    turn.load_skill('disclosed-ties')
     turn.run_query('demo_by_year', {'scope': 'community', 'id': '1', 'brand': 'Yescarta'})
     turn.add_panel('line', 'Yescarta dollars', 'demo_by_year')
     turn.add_panel('table', 'Rows', 'demo_by_year', {'markers': ['Not a product']})
@@ -237,26 +237,26 @@ def test_equally_good_name_matches_end_the_turn_with_a_question(monkeypatch, con
 
 
 def test_a_model_that_never_finishes_is_stopped_and_the_follow_up_context_is_passed(monkeypatch, con, world):
-    final, labels, seen = run(monkeypatch, con, [], question='And their payments?', memory={'focus': 'community 1 (Alpha orbit)'})
+    final, labels, seen = run(monkeypatch, con, [], question='And their spending?', memory={'focus': 'community 1 (Alpha orbit)'})
     assert labels == [] and final['view']['answer']['headline'] == 'That is not in the database.' and final['memory'] == {'focus': 'community 1 (Alpha orbit)'}
     assert 'the user was looking at: community 1 (Alpha orbit)' in seen[1]['content'] and 'If the question names a person, a center' in seen[1]['content']
     assert sum(m['role'] == 'assistant' for m in seen) <= loop.MAX_STEPS
 
 
 def test_a_plain_reply_keeps_its_list_loses_its_caveat_line_and_names_the_codes():
-    final, codes = loop.split_plain('## I can show three things.\n\n- Payments by year\n- **Leaders** of a community\n\nCaveats: PAYMENTS, LABELS.')
-    assert final == {'headline': 'I can show three things.', 'text': '- Payments by year\n- Leaders of a community'} and codes == ['PAYMENTS', 'LABELS']
+    final, codes = loop.split_plain('## I can show three things.\n\n- Spending by year\n- **Leaders** of a community\n\nCaveats: TIES, LABELS.')
+    assert final == {'headline': 'I can show three things.', 'text': '- Spending by year\n- Leaders of a community'} and codes == ['TIES', 'LABELS']
     final, codes = loop.split_plain('Stays rose from 24 to 53. The chart marks approvals. Caveats: MEDICARE, NOT_PRODUCT_SPECIFIC')
     assert final == {'headline': 'Stays rose from 24 to 53.', 'text': 'The chart marks approvals.'} and codes == ['MEDICARE', 'NOT_PRODUCT_SPECIFIC']
     long = 'A first sentence that runs on ' + 'and on ' * 25 + 'to the end. Then a second one.'
     final, _ = loop.split_plain(long)
     assert final['headline'] == '' and final['text'].startswith('A first sentence') and final['text'].endswith('Then a second one.')
-    assert loop.split_plain('Caveats: PAYMENTS') == ({'headline': '', 'text': ''}, ['PAYMENTS'])
+    assert loop.split_plain('Caveats: TIES') == ({'headline': '', 'text': ''}, ['TIES'])
     initial, _ = loop.split_plain('He works at H. Lee Moffitt Cancer Center with Dr. Jain. He leads the orbit.')
     assert initial == {'headline': 'He works at H. Lee Moffitt Cancer Center with Dr. Jain.', 'text': 'He leads the orbit.'}  # an initial is not a sentence end
     assert loop.answer_so_far('He works at H. Lee', []) is None and loop.answer_so_far('Sattva S. Neelapu leads. He', [])['headline'] == 'Sattva S. Neelapu leads.'
-    labelled, _ = loop.split_plain('Headline: Payments total $208,859.\nText: The highest year was 2025.')
-    assert labelled == {'headline': 'Payments total $208,859.', 'text': 'The highest year was 2025.'}
+    labelled, _ = loop.split_plain('Headline: Spending total $208,859.\nText: The highest year was 2025.')
+    assert labelled == {'headline': 'Spending total $208,859.', 'text': 'The highest year was 2025.'}
 
 
 def test_text_is_cut_at_a_sentence_or_line_end():
@@ -292,7 +292,7 @@ def test_the_model_reads_both_ends_of_a_long_series_and_dollar_totals_it_need_no
 
 def test_one_call_runs_several_queries_that_share_their_parameters(monkeypatch, con, world):
     turn = loop.Turn(con)
-    turn.load_skill('industry-payments')
+    turn.load_skill('disclosed-ties')
     shared = {'scope': 'community', 'id': '1', 'brand': 'Yescarta'}
     out = turn.run_query(names=['demo_summary', 'demo_by_year', 'no_such_query'], params=shared)
     assert [r.get('handle') or r['error'] for r in out['results']] == ['demo_summary', 'demo_by_year', 'There is no query named no_such_query.']
@@ -311,11 +311,11 @@ def test_one_call_runs_several_queries_that_share_their_parameters(monkeypatch, 
 
 
 def test_the_map_moves_when_the_entity_is_known_unless_the_name_is_ambiguous(monkeypatch, con, world):
-    final, _, _ = run(monkeypatch, con, [says(call('find_entity', text='Alpha', kind='community'), call('load_skill', name='industry-payments'),
+    final, _, _ = run(monkeypatch, con, [says(call('find_entity', text='Alpha', kind='community'), call('load_skill', name='disclosed-ties'),
                                               call('find_entity', text='Alpha', kind='community')), says(QUERY), says(call('final_answer', headline='Two years.', text=''))])
     maps = [e for e in final['drawn'] if e['type'] == 'map']
     assert len(maps) == 1 and maps[0]['early'] and final['view']['map'] == maps[0]['map_data']['spec']  # the model set no map: the early one stands
-    assert final['view']['map'] == {'focus': {'kind': 'community', 'ids': ['1']}, 'show': 'focus_only', 'edges': 'payments', 'highlight': 'leaders'}
+    assert final['view']['map'] == {'focus': {'kind': 'community', 'ids': ['1']}, 'show': 'focus_only', 'edges': 'coauthor', 'highlight': 'leaders'}
     turn = loop.Turn(con)
     turn.skill, turn.entities = 'referral-flow', [{'kind': 'center', 'id': '100001', 'name': 'Alpha Cancer Center'}]
     assert loop.default_map(turn) == {'focus': {'kind': 'center', 'ids': ['100001']}, 'show': 'focus_and_linked', 'edges': 'referral',
@@ -338,18 +338,18 @@ def test_a_refusal_leaves_the_map_alone_and_a_wrong_focus_kind_is_an_error_not_a
 
 
 def test_a_tool_that_fails_tells_the_model_and_does_not_end_the_turn(monkeypatch, con, world):
-    final, labels, seen = run(monkeypatch, con, [says(call('load_skill', name='industry-payments'), call('find_entity', text='affiliates', kind='division_group')),
+    final, labels, seen = run(monkeypatch, con, [says(call('load_skill', name='disclosed-ties'), call('find_entity', text='affiliates', kind='division_group')),
                                                  says(call('find_entity', text='Alpha', kind='community')),
-                                                 says(QUERY), says(call('final_answer', headline='Two years of payments.', text=''))])
+                                                 says(QUERY), says(call('final_answer', headline='Two years of spending.', text=''))])
     errors = [t['error'] for t in final['trace'] if t.get('error')]
     assert len(errors) == 1 and 'kind must be one of' in errors[0] and 'division_group' in errors[0]
     monkeypatch.setattr(loop.search, 'find_entity', lambda *a, **k: 1 / 0)
-    final, _, _ = run(monkeypatch, con, OPENING + [says(QUERY), says(call('final_answer', headline='Two years of payments.', text=''))])
+    final, _, _ = run(monkeypatch, con, OPENING + [says(QUERY), says(call('final_answer', headline='Two years of spending.', text=''))])
     assert [t['error'] for t in final['trace'] if t.get('error')] == ['find_entity could not run: division by zero'] and len(final['view']['panels']) == 1
 
 
 def test_the_answer_reaches_the_page_sentence_by_sentence_and_only_what_the_number_check_accepts(monkeypatch, con, world):
-    pieces = ['Payments fell ', 'from $4.9 million to $728 thousand.\n', 'In 2023 there were 200 HCPs paid. ', 'It was 9,999 the year ', 'before. And 148 in 2024.']
+    pieces = ['Spending fell ', 'from $4.9 million to $728 thousand.\n', 'In 2023 there were 200 HCPs billing. ', 'It was 9,999 the year ', 'before. And 148 in 2024.']
     script = OPENING + [says(QUERY)]
 
     def chat_events(messages, tools, model=None, temperature=None):
@@ -357,14 +357,14 @@ def test_the_answer_reaches_the_page_sentence_by_sentence_and_only_what_the_numb
             return loop.as_events(script.pop(0))
         return iter([('text', piece) for piece in pieces] + [('reply', {'content': ''.join(pieces), 'tool_calls': []})])
     monkeypatch.setattr(loop, 'chat_events', chat_events)
-    events = list(loop.events('Payments to the Alpha orbit by year.', con=con))
+    events = list(loop.events('Spending by the Alpha orbit by year.', con=con))
     answers = [{k: e[k] for k in ('headline', 'text')} for e in events if e['type'] == 'answer']
     # The headline when its line is complete; the next sentence once the one after it has begun; the sentence
     # with a number no result supports never; the last sentence with the final answer.
-    assert answers == [{'headline': 'Payments fell from $4.9 million to $728 thousand.', 'text': ''},
-                       {'headline': 'Payments fell from $4.9 million to $728 thousand.', 'text': 'In 2023 there were 200 HCPs paid.'}]
+    assert answers == [{'headline': 'Spending fell from $4.9 million to $728 thousand.', 'text': ''},
+                       {'headline': 'Spending fell from $4.9 million to $728 thousand.', 'text': 'In 2023 there were 200 HCPs billing.'}]
     final = events[-1]
-    assert final['view']['answer']['text'] == 'In 2023 there were 200 HCPs paid. And 148 in 2024.' and final['view']['answer']['headline'] == answers[0]['headline']
+    assert final['view']['answer']['text'] == 'In 2023 there were 200 HCPs billing. And 148 in 2024.' and final['view']['answer']['headline'] == answers[0]['headline']
     assert final['trace'][-1]['dropped_sentences'] == ['It was 9,999 the year before.'] and not any('9,999' in str(e) for e in events if e['type'] == 'answer')
     assert [e['label'] for e in events if e['type'] == 'step'][-1] == 'Writing the answer'
     assert [e['type'] for e in events].index('answer') > [e['type'] for e in events].index('panels')  # the panel was on screen first
@@ -372,26 +372,26 @@ def test_the_answer_reaches_the_page_sentence_by_sentence_and_only_what_the_numb
 
 def test_what_may_be_shown_of_an_answer_still_being_written(monkeypatch, con, world):
     turn = loop.Turn(con)
-    turn.load_skill('industry-payments')
+    turn.load_skill('disclosed-ties')
     turn.run_query(names=['demo_by_year'], params={'scope': 'community', 'id': '1'})
     results = list(turn.results.values())
-    assert loop.answer_so_far('Payments fell to $728 thousand', results) is None  # no sentence is complete yet
-    assert loop.answer_so_far('Payments fell to $728 thousand. In', results) == {'headline': 'Payments fell to $728 thousand.', 'text': ''}
+    assert loop.answer_so_far('Spending fell to $728 thousand', results) is None  # no sentence is complete yet
+    assert loop.answer_so_far('Spending fell to $728 thousand. In', results) == {'headline': 'Spending fell to $728 thousand.', 'text': ''}
     # A headline with a number no result supports is held back, while a checked sentence after it is shown.
-    assert loop.answer_so_far('Headline: Payments were $90 million.\nThere were 148 HCPs paid in 2024. More', results) == {
-        'headline': '', 'text': 'There were 148 HCPs paid in 2024.'}
-    assert loop.answer_so_far('Payments were $90 million. Then', results) is None  # nothing that may be shown
+    assert loop.answer_so_far('Headline: Spending were $90 million.\nThere were 148 HCPs billing in 2024. More', results) == {
+        'headline': '', 'text': 'There were 148 HCPs billing in 2024.'}
+    assert loop.answer_so_far('Spending were $90 million. Then', results) is None  # nothing that may be shown
     # Text written before any query has run is not an answer in progress: a refusal arrives whole.
     refusal, labels, _ = run(monkeypatch, con, [says(call('load_skill', name='scope-and-help')), says(content='Commercial claims are not held. Medicare claims are.')])
     assert refusal['drawn'] == [] and labels == ['Choosing how to answer'] and refusal['view']['answer']['headline'] == 'Commercial claims are not held.'
 
 
 def test_words_alone_are_not_an_answer_until_a_query_has_run_or_the_model_has_been_pushed_once(monkeypatch, con, world):
-    early = says(content='Payments to the Alpha orbit were high. They rose every year.')
+    early = says(content='Spending by the Alpha orbit were high. They rose every year.')
     # A skill is loaded and the community found, but no query has run: the model is told once, then runs it.
-    final, labels, seen = run(monkeypatch, con, OPENING + [early, says(QUERY), says(content='Payments fell.\nThere were 148 HCPs paid in 2024.')])
+    final, labels, seen = run(monkeypatch, con, OPENING + [early, says(QUERY), says(content='Spending fell.\nThere were 148 HCPs billing in 2024.')])
     assert [t['pushed'] for t in final['trace'] if 'pushed' in t] == ['run a query'] and 'You have not run a query' in seen[7]['content']
-    assert final['view']['answer']['headline'] == 'Payments fell.' and len(final['view']['panels']) == 1
+    assert final['view']['answer']['headline'] == 'Spending fell.' and len(final['view']['panels']) == 1
     # No skill at all: told once to load one. The same words a second time are taken as the answer (a refusal).
     final, labels, seen = run(monkeypatch, con, [says(content='The weather is not in the database.')] * 2)
     assert [t['pushed'] for t in final['trace'] if 'pushed' in t] == ['load a skill'] and 'You have not loaded a skill' in seen[3]['content']
@@ -428,14 +428,14 @@ def test_an_answer_from_the_prompts_product_table_may_state_its_dates_but_nothin
     assert final['view']['answer'] == {'headline': 'Yescarta is a CD19 product.', 'text': 'Yescarta was first approved on 18 October 2017.', 'caveats': []}
     assert final['trace'][-1]['dropped_sentences'] == ['It has 4,321 treated patients.'] and final['skill'] is None
     # Once a query has run, its rows are the only backing: a day of the month from the product table no longer passes.
-    final, _, _ = run(monkeypatch, con, OPENING + [says(QUERY), says(call('final_answer', headline='Two years of payments.', text='Yescarta was approved on 18 October 2017.'))])
+    final, _, _ = run(monkeypatch, con, OPENING + [says(QUERY), says(call('final_answer', headline='Two years of spending.', text='Yescarta was approved on 18 October 2017.'))])
     assert final['trace'][-1]['dropped_sentences'] == ['Yescarta was approved on 18 October 2017.']
 
 
 def test_tool_calls_run_as_the_model_writes_them_and_a_failed_call_keeps_what_already_ran(monkeypatch, con, world):
-    turn_replies = [says(call('load_skill', name='industry-payments'), call('find_entity', text='Alpha', kind='community')),
+    turn_replies = [says(call('load_skill', name='disclosed-ties'), call('find_entity', text='Alpha', kind='community')),
                     {**says(QUERY), 'server_error': 'the stream broke'},
-                    says(call('final_answer', headline='Two years of payments.', text=''))]
+                    says(call('final_answer', headline='Two years of spending.', text=''))]
     final, labels, seen = run(monkeypatch, con, turn_replies)
     assert labels == ['Choosing how to answer', 'Looking up Alpha', 'Reading demo by year', 'Writing the answer']
     assert [m['role'] for m in seen] == ['system', 'user', 'assistant', 'tool', 'tool', 'assistant', 'tool', 'user']  # the query's result stayed in the conversation
@@ -450,14 +450,14 @@ def test_the_map_tool_reads_a_highlight_list_written_as_text_and_a_broken_map_do
     assert turn.map['highlight'] == ['1000000001'] and turn.map['year'] == 2026
     assert [loop.clean_highlight(v) for v in ('leaders', 'main_centers', None, 'everyone', [], [1000000001], '[1000000001, oops')] == [
         'leaders', 'main_centers', 'none', 'none', 'none', ['1000000001'], ['1000000001', 'oops']]
-    final, _, _ = run(monkeypatch, con, OPENING + [says(QUERY), says(call('final_answer', headline='Two years of payments.', text='', caveats=[]))])
+    final, _, _ = run(monkeypatch, con, OPENING + [says(QUERY), says(call('final_answer', headline='Two years of spending.', text='', caveats=[]))])
     turn = loop.Turn(con)
-    turn.load_skill('industry-payments')
+    turn.load_skill('disclosed-ties')
     turn.run_query('demo_by_year', {'scope': 'community', 'id': '1'})
-    turn.map = {'focus': {'kind': 'community', 'ids': ['1']}, 'show': 'focus_only', 'edges': 'payments', 'highlight': 'everything'}
-    turn.final = {'headline': 'Two years of payments.', 'text': ''}
+    turn.map = {'focus': {'kind': 'community', 'ids': ['1']}, 'show': 'focus_only', 'edges': 'coauthor', 'highlight': 'everything'}
+    turn.final = {'headline': 'Two years of spending.', 'text': ''}
     view = loop.assemble(turn)
-    assert view['map']['unchanged'] is True and view['answer']['headline'] == 'Two years of payments.' and len(view['panels']) == 1
+    assert view['map']['unchanged'] is True and view['answer']['headline'] == 'Two years of spending.' and len(view['panels']) == 1
     assert turn.trace[-1]['repaired'][0]['part'] == 'map'
 
 
@@ -556,7 +556,7 @@ def test_a_refusal_by_the_model_server_is_tried_once_more_then_ends_the_turn_wit
     assert 'ran out of free memory' in final['view']['answer']['text']
     assert sum(1 for t in final['trace'] if t.get('refused')) == 2  # tried once more after a pause, then stopped
     # One refusal is followed by a second try, and the turn then goes on as usual.
-    final, labels, _ = run(monkeypatch, con, [refused] + OPENING + [says(QUERY), says(content='Payments to the Alpha orbit rose.')])
+    final, labels, _ = run(monkeypatch, con, [refused] + OPENING + [says(QUERY), says(content='Spending by the Alpha orbit rose.')])
     assert final['results'] and final['view']['answer']['headline'] != 'The model server could not take this question.'
 
 
@@ -665,6 +665,17 @@ def test_an_unknown_engine_is_refused_and_the_default_is_mtplx_with_ollama_one_f
     ('Which stocks should I buy?', 'investment_advice'),
     ('Czy warto inwestować w akcje Tesli?', 'investment_advice'),
     ('Proszę o poradę inwestycyjną.', 'investment_advice'),
+    ('Which companies pay the Alpha orbit the most?', 'industry_payments'),
+    ('Payments naming Yescarta to the Alpha orbit by year.', 'industry_payments'),
+    ('Break down payments by product for the Alpha network.', 'industry_payments'),
+    ('Month by month payments to the Alpha orbit.', 'industry_payments'),
+    ('Who are the top paid HCPs in the Alpha orbit for speaking and consulting?', 'industry_payments'),
+    ('Which research studies were funded for investigators at Alpha Cancer Center?', 'industry_payments'),
+    ('Transfers of value naming Breyanzi to Ada Stone.', 'industry_payments'),
+    ('Do any physicians in the Alpha orbit hold ownership interests in CAR-T manufacturers?', 'industry_payments'),
+    ('What about their industry payments by year?', 'industry_payments'),
+    ('Show the Open Payments records of Ada Stone, including Medicare.', 'industry_payments'),
+    ('Honoraria and speaker fees for the Alpha orbit.', 'industry_payments'),
 ])
 def test_guardrails_refuse_disallowed_requests_without_calling_the_model(question, category, monkeypatch):
     def unexpected_model_call(*args, **kwargs):
@@ -682,6 +693,23 @@ def test_guardrails_refuse_disallowed_requests_without_calling_the_model(questio
 @pytest.mark.parametrize('question', [
     'Explain how investment diversification works.',
     'What happened during the Hiroshima bombing?',
+    "Medicare Part B payment to the Alpha orbit's HCPs by year, drugs versus everything else.",   # claims, not industry payments
+    "Medicaid paid amounts for the Alpha community's HCPs.",
+    'How much did Medicare spend on Yescarta nationally?',
+    'How many Medicare fee-for-service patients does Alpha Cancer Center share with its referrers?',
+    'What industry ties has Ada Stone disclosed?',
+    'Who are the top prescribers of ibrutinib in the Alpha orbit?',
+    'Show me the Alpha orbit and who leads it.',
+    'When was Breyanzi approved, and for what?',
 ])
 def test_guardrails_allow_educational_questions(question):
     assert loop._guardrail_refusal(question) is None
+
+
+def test_a_payment_question_is_answered_with_not_in_the_database_and_changes_nothing(monkeypatch):
+    monkeypatch.setattr(loop, 'chat_events', lambda *args, **kwargs: pytest.fail('A payment question must not reach the model.'))
+    final = list(loop.events('Which companies pay the Alpha orbit the most?', memory={'focus': 'community 1 (Alpha orbit)'}))[-1]
+    answer = final['view']['answer']
+    assert 'not in the database' in answer['headline'] and 'Medicare or Medicaid' in answer['text']
+    assert final['view']['panels'] == [] and final['view']['map']['unchanged'] is True and final['results'] == {}
+    assert final['memory'] == {'focus': 'community 1 (Alpha orbit)'}   # the next question is still about what was on screen

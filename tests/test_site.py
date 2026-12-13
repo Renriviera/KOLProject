@@ -33,13 +33,16 @@ def test_bundle_is_consistent(quick_run):
     assert {c['community'] for c in bundle['communities']} == communities
     assert all(set(c['bbox']) == {'x0', 'x1', 'y0', 'y1', 'cx', 'cy'} for c in bundle['communities'])
     assert all(c['tier'] in bundle['meta']['tier_order'] for c in bundle['communities'])
-    assert set(bundle['labels']['roc_curves']) == {'guideline_panel', 'cart_industry_advisor'}
+    assert set(bundle['labels']['roc_curves']) == {'guideline_panel'}
     assert all(abs(sum(row['shares']) - 1) < 1e-2 for row in bundle['stability']['membership_shares'])
     assert len(bundle['temporal']['hcps']) == 500
-    assert {s['name'] for s in bundle['sources']['sources']} >= {'Europe PMC / PubMed MED', 'CMS Open Payments'}
-    # No dollar amounts leave the run directory.
-    feature_names = text.lower().replace('log_consulting_usd', '').replace('log_cart_product_usd', '')
-    assert 'usd' not in feature_names
+    names = {s['name'] for s in bundle['sources']['sources']}
+    assert 'Europe PMC / PubMed MED' in names and not [n for n in names if 'payments' in n.lower()]
+    # Open Payments data was removed on 2026-12-13: nothing derived from it may reach the site.
+    lowered = text.lower()
+    for word in ('usd', 'open payments', 'openpayments', 'manufacturer', 'consulting', 'industry', 'advisor'):
+        assert word not in lowered, word
+    assert all(abs(sum(w.values()) - 1) < 1e-9 for w in bundle['meta']['composites'].values())
 
 
 def test_cli_writes_file(quick_run, tmp_path):

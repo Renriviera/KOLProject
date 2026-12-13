@@ -22,9 +22,6 @@ def main(cfg: DictConfig):
         raise ValueError('NPI and holdout eligibility are fixed for this release.')
     if int(cfg.ranking.recent_start_year) != 2023:
         raise ValueError('Recent-publication features use the frozen 2023–2025 window.')
-    if (int(cfg.payments.program_year) != 2024 or str(cfg.payments.dataset_id) != 'e6b17c6a-2534-4207-a4a1-6746a14911ff'
-            or str(cfg.payments.release_date) != '2026-06-30'):
-        raise ValueError('Payment source is fixed for this release; use a new version to change it.')
     stage = str(cfg.stage)
     weights = {'pagerank': float(cfg.ranking.pagerank_weight),
                'mean_citation_year_percentile': float(cfg.ranking.citation_percentile_weight),
@@ -45,9 +42,6 @@ def main(cfg: DictConfig):
         from .build import select_people
         rescreen()
         select_people(int(cfg.target_hcps), float(cfg.deduplication.fuzzy_name_threshold), float(cfg.deduplication.same_surname_first_threshold))
-    if stage in ['payments', 'all']:
-        from .payments import collect_payments
-        collect_payments(workers=int(cfg.workers))
     if stage in ['build', 'rebuild', 'all']:
         from .build import build_dataset
         build_dataset(int(cfg.target_hcps), weights)
@@ -63,7 +57,7 @@ def main(cfg: DictConfig):
     if stage in ['manifests', 'rebuild', 'all']:
         from .manifest import make_manifests
         make_manifests()
-    if stage not in ['extend', 'screen', 'select', 'payments', 'build', 'edav', 'rank', 'validate', 'manifests', 'rebuild', 'all']:
+    if stage not in ['extend', 'screen', 'select', 'build', 'edav', 'rank', 'validate', 'manifests', 'rebuild', 'all']:
         raise ValueError('Unknown stage: ' + stage)
 
 if __name__ == '__main__':

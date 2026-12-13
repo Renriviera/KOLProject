@@ -1,5 +1,5 @@
 {
-  "built_at_utc": "2026-11-19T14:18:28Z",
+  "built_at_utc": "2026-12-13T20:59:49Z",
   "collection_snapshot_date": "2026-11-19",
   "origin": "Inputs were collected by an ad hoc multi-agent search on 2026-11-19 and frozen under Data/raw/2026-11-19/; request times were not captured for every input.",
   "universe": {
@@ -22,7 +22,7 @@
       "key": [
         "site_key"
       ],
-      "columns": 51
+      "columns": 48
     },
     "cart_center_340b_status": {
       "rows": 173,
@@ -40,55 +40,18 @@
       "columns": 9
     },
     "npi_cart_treater_evidence": {
-      "rows": 2366,
+      "rows": 1776,
       "key": [
         "npi"
       ],
-      "columns": 52
+      "columns": 39
     },
     "division_relabel_candidates": {
-      "rows": 147,
-      "key": [
-        "npi"
-      ],
-      "columns": 17
-    },
-    "universe_cart_general_payments_2019_2025": {
-      "rows": 39655,
-      "key": [
-        "record_id"
-      ],
-      "columns": 31
-    },
-    "hcp_universe_general_payment_features": {
-      "rows": 17510,
-      "key": [
-        "npi"
-      ],
-      "columns": 69
-    },
-    "hcp_universe_research_payment_features": {
-      "rows": 17510,
+      "rows": 137,
       "key": [
         "npi"
       ],
       "columns": 16
-    },
-    "cart_industry_payments_by_division_2019_2025": {
-      "rows": 96,
-      "key": [
-        "rule",
-        "division_group",
-        "nature_class"
-      ],
-      "columns": 18
-    },
-    "cart_center_teaching_hospital_payments_2019_2025": {
-      "rows": 173,
-      "key": [
-        "ccn"
-      ],
-      "columns": 30
     },
     "hcp_medicare_partb_payments_by_year": {
       "rows": 105060,
@@ -177,8 +140,7 @@
       "kite_centers",
       "kite_match_status",
       "n_evidence_types",
-      "n_evidence_types_excl_services",
-      "n_evidence_types_excl_services_strict_links",
+      "n_evidence_types_strict_links",
       "evidence_score",
       "name_link_weak_sources",
       "npi_link_confidence",
@@ -194,7 +156,7 @@
   "modules": {
     "center_panel": {
       "module": "center_panel",
-      "built_at_utc": "2026-11-19T14:18:05Z",
+      "built_at_utc": "2026-12-13T20:59:48Z",
       "tables": [
         {
           "table": "cart_site_volume_panel",
@@ -202,7 +164,7 @@
           "key": [
             "site_key"
           ],
-          "columns": 51,
+          "columns": 48,
           "restricted_columns": [
             "on_kite_atc_list",
             "on_bms_center_list",
@@ -294,15 +256,6 @@
           "terms_class": "b: mandated public files, no licence; derived counts only"
         },
         {
-          "name": "Open Payments research payments to teaching hospitals",
-          "publisher": "Centers for Medicare & Medicaid Services",
-          "url": "https://openpaymentsdata.cms.gov",
-          "release_or_version": "program years 2019 to 2025, publication 2026-06-30",
-          "retrieved": "2026-11-12",
-          "how_obtained": "per-hospital table derived by the search from the bulk archives; only the derived table is read here",
-          "terms_class": "a: federal public domain, attribution appreciated"
-        },
-        {
           "name": "CAR T-cell Center Directory",
           "publisher": "BMT InfoNet",
           "url": "https://bmtinfonet.org/car-t-cell-therapy-center-directory-search",
@@ -387,11 +340,6 @@
           "in_state_no_ccn": 1
         },
         "price_files_parsed": 7,
-        "open_payments_research_status": {
-          "published_records": 197,
-          "no_published_records": 21,
-          "no_ccn": 22
-        },
         "has_public_all_payer_count_sites": 34,
         "has_public_all_payer_count_center_set": 31,
         "rows_with_related_site": 21,
@@ -473,20 +421,10 @@
         "pt_remit_medicaid_masked_rows": {
           "sites": 7,
           "sum": 17
-        },
-        "open_payments_cart_product_research_usd_2019_2025": {
-          "sites": 197,
-          "sites_above_zero": 66,
-          "sum_usd": "95383961.76"
-        },
-        "open_payments_cart_product_or_text_research_usd_2019_2025": {
-          "sites": 197,
-          "sites_above_zero": 95,
-          "sum_usd": "249519073.35"
         }
       },
       "limitations": [
-        "No column is lymphoma-specific: MS-DRG 018 and APR-DRG 011 include myeloma and leukemia CAR-T and other cell therapies, BMT InfoNet counts cover all indications, and Open Payments amounts include myeloma products.",
+        "No column is lymphoma-specific: MS-DRG 018 and APR-DRG 011 include myeloma and leukemia CAR-T and other cell therapies, and BMT InfoNet counts cover all indications.",
         "Columns come from different sources, years and definitions and overlap; do not add them across sources.",
         "Medicare columns are fee-for-service inpatient stays only: no Medicare Advantage, no outpatient infusions, nothing below 11, and nothing for hospitals absent from the file. Only the 2024 blanks are split by reason.",
         "State columns are inpatient stays by licensed facility mapped to a CCN by hand. California lists a hospital only when MS-DRG 018 is in one of its top-25 tables. The New York Medicare payer group includes Medicare Advantage. New York cells below 11 are published as the public record-level file gives them.",
@@ -527,7 +465,6 @@
       ],
       "tracked_table_unchanged_without_manufacturer_records": true,
       "inputs_read_as_derived_tables_only": [
-        "local-industry-payments-by-division/teaching_hospital_research_payments_x_centers.csv",
         "state-discharge-apcd/ca_hcai_top25_msdrg_by_hospital_drg018.txt",
         "price-transparency/allowed_amount_counts_all_hospitals.csv",
         "price-transparency/verify/mgh_cart_rows_verify.txt",
@@ -546,14 +483,13 @@
         "2 hospital names repaired (an apostrophe stored as an inverted question mark for 363302, a pipe for 190064).",
         "site_type values are single tokens without slashes or parentheses.",
         "medicare_file_status_2024 added from a pull of the whole 2024 file, so a blank is no longer ambiguous between suppression and absence from the file.",
-        "Status columns added for the New York, California, price-file and Open Payments blanks.",
+        "Status columns added for the New York, California and price-file blanks.",
         "Sibling pointers added (related_center_ccn, related_site_key, related_site_relation, related_site_note) for the eight misattached set CCNs, the two split programs and their counterparts.",
         "The suspected double count of one Novant Health program on two directory pages is flagged on both rows (bmtinfonet_duplicate_suspect_site_key).",
         "bmtinfonet_programs_reporting_2024 added so a partial directory sum can be told from a complete one.",
         "Price-file columns renamed as remittance counts; masked-row columns are 0, not blank, at a parsed hospital with no such row; the two columns empty on every row and the one-value note column are dropped.",
         "The New York other-payer column is counted from the records instead of by subtraction.",
-        "Columns dropped as the specification asks: fact_iec_in_set (redundant), list_names (cut at 400 characters), and the 340B columns (wrong on 18 rows; published corrected in cart_center_340b_status).",
-        "Open Payments dollars are written to cents."
+        "Columns dropped as the specification asks: fact_iec_in_set (redundant), list_names (cut at 400 characters), and the 340B columns (wrong on 18 rows; published corrected in cart_center_340b_status)."
       ],
       "defects_open": [
         "Eight center-set CCNs are attached to the wrong or a partial sibling site (340166, 490101, 390114, 380004, 490007, 390050, 340014, 440161). They are flagged through the related_site columns; the set and the division labels are not changed here.",
@@ -974,22 +910,21 @@
     },
     "treater_roster": {
       "module": "treater_roster",
-      "built_at_utc": "2026-11-19T14:18:07Z",
+      "built_at_utc": "2026-12-13T20:59:48Z",
       "tables": [
         {
           "table": "npi_cart_treater_evidence",
-          "rows": 2366,
+          "rows": 1776,
           "key": [
             "npi"
           ],
-          "columns": 52,
+          "columns": 39,
           "restricted_columns": [
             "ev_kite_team",
             "kite_centers",
             "kite_match_status",
             "n_evidence_types",
-            "n_evidence_types_excl_services",
-            "n_evidence_types_excl_services_strict_links",
+            "n_evidence_types_strict_links",
             "evidence_score",
             "name_link_weak_sources",
             "npi_link_confidence",
@@ -1002,11 +937,11 @@
         },
         {
           "table": "division_relabel_candidates",
-          "rows": 147,
+          "rows": 137,
           "key": [
             "npi"
           ],
-          "columns": 17,
+          "columns": 16,
           "restricted_columns": []
         }
       ],
@@ -1039,15 +974,6 @@
           "terms_class": "a: open with attribution, processing date and statement of modifications"
         },
         {
-          "name": "CMS Open Payments Research and General detail files, program years 2019-2025",
-          "publisher": "Centers for Medicare & Medicaid Services",
-          "url": "https://openpaymentsdata.cms.gov",
-          "release_or_version": "2026-06-30 publication",
-          "retrieved": "2026-11-11",
-          "how_obtained": "Bulk archives already collected by the repository, scanned during the search; loaded here from the scan extracts",
-          "terms_class": "a: US Government work"
-        },
-        {
           "name": "Medicare Physician & Other Practitioners by Provider and Service (code 0540T rows) and by Provider (cell-therapy provider type)",
           "publisher": "Centers for Medicare & Medicaid Services",
           "url": "https://data.cms.gov/provider-summary-by-type-of-service/medicare-physician-other-practitioners",
@@ -1076,120 +1002,84 @@
         }
       ],
       "headline": {
-        "rows": 2366,
-        "in_universe": 1846,
-        "outside_universe": 520,
+        "rows": 1776,
+        "in_universe": 1444,
+        "outside_universe": 332,
         "by_division": {
-          "affiliate_A": 761,
-          "affiliate_B": 152,
-          "affiliate_C": 5,
-          "center_affiliate_unlinked": 264,
-          "core": 381,
-          "hemonc_other": 91,
-          "outside_universe": 520,
-          "referring_proxy": 192
+          "affiliate_A": 643,
+          "affiliate_B": 112,
+          "affiliate_C": 3,
+          "center_affiliate_unlinked": 227,
+          "core": 322,
+          "hemonc_other": 75,
+          "outside_universe": 332,
+          "referring_proxy": 62
         },
         "npis_by_flag": {
           "ev_bmt_roster": 1562,
           "ev_fact_director": 180,
           "ev_ctgov_investigator": 316,
-          "ev_op_cart_research_pi": 493,
-          "ev_op_cart_services": 850,
           "ev_medicare_cell_therapy": 215
         },
         "npis_with_only_this_flag": {
-          "ev_bmt_roster": 900,
-          "ev_fact_director": 8,
-          "ev_ctgov_investigator": 62,
-          "ev_op_cart_research_pi": 120,
-          "ev_op_cart_services": 433,
-          "ev_medicare_cell_therapy": 73
+          "ev_bmt_roster": 1154,
+          "ev_fact_director": 9,
+          "ev_ctgov_investigator": 107,
+          "ev_medicare_cell_therapy": 90
         },
         "evidence_types_at_least": {
-          "1": 2366,
-          "2": 770,
-          "3": 329,
-          "4": 117,
-          "5": 32
-        },
-        "evidence_types_excl_services_at_least": {
-          "1": 1933,
-          "2": 606,
-          "3": 183,
-          "4": 42
+          "1": 1776,
+          "2": 416,
+          "3": 78,
+          "4": 3
         },
         "strict_links_at_least": {
-          "1": 1851,
-          "2": 573,
-          "3": 171
+          "1": 1682,
+          "2": 386,
+          "3": 72,
+          "4": 3
         },
-        "evidence_excl_services_by_division": {
-          "affiliate_A": 682,
-          "affiliate_B": 121,
-          "affiliate_C": 5,
-          "center_affiliate_unlinked": 230,
-          "core": 347,
-          "hemonc_other": 78,
-          "outside_universe": 401,
-          "referring_proxy": 69
-        },
-        "services_only_by_division": {
-          "affiliate_A": 79,
-          "affiliate_B": 31,
-          "center_affiliate_unlinked": 34,
-          "core": 34,
-          "hemonc_other": 13,
-          "outside_universe": 119,
-          "referring_proxy": 123
-        },
-        "core_present": 381,
-        "core_absent": 119,
-        "core_with_evidence_excl_services": 347,
-        "core_with_two_or_more_excl_services": 206,
-        "core_under_strict_links": 340,
+        "core_present": 322,
+        "core_absent": 178,
+        "core_with_two_or_more_evidence_types": 141,
+        "core_under_strict_links": 309,
         "npi_link_confidence_public": {
           "high": 1571,
           "low_name_based": 105,
           "mixed": 10,
-          "npi_keyed_only": 680
+          "npi_keyed_only": 90
         },
         "flags": {
           "flag_bmt_pediatric_program_only": 355,
           "flag_bmt_centers_in_two_states": 4,
-          "flag_medicare_specialty_only_public": 80,
+          "flag_medicare_specialty_only_public": 89,
           "flag_ctgov_context_only": 52,
-          "flag_services_company_arm_only": 120,
-          "flag_services_legend_autolus_only": 75,
-          "flag_non_physician_taxonomy_class": 67,
-          "needs_review": 177
+          "flag_non_physician_taxonomy_class": 16,
+          "needs_review": 174
         },
         "core_pediatric_program_only": 20,
-        "research_pi_without_lymphoma_brand": 153,
         "outside_universe_by_class": {
-          "pediatric_hematology_oncology": 250,
-          "adult_hematology_oncology": 93,
-          "other": 58,
-          "nurse_practitioner": 53,
-          "internal_medicine_other": 29,
-          "pediatrics_other": 17,
-          "physician_assistant": 10,
-          "pathology": 5,
-          "registered_nurse_or_cns": 2,
-          "unknown": 2,
-          "student_or_trainee": 1
+          "pediatric_hematology_oncology": 211,
+          "adult_hematology_oncology": 60,
+          "other": 17,
+          "internal_medicine_other": 14,
+          "pediatrics_other": 13,
+          "nurse_practitioner": 11,
+          "physician_assistant": 2,
+          "student_or_trainee": 1,
+          "unknown": 1,
+          "pathology": 1,
+          "registered_nurse_or_cns": 1
         },
         "outside_universe_by_identity_source": {
-          "no_registry_lookup": 130,
+          "no_registry_lookup": 1,
           "nppes_name_query": 310,
-          "nppes_number_lookup": 78,
-          "nppes_number_lookup_empty": 2
+          "nppes_number_lookup": 21
         },
         "outside_universe_by_flag": {
           "ev_bmt_roster": 281,
           "ev_fact_director": 23,
           "ev_ctgov_investigator": 33,
-          "ev_op_cart_research_pi": 96,
-          "ev_op_cart_services": 146,
           "ev_medicare_cell_therapy": 25
         },
         "needs_review_by_reason": {
@@ -1197,20 +1087,17 @@
           "outside_universe_name_link_not_hematology_class": 54,
           "mixed_name_link": 10,
           "probable_false_name_link": 5,
-          "bmt_centers_in_two_states": 4,
-          "registry_lookup_empty": 2,
-          "possible_recipient_mixup": 1
+          "bmt_centers_in_two_states": 4
         },
-        "relabel_candidates": 147,
+        "relabel_candidates": 137,
         "relabel_by_division": {
-          "hemonc_other": 78,
-          "referring_proxy": 69
+          "hemonc_other": 75,
+          "referring_proxy": 62
         },
-        "relabel_under_strict_links": 143,
-        "relabel_by_evidence_types_excl_services": {
+        "relabel_under_strict_links": 132,
+        "relabel_by_evidence_types": {
           "1": 123,
-          "2": 20,
-          "3": 4
+          "2": 14
         },
         "relabel_pediatric_program_only": 56,
         "relabel_medicare_specialty_only": 10,
@@ -1218,26 +1105,19 @@
         "relabel_by_link_confidence": {
           "high": 121,
           "low_name_based": 6,
-          "npi_keyed_only": 20
+          "npi_keyed_only": 10
         },
         "totals": {
           "bmt_center_listings": 1617,
           "fact_program_links": 180,
           "ctgov_trial_links": 467,
-          "op_cart_research_pi_records_2019_2025": 12055,
-          "op_lymphoma_cart_research_pi_records_2019_2025": 7948,
-          "op_cart_research_pi_record_usd_2019_2025": "224385782.08",
-          "op_lymphoma_only_cart_services_usd_2019_2025": "9774513.85",
-          "op_cart_only_services_usd_2019_2025_outside_universe": "880157.17",
-          "npis_with_kite_legend_autolus_service_years": 618,
-          "kite_legend_autolus_company_years": 1248,
           "medicare_0540t_services": 69,
           "medicare_hct_specialty_npi_years": 980
         }
       },
       "content_fingerprints": {
-        "npi_cart_treater_evidence": "33431bfd4e387126d8ebbad9f75af636563f409f318728d456323e3bee0f867e",
-        "division_relabel_candidates": "43b00e2fea1737c6311b9469c2d1ad75a814bc1104e9b3d8f418a27de75905aa"
+        "npi_cart_treater_evidence": "935599a748136c174c6885ab6167f5d98af65dd3e8b5aa091b33e0f47767d534",
+        "division_relabel_candidates": "9ef7be57c3cea8e48a90f3e7f62f7c6a58642196152e03ccfe1c6119f3d71823"
       },
       "name_mentions_not_linked": {
         "note": "Mentions in the published name-based sources (BMT InfoNet, FACT, ClinicalTrials.gov) at US centers or trials that could not be tied to an NPI.",
@@ -1261,16 +1141,21 @@
         },
         {
           "reason": "Only evidence is a Kite treatment-team listing, which the Kite site terms restrict; written to Data/interim/2026-11-19/restricted_terms/npi_cart_treater_evidence_kite_only__restricted.csv and to no tracked file.",
-          "rows": 45
+          "rows": 52
+        },
+        {
+          "reason": "Row of the search table whose only evidence came from Open Payments. Both Open Payments evidence types were removed from this snapshot on 2026-12-13, so the row is not rebuilt.",
+          "rows": 583
         }
       ],
       "relabel_candidates_not_published": {
-        "reason": "Only evidence other than service payments is a Kite team listing; derivable locally from the restricted companion.",
+        "reason": "Only evidence is a Kite team listing; derivable locally from the restricted companion.",
         "rows": 11
       },
       "reconciliation_with_search_table": {
         "search_table_rows": 2413,
-        "rebuild_rows_before_fixes": 2413,
+        "search_table_rows_compared": 1830,
+        "rebuild_rows_before_fixes": 1830,
         "unexpected_differences": {
           "npis_only_in_search_table": 0,
           "npis_only_in_rebuild": 0,
@@ -1280,7 +1165,6 @@
           "kite_centers": 0,
           "fact_programs": 0,
           "ctgov_nct_ids": 0,
-          "op_cart_research_brands": 0,
           "medicare_0540T": 0,
           "medicare_hct_specialty_years": 0,
           "division": 0,
@@ -1290,973 +1174,57 @@
           "ev_kite_team": 0,
           "ev_fact_director": 0,
           "ev_ctgov_investigator": 0,
-          "ev_op_cart_research_pi": 0,
-          "ev_op_cart_services": 0,
           "ev_medicare_cell_therapy": 0,
-          "n_evidence_types": 0,
-          "n_delivery_evidence_types": 0,
-          "evidence_score": 0,
           "ctgov_product_trials_overall_official": 0,
           "ctgov_product_trials_site_investigator": 0,
           "ctgov_context_trials_any_role": 0,
-          "op_cart_research_pi_records_2019_2025": 0,
-          "op_lymphoma_cart_research_pi_records": 0,
-          "op_cart_research_studies": 0,
-          "op_cart_research_record_usd": 0,
-          "op_lymphoma_only_cart_services_usd_2019_2025": 0,
-          "op_cart_only_services_usd_outside_universe": 0,
-          "company_year_count_above_search_group_count": 0,
           "npi_link_confidence_other_change": 0
         },
         "changed_by_fix": {
-          "company_year_counts_lowered": 106,
-          "company_entries_above_7_in_search_table": 21,
           "npi_link_confidence_raised_by_best_status": 3,
           "match_status_now_best_instead_of_last": 3,
-          "strict_link_count_changed": 2,
-          "taxonomy_class_changed": 38,
-          "lymphoma_services_zero_now_blank_outside_universe": 547
+          "taxonomy_class_changed": 9
         }
       },
-      "inputs_note": "Name-based evidence is loaded from the saved name-match record of the search (name_match_audit.csv): the scripts that matched names wrote their intermediate files to a session folder that was not kept, so the match itself cannot be re-run from raw pages. Open Payments evidence is rebuilt from the scan extracts of the 2026-06-30 publication, not from the bulk archives. The ad hoc table npi_cart_treater_evidence.csv is read only for reconciliation.",
+      "inputs_note": "Name-based evidence is loaded from the saved name-match record of the search (name_match_audit.csv): the scripts that matched names wrote their intermediate files to a session folder that was not kept, so the match itself cannot be re-run from raw pages. The ad hoc table npi_cart_treater_evidence.csv is read only for reconciliation.",
       "nppes_name_queries": {
         "cached": 1442,
         "at_200_record_cap": 17
       },
       "limitations": [
-        "The table is a screen of who is named at a CAR-T program, in a CAR-T trial, payment or specialty record. It does not show that a person infuses CAR-T and it is not a measure of volume.",
+        "The table is a screen of who is named at a CAR-T program, in a CAR-T trial or in a Medicare specialty record. It does not show that a person infuses CAR-T and it is not a measure of volume.",
         "Absence from the table is not evidence of non-involvement: some centers list few or no physicians, pivotal-trial investigators are not in the registry extract, and 255 name mentions in the published sources (BMT InfoNet, FACT, ClinicalTrials.gov) could not be tied to an NPI.",
-        "BMT InfoNet and FACT listings and the Medicare markers cover all indications, adult and pediatric; only the Open Payments lymphoma-brand fields and the trial filter are lymphoma-specific.",
+        "BMT InfoNet and FACT listings and the Medicare markers cover all indications, adult and pediatric; only the trial filter is lymphoma-specific.",
         "Name-based flags rest on name and state matching. high in npi_link_confidence_public is not verified identity; rows with needs_review = 1 should be checked by hand before any label change.",
-        "evidence_score_public is an arbitrary additive index that mixes program listing with industry payments; use it to sort, not to measure.",
+        "evidence_score_public is an arbitrary additive index that mixes program listings, trial roles and Medicare markers; use it to sort, not to measure.",
         "BMT InfoNet rosters are self-reported, undated and stale in places.",
         "Evidence from Kite treatment-team lists is not published; counts ending in _public leave it out, and NPIs whose only evidence was a Kite listing are absent.",
-        "Research and service flags skew toward Kite and Johnson & Johnson relationships because those products dominate the CAR-T records in Open Payments.",
         "Outside-universe rows are not HCPs of the cohort; many are pediatric hematology-oncology physicians or non-physicians. Their names are given only where an NPPES registry record is attached (identity_source).",
-        "ev_op_cart_services uses a narrower rule inside the universe (lymphoma brands, or a payer named Kite, Legend Biotech or Autolus) than outside it (any CAR-T brand), and the payer arm counts a payment whatever product it names; the two flag_services_ columns mark rows that rest on that arm alone.",
         "taxonomy_class reads hematology-oncology from any registry taxonomy, not only the primary one, and other: classes can include non-physician types that flag_non_physician_taxonomy_class does not name.",
         "division_relabel_candidates is a review queue, not a relabel decision."
       ],
       "defects_fixed": [
         "Five allocation columns (proxy_2024_equal_share, proxy_2024_evidence_weighted, proxy_basis, proxy_thin_roster_flag, proxy_for_rank) dropped: a center total divided across listed names is not a per-physician volume.",
-        "n_delivery_evidence_types and n_delivery_evidence_types_strict_links renamed to n_evidence_types_excl_services and n_evidence_types_excl_services_strict_links; the counted flags do not show treatment delivery.",
+        "n_delivery_evidence_types_strict_links renamed to n_evidence_types_strict_links; the counted flags do not show treatment delivery.",
         "Match status and link confidence now use the best outcome per source over all mentions instead of the last mention processed; rows with no name-based source get npi_keyed_only instead of high.",
-        "Kite, Legend Biotech and Autolus service counts recomputed as distinct program years per company (1 to 7) from the per-year NPI lists; the search counted year-by-product-naming groups.",
         "Two rows removed whose only evidence was a name link judged false (NPIs 1619344165 and 1760815682).",
-        "Over-inclusion flags added: pediatric-program-only roster, Medicare specialty as the only non-service evidence, context-only trials, service flag resting only on the company arm (and on Legend Biotech or Autolus alone), non-physician taxonomy class.",
+        "Over-inclusion flags added: pediatric-program-only roster, Medicare specialty as the only evidence, context-only trials, non-physician taxonomy class.",
         "needs_review and needs_review_reasons added for the hand-check NPIs, low or mixed link confidence, outside-universe name links to a non-hematology class, empty registry lookups and rosters in two states.",
         "Names, city, state and specialty of universe NPIs are no longer repeated; outside-universe names and states come from saved NPPES records only, in registry casing, and are blank where no record is attached.",
-        "Service-dollar columns are blank where the search did not compute them (lymphoma-only for outside-universe NPIs, CAR-T-only for universe NPIs) instead of 0.",
         "taxonomy_class no longer files a speech-language pathologist under pathology, no longer truncates other: labels at 40 characters, and shows a taxonomy without a registry description by its code instead of an empty label.",
-        "taxonomy_class read from Open Payments now uses the same labels as the class read from the registry: the search wrote other:Internal Medicine, other:Pediatrics or other:Diagnostic Radiology where registry rows say internal_medicine_other, pediatrics_other or other:Radiology, Diagnostic Radiology.",
         "ctgov_match_status split into one column per role, and ctgov_product_trials_any_role added, so that link confidence and the sort aid are recomputable from the table.",
-        "The relabel list now carries link confidence, weak sources, over-inclusion flags and needs_review in place of a single-source match status; its two renamed columns match the main table.",
-        "Three column names now state the year span (op_lymphoma_cart_research_pi_records_2019_2025, op_cart_research_pi_record_usd_2019_2025, op_cart_only_services_usd_2019_2025_outside_universe); medicare_0540T became medicare_0540t_year_services."
+        "The relabel list now carries link confidence, weak sources, over-inclusion flags and needs_review in place of a single-source match status; its count columns match the main table.",
+        "medicare_0540T became medicare_0540t_year_services."
       ],
       "defects_open": [
         "Five NPIs are probable false name links that saved inputs cannot settle (1437785383, 1184795098, 1245279231, 1386844934, 1962707554); they stay in the table with needs_review = 1.",
-        "Outside-universe NPI 1841292117 carries CAR-T-only service payments and shares first name, last name and state with a core HCP; possible recipient mix-up in Open Payments, not confirmed; needs_review = 1.",
         "State-scoped registry matches count as strong even when the first name matched at nickname or prefix level, and whatever the specialty of the matched record; outside-universe name links to a non-hematology class are marked needs_review but not removed.",
         "17 of 1,442 cached NPPES name queries returned the 200-record maximum, so some candidate lists were cut off and the right record may have been missed.",
-        "Two outside-universe NPIs (1760773683, 1912969726) have no retrievable registry identity; their only evidence is a research principal-investigator slot.",
-        "Outside-universe NPIs whose published evidence is keyed by NPI in Open Payments have no registry lookup by number saved, so their name, state and taxonomy are blank; a lookup by number would fill them.",
         "The name matching cannot be re-run: the search kept only its outcome (name_match_audit.csv), not the parsed mentions.",
         "Trial evidence is uneven: pivotal trials list no investigators in the registry, 61 NPIs carry NCT06500273 (an investigational trial run in community practices), and the product versus context classification has errors in both directions.",
-        "A study can be counted twice in op_cart_research_studies when only some of its records carry a ClinicalTrials.gov identifier.",
         "A flag for NPIs listed only at BMT InfoNet centers that report no positive yearly count for 2021-2025 exists only in the local companion file, because it derives from exact center counts; the tracked table cannot separate those listings.",
-        "ev_op_cart_services follows a narrower rule inside the universe than outside it, and its payer arm counts a payment from Kite, Legend Biotech or Autolus whatever product it names; rows resting on that arm alone are flagged, not removed.",
-        "Research and service evidence is loaded from the scan extracts of the search, not re-read from the Open Payments bulk archives.",
+        "One outside-universe NPI (1437263399) is known only through the Medicare cell-therapy provider type and has no registry lookup by number saved, so its name, state and taxonomy are blank; a lookup by number would fill them.",
         "The best match per source hides a weak link to one center or trial when the same source also has a strong link to another; the bmt_centers_in_two_states reason marks the four known cases."
-      ]
-    },
-    "industry_payments": {
-      "module": "industry_payments",
-      "built_at_utc": "2026-11-19T13:54:05Z",
-      "tables": [
-        {
-          "table": "universe_cart_general_payments_2019_2025",
-          "rows": 39655,
-          "key": [
-            "record_id"
-          ],
-          "columns": 31,
-          "restricted_columns": []
-        },
-        {
-          "table": "hcp_universe_general_payment_features",
-          "rows": 17510,
-          "key": [
-            "npi"
-          ],
-          "columns": 69,
-          "restricted_columns": []
-        },
-        {
-          "table": "hcp_universe_research_payment_features",
-          "rows": 17510,
-          "key": [
-            "npi"
-          ],
-          "columns": 16,
-          "restricted_columns": []
-        },
-        {
-          "table": "cart_industry_payments_by_division_2019_2025",
-          "rows": 96,
-          "key": [
-            "rule",
-            "division_group",
-            "nature_class"
-          ],
-          "columns": 18,
-          "restricted_columns": []
-        },
-        {
-          "table": "cart_center_teaching_hospital_payments_2019_2025",
-          "rows": 173,
-          "key": [
-            "ccn"
-          ],
-          "columns": 30,
-          "restricted_columns": []
-        }
-      ],
-      "sources": [
-        {
-          "name": "CMS Open Payments General Payment and Research Payment detail files, program years 2019-2025",
-          "publisher": "Centers for Medicare & Medicaid Services",
-          "url": "https://download.cms.gov/openpayments/",
-          "release_or_version": "publication of 2026-06-30 (file stamp P06302026_06032026)",
-          "retrieved": "2026-11-12T03:01:20Z to 2026-11-12T03:02:42Z",
-          "how_obtained": "Seven program-year archives downloaded with curl for the 2026-11-11 snapshot and read from Data/raw/2026-11-11/open_payments_bulk/; no new request was made.",
-          "terms_class": "a (United States Government work, public domain; attribution to CMS Open Payments)",
-          "archives": [
-            {
-              "program_year": 2019,
-              "source_url": "https://download.cms.gov/openpayments/PGYR2019_P06302026_06032026.zip",
-              "retrieved_at_utc": "2026-11-12T03:01:33Z",
-              "http_last_modified": "Thu, 04 Jun 2026 02:39:49 GMT",
-              "sha256": "454aaf641a291e3f193813eec818ccda138b51f8b088da356f65477c26df94fd",
-              "bytes": 794934027
-            },
-            {
-              "program_year": 2020,
-              "source_url": "https://download.cms.gov/openpayments/PGYR2020_P06302026_06032026.zip",
-              "retrieved_at_utc": "2026-11-12T03:01:20Z",
-              "http_last_modified": "Thu, 04 Jun 2026 02:30:46 GMT",
-              "sha256": "f6392d4edf1c37abbdcf3a8b591b5ca4feac1761f89f5c94227a66a7df5122b1",
-              "bytes": 460285436
-            },
-            {
-              "program_year": 2021,
-              "source_url": "https://download.cms.gov/openpayments/PGYR2021_P06302026_06032026.zip",
-              "retrieved_at_utc": "2026-11-12T03:01:50Z",
-              "http_last_modified": "Thu, 04 Jun 2026 02:40:47 GMT",
-              "sha256": "831d2864534454e22493ef820fa1729f5465d8be58b2deb112d4576255b67308",
-              "bytes": 865578764
-            },
-            {
-              "program_year": 2022,
-              "source_url": "https://download.cms.gov/openpayments/PGYR2022_P06302026_06032026.zip",
-              "retrieved_at_utc": "2026-11-12T03:01:53Z",
-              "http_last_modified": "Thu, 04 Jun 2026 02:44:27 GMT",
-              "sha256": "1eedaf2615f19ef0ef5d420951ca0694e53502082a9824e28e461b9066ffcecc",
-              "bytes": 993075127
-            },
-            {
-              "program_year": 2023,
-              "source_url": "https://download.cms.gov/openpayments/PGYR2023_P06302026_06032026.zip",
-              "retrieved_at_utc": "2026-11-12T03:02:42Z",
-              "http_last_modified": "Thu, 04 Jun 2026 03:06:51 GMT",
-              "sha256": "868934ce3deeafcd0a1e533a6bd7b0ad938d6aef8f802b1bb04c4899a51e50e7",
-              "bytes": 1108145853
-            },
-            {
-              "program_year": 2024,
-              "source_url": "https://download.cms.gov/openpayments/PGYR2024_P06302026_06032026.zip",
-              "retrieved_at_utc": "2026-11-12T03:02:30Z",
-              "http_last_modified": "Thu, 04 Jun 2026 03:08:26 GMT",
-              "sha256": "6d73c39493ef70ef5655921526cb9f9888101b7543c0d9d807202a9511a7dbd5",
-              "bytes": 1146832771
-            },
-            {
-              "program_year": 2025,
-              "source_url": "https://download.cms.gov/openpayments/PGYR2025_P06302026_06032026.zip",
-              "retrieved_at_utc": "2026-11-12T03:02:21Z",
-              "http_last_modified": "Thu, 04 Jun 2026 03:09:46 GMT",
-              "sha256": "03e143773654b26380c240f4111ed69b7834d4cbc7c6f4e29a22c76fd701f4de",
-              "bytes": 1204513778
-            }
-          ]
-        },
-        {
-          "name": "HCP division universe and CAR-T center set",
-          "publisher": "this project",
-          "url": "Data/processed/2026-10-24/hcp_divisions.csv; Data/processed/2026-10-24/cart_centers.csv",
-          "release_or_version": "snapshot 2026-10-24, label version 1.0.0",
-          "retrieved": "not applicable (repository tables)",
-          "how_obtained": "Read from the repository; NPIs and CCNs are matched to Open Payments by exact equality.",
-          "terms_class": "project-derived",
-          "sha256": {
-            "hcp_divisions.csv": "186d6a37b11651b50e19c071fb4186a1e5c920ea06628dc87503426937479a18",
-            "cart_centers.csv": "f11f8ed8c7a4557021ee7ad833e11120fab8b19f93d44b567b01d411863037b2"
-          }
-        }
-      ],
-      "headline": {
-        "universe_npis": 17510,
-        "npis_with_general_records": 16317,
-        "general_rows": 2583452,
-        "general_usd": 692851202.81,
-        "general_direct_usd": 637764121.92,
-        "general_third_party_rows": 31152,
-        "detail_rows": 39655,
-        "services_usd": 552189467.77,
-        "npis_with_services": 7294,
-        "hospitality_education_usd": 121571816.59,
-        "npis_with_hospitality_education": 16150,
-        "other_financial_usd": 19089918.45,
-        "npis_with_other_financial": 1335,
-        "any_slot_rows": 29750,
-        "any_slot_usd": 17803679.45,
-        "any_slot_npis": 5082,
-        "any_slot_third_party_rows": 474,
-        "cart_only_rows": 23563,
-        "cart_only_usd": 13215749.36,
-        "cart_only_npis": 4638,
-        "cart_only_third_party_rows": 268,
-        "lymphoma_only_rows": 16725,
-        "lymphoma_only_usd": 11348829.12,
-        "lymphoma_only_npis": 3648,
-        "lymphoma_only_third_party_rows": 209,
-        "pure_play_payer_rows": 24860,
-        "pure_play_payer_usd": 11534540.33,
-        "pure_play_payer_npis": 4455,
-        "pure_play_payer_third_party_rows": 268,
-        "cart_only_or_pure_play_rows": 33468,
-        "cart_only_or_pure_play_usd": 15612193.08,
-        "cart_only_or_pure_play_npis": 5301,
-        "cart_only_or_pure_play_third_party_rows": 330,
-        "development_name_only_rows": 471,
-        "development_name_only_usd": 447824.08,
-        "development_name_only_npis": 101,
-        "development_name_only_third_party_rows": 0,
-        "any_slot_co_listed_rows": 6187,
-        "any_slot_co_listed_usd": 4587930.09,
-        "any_slot_co_listed_rows_by_manufacturer": {
-          "Janssen Biotech, Inc.": 5478,
-          "Janssen Scientific Affairs, LLC": 352,
-          "Janssen Global Services, LLC": 273,
-          "Janssen Research & Development, LLC": 60,
-          "Novartis Pharmaceuticals Corporation": 20,
-          "Johnson & Johnson Health Care Systems Inc.": 4
-        },
-        "any_slot_co_listed_rows_by_program_year": {
-          "2019": 7,
-          "2020": 1,
-          "2022": 75,
-          "2023": 840,
-          "2024": 1052,
-          "2025": 4212
-        },
-        "development_name_only_rows_by_product": {
-          "JCAR017": 249,
-          "BB-2121": 222
-        },
-        "pure_play_payer_rows_without_product": 9903,
-        "pure_play_payer_rows_naming_only_other_products": 2,
-        "pure_play_payer_rows_without_product_by_payer": {
-          "Kite Pharma, Inc.": 9150,
-          "Legend Biotech USA Inc.": 587,
-          "Autolus Inc": 166
-        },
-        "cart_only_services_usd_by_manufacturer": {
-          "Kite Pharma, Inc.": 7680072.4,
-          "E.R. Squibb & Sons, L.L.C.": 955707.0,
-          "Novartis Pharmaceuticals Corporation": 643307.9,
-          "Celgene Corporation": 575981.25,
-          "Gilead Sciences, Inc.": 417653.0,
-          "Janssen Research & Development, LLC": 266413.86,
-          "Janssen Biotech, Inc.": 256811.25,
-          "Legend Biotech USA Inc.": 252433.3,
-          "Janssen Global Services, LLC": 95544.87,
-          "NOVARTIS PHARMACEUTICALS CORPORATION": 93126.01,
-          "Novartis Pharma AG": 52972.79,
-          "Janssen Scientific Affairs, LLC": 43720.0,
-          "Johnson & Johnson Health Care Systems Inc.": 6755.0
-        },
-        "pure_play_payers": {
-          "Kite Pharma, Inc.": 22323,
-          "Legend Biotech USA Inc.": 2371,
-          "Autolus Inc": 166
-        },
-        "any_slot_rows_by_program_year": {
-          "2019": 3092,
-          "2020": 1596,
-          "2021": 1451,
-          "2022": 2015,
-          "2023": 3807,
-          "2024": 5281,
-          "2025": 12508
-        },
-        "cart_only_services_direct_core": {
-          "npis": 200,
-          "usd": 4944607.6,
-          "median_usd_per_paid_npi": 12761.25,
-          "third_party_usd": 376415.7
-        },
-        "cart_only_services_direct_affiliates": {
-          "npis": 338,
-          "usd": 4475902.33,
-          "median_usd_per_paid_npi": 5000.0,
-          "third_party_usd": 480440.5
-        },
-        "cart_only_services_direct_referring": {
-          "npis": 148,
-          "usd": 727654.8,
-          "median_usd_per_paid_npi": 3337.5,
-          "third_party_usd": 35575.0
-        },
-        "cart_only_services_direct_other": {
-          "npis": 28,
-          "usd": 278690.2,
-          "median_usd_per_paid_npi": 4522.85,
-          "third_party_usd": 21212.5
-        },
-        "cart_only_named_product_services_direct_core": {
-          "npis": 196,
-          "usd": 4740660.35,
-          "median_usd_per_paid_npi": 11840.0,
-          "third_party_usd": 376415.7
-        },
-        "cart_only_named_product_services_direct_affiliates": {
-          "npis": 326,
-          "usd": 4352677.33,
-          "median_usd_per_paid_npi": 4910.0,
-          "third_party_usd": 480440.5
-        },
-        "cart_only_named_product_services_direct_referring": {
-          "npis": 142,
-          "usd": 674472.3,
-          "median_usd_per_paid_npi": 3300.0,
-          "third_party_usd": 35575.0
-        },
-        "cart_only_named_product_services_direct_other": {
-          "npis": 27,
-          "usd": 276790.2,
-          "median_usd_per_paid_npi": 4870.0,
-          "third_party_usd": 21212.5
-        },
-        "lymphoma_only_services_direct_core": {
-          "npis": 190,
-          "usd": 4721067.5,
-          "median_usd_per_paid_npi": 12700.0,
-          "third_party_usd": 316175.7
-        },
-        "lymphoma_only_services_direct_affiliates": {
-          "npis": 237,
-          "usd": 3417767.25,
-          "median_usd_per_paid_npi": 5000.0,
-          "third_party_usd": 414125.0
-        },
-        "lymphoma_only_services_direct_referring": {
-          "npis": 123,
-          "usd": 610227.7,
-          "median_usd_per_paid_npi": 3520.0,
-          "third_party_usd": 32845.0
-        },
-        "lymphoma_only_services_direct_other": {
-          "npis": 22,
-          "usd": 241093.2,
-          "median_usd_per_paid_npi": 4895.0,
-          "third_party_usd": 21212.5
-        },
-        "pure_play_payer_services_direct_core": {
-          "npis": 174,
-          "usd": 4293423.09,
-          "median_usd_per_paid_npi": 11940.0,
-          "third_party_usd": 370395.0
-        },
-        "pure_play_payer_services_direct_affiliates": {
-          "npis": 287,
-          "usd": 3744953.54,
-          "median_usd_per_paid_npi": 4490.0,
-          "third_party_usd": 581300.0
-        },
-        "pure_play_payer_services_direct_referring": {
-          "npis": 124,
-          "usd": 630446.8,
-          "median_usd_per_paid_npi": 3420.0,
-          "third_party_usd": 41775.0
-        },
-        "pure_play_payer_services_direct_other": {
-          "npis": 17,
-          "usd": 234603.2,
-          "median_usd_per_paid_npi": 5250.0,
-          "third_party_usd": 45562.5
-        },
-        "npis_with_research_records": 8072,
-        "research_rows": 1142639,
-        "research_investigator_rows": 1118148,
-        "research_recipient_only_rows": 24491,
-        "npis_named_only_as_recipient": 121,
-        "npis_with_cart_product_research": 419,
-        "npis_with_cart_product_research_as_investigator": 397,
-        "cart_product_research_rows": 11587,
-        "research_record_usd_summed_over_npis": 16761183705.47,
-        "cart_product_research_record_usd_summed_over_npis": 215361200.99,
-        "centers": 173,
-        "centers_with_general_records": 160,
-        "centers_with_general_records_in_all_years": 145,
-        "center_general_rows": 124749,
-        "center_general_usd": 5693414283.12,
-        "center_general_usd_2024_2025": 1475119127.43,
-        "center_royalty_license_usd": 4561879121.11,
-        "center_grant_usd": 412492808.82,
-        "center_space_rental_usd": 109824376.83,
-        "center_consulting_usd": 106124247.8,
-        "center_other_services_compensation_usd": 302773632.48,
-        "center_education_usd": 56671332.21,
-        "center_other_nature_usd": 143648763.87,
-        "centers_with_cart_any_slot_general": 37,
-        "center_cart_any_slot_rows": 172,
-        "center_cart_any_slot_usd": 1287275.0,
-        "center_cart_only_usd": 1013275.0,
-        "center_lymphoma_only_usd": 874625.0,
-        "centers_with_research_records": 158,
-        "center_research_rows": 625224,
-        "center_research_usd": 9626684901.84,
-        "centers_with_cart_product_research": 62,
-        "center_cart_product_research_rows": 4400,
-        "center_cart_product_research_usd": 95229117.73,
-        "center_cart_product_or_text_research_rows": 7565,
-        "center_cart_product_or_text_research_usd": 245347808.49,
-        "centers_without_general_records": [
-          "030138",
-          "050224",
-          "050305",
-          "050492",
-          "100008",
-          "110161",
-          "110233",
-          "140100",
-          "340166",
-          "420023",
-          "443302",
-          "490101",
-          "500138"
-        ],
-        "centers_without_research_records": [
-          "030122",
-          "030138",
-          "050224",
-          "050305",
-          "050492",
-          "100008",
-          "110161",
-          "110233",
-          "140100",
-          "290039",
-          "340166",
-          "420023",
-          "443302",
-          "490101",
-          "500138"
-        ],
-        "by_division": {
-          "affiliate_A": {
-            "npis": 5434,
-            "npis_with_general_records": 4961,
-            "general_usd": 269052606.87,
-            "npis_with_services": 2850,
-            "services_usd": 228526087.4,
-            "npis_with_cart_any_slot": 833,
-            "cart_any_slot_rows": 5251,
-            "cart_any_slot_usd": 4180575.9,
-            "npis_with_cart_only": 725,
-            "cart_only_usd": 2866318.79,
-            "npis_with_research_records": 3188,
-            "npis_with_cart_product_research": 149,
-            "npis_with_cart_product_research_as_investigator": 146,
-            "cart_product_research_rows": 3281
-          },
-          "affiliate_B": {
-            "npis": 2255,
-            "npis_with_general_records": 2089,
-            "general_usd": 82854066.59,
-            "npis_with_services": 864,
-            "services_usd": 67201337.07,
-            "npis_with_cart_any_slot": 576,
-            "cart_any_slot_rows": 3058,
-            "cart_any_slot_usd": 1418074.22,
-            "npis_with_cart_only": 522,
-            "cart_only_usd": 657131.0,
-            "npis_with_research_records": 952,
-            "npis_with_cart_product_research": 26,
-            "npis_with_cart_product_research_as_investigator": 24,
-            "cart_product_research_rows": 262
-          },
-          "affiliate_C": {
-            "npis": 95,
-            "npis_with_general_records": 68,
-            "general_usd": 2248491.53,
-            "npis_with_services": 23,
-            "services_usd": 1740942.74,
-            "npis_with_cart_any_slot": 19,
-            "cart_any_slot_rows": 67,
-            "cart_any_slot_usd": 2830.27,
-            "npis_with_cart_only": 17,
-            "cart_only_usd": 1777.74,
-            "npis_with_research_records": 23,
-            "npis_with_cart_product_research": 2,
-            "npis_with_cart_product_research_as_investigator": 2,
-            "cart_product_research_rows": 23
-          },
-          "center_affiliate_unlinked": {
-            "npis": 1764,
-            "npis_with_general_records": 1696,
-            "general_usd": 94909171.13,
-            "npis_with_services": 808,
-            "services_usd": 78326090.23,
-            "npis_with_cart_any_slot": 612,
-            "cart_any_slot_rows": 4833,
-            "cart_any_slot_usd": 3169845.56,
-            "npis_with_cart_only": 560,
-            "cart_only_usd": 2215563.81,
-            "npis_with_research_records": 884,
-            "npis_with_cart_product_research": 34,
-            "npis_with_cart_product_research_as_investigator": 33,
-            "cart_product_research_rows": 445
-          },
-          "core": {
-            "npis": 500,
-            "npis_with_general_records": 478,
-            "general_usd": 59462775.62,
-            "npis_with_services": 395,
-            "services_usd": 43522288.28,
-            "npis_with_cart_any_slot": 300,
-            "cart_any_slot_rows": 5871,
-            "cart_any_slot_usd": 6374654.72,
-            "npis_with_cart_only": 290,
-            "cart_only_usd": 6057039.05,
-            "npis_with_research_records": 420,
-            "npis_with_cart_product_research": 180,
-            "npis_with_cart_product_research_as_investigator": 168,
-            "cart_product_research_rows": 7291
-          },
-          "hemonc_other": {
-            "npis": 2830,
-            "npis_with_general_records": 2497,
-            "general_usd": 56468851.12,
-            "npis_with_services": 724,
-            "services_usd": 44667257.72,
-            "npis_with_cart_any_slot": 507,
-            "cart_any_slot_rows": 1617,
-            "cart_any_slot_usd": 705944.48,
-            "npis_with_cart_only": 426,
-            "cart_only_usd": 370306.64,
-            "npis_with_research_records": 850,
-            "npis_with_cart_product_research": 15,
-            "npis_with_cart_product_research_as_investigator": 12,
-            "cart_product_research_rows": 145
-          },
-          "referring_proxy": {
-            "npis": 4632,
-            "npis_with_general_records": 4528,
-            "general_usd": 127855239.95,
-            "npis_with_services": 1630,
-            "services_usd": 88205464.33,
-            "npis_with_cart_any_slot": 2235,
-            "cart_any_slot_rows": 9053,
-            "cart_any_slot_usd": 1951754.3,
-            "npis_with_cart_only": 2098,
-            "cart_only_usd": 1047612.33,
-            "npis_with_research_records": 1755,
-            "npis_with_cart_product_research": 13,
-            "npis_with_cart_product_research_as_investigator": 12,
-            "cart_product_research_rows": 140
-          }
-        }
-      },
-      "fingerprints": {
-        "universe_cart_general_payments_2019_2025": "bc3c77c5448b2cb6b138172ed9ea871d96577cd47233a4299dac2abeb6b17593",
-        "hcp_universe_general_payment_features": "26cfdfae64e9136754f8eaae7889cbd0301e717b1fa913fc9c404d252381050b",
-        "hcp_universe_research_payment_features": "f30d02f8442d1b8fb45f22fc9869de5f73bca2414a17f533bcfdabbba7e1c51f",
-        "cart_industry_payments_by_division_2019_2025": "8e92247e49a0604dac53180be6ae4eefd9d91f17827c703d3672af729fed186e",
-        "cart_center_teaching_hospital_payments_2019_2025": "7a119c198e038580e16f19600c4d2e4e119ada6b1953222a8e13fe8f498559ef"
-      },
-      "scans": [
-        {
-          "kind": "general",
-          "program_year": 2025,
-          "member": "OP_DTL_GNRL_PGYR2025_P06302026_06032026.csv",
-          "member_bytes": 9227000332,
-          "member_crc32": "29e8fc09",
-          "columns": 91,
-          "rows_scanned": 16131856,
-          "universe_rows": 463438,
-          "records_naming_universe_npi": null,
-          "candidate_rows": 12987,
-          "teaching_hospital_rows": 35569,
-          "teaching_hospital_rows_with_npi": 0,
-          "amounts_not_in_whole_cents": 0
-        },
-        {
-          "kind": "general",
-          "program_year": 2024,
-          "member": "OP_DTL_GNRL_PGYR2024_P06302026_06032026.csv",
-          "member_bytes": 8970316799,
-          "member_crc32": "9fa5593b",
-          "columns": 91,
-          "rows_scanned": 15498687,
-          "universe_rows": 452041,
-          "records_naming_universe_npi": null,
-          "candidate_rows": 5902,
-          "teaching_hospital_rows": 37388,
-          "teaching_hospital_rows_with_npi": 0,
-          "amounts_not_in_whole_cents": 0
-        },
-        {
-          "kind": "general",
-          "program_year": 2023,
-          "member": "OP_DTL_GNRL_PGYR2023_P06302026_06032026.csv",
-          "member_bytes": 8231891293,
-          "member_crc32": "0aac8c93",
-          "columns": 91,
-          "rows_scanned": 14734121,
-          "universe_rows": 422039,
-          "records_naming_universe_npi": null,
-          "candidate_rows": 5708,
-          "teaching_hospital_rows": 32700,
-          "teaching_hospital_rows_with_npi": 0,
-          "amounts_not_in_whole_cents": 0
-        },
-        {
-          "kind": "general",
-          "program_year": 2022,
-          "member": "OP_DTL_GNRL_PGYR2022_P06302026_06032026.csv",
-          "member_bytes": 7439205273,
-          "member_crc32": "953eeb79",
-          "columns": 91,
-          "rows_scanned": 13322266,
-          "universe_rows": 353098,
-          "records_naming_universe_npi": null,
-          "candidate_rows": 5048,
-          "teaching_hospital_rows": 39164,
-          "teaching_hospital_rows_with_npi": 0,
-          "amounts_not_in_whole_cents": 0
-        },
-        {
-          "kind": "general",
-          "program_year": 2021,
-          "member": "OP_DTL_GNRL_PGYR2021_P06302026_06032026.csv",
-          "member_bytes": 6463248098,
-          "member_crc32": "a5a0b53c",
-          "columns": 91,
-          "rows_scanned": 11558469,
-          "universe_rows": 258197,
-          "records_naming_universe_npi": null,
-          "candidate_rows": 3864,
-          "teaching_hospital_rows": 35289,
-          "teaching_hospital_rows_with_npi": 0,
-          "amounts_not_in_whole_cents": 0
-        },
-        {
-          "kind": "general",
-          "program_year": 2020,
-          "member": "OP_DTL_GNRL_PGYR2020_P06302026_06032026.csv",
-          "member_bytes": 3284739477,
-          "member_crc32": "9d526e04",
-          "columns": 91,
-          "rows_scanned": 5851438,
-          "universe_rows": 205377,
-          "records_naming_universe_npi": null,
-          "candidate_rows": 2603,
-          "teaching_hospital_rows": 32757,
-          "teaching_hospital_rows_with_npi": 0,
-          "amounts_not_in_whole_cents": 0
-        },
-        {
-          "kind": "general",
-          "program_year": 2019,
-          "member": "OP_DTL_GNRL_PGYR2019_P06302026_06032026.csv",
-          "member_bytes": 5951024439,
-          "member_crc32": "86bd44ca",
-          "columns": 91,
-          "rows_scanned": 10558933,
-          "universe_rows": 429262,
-          "records_naming_universe_npi": null,
-          "candidate_rows": 3543,
-          "teaching_hospital_rows": 49544,
-          "teaching_hospital_rows_with_npi": 0,
-          "amounts_not_in_whole_cents": 0
-        },
-        {
-          "kind": "research",
-          "program_year": 2025,
-          "member": "OP_DTL_RSRCH_PGYR2025_P06302026_06032026.csv",
-          "member_bytes": 897481081,
-          "member_crc32": "eff5025e",
-          "columns": 252,
-          "rows_scanned": 931959,
-          "universe_rows": null,
-          "records_naming_universe_npi": 218340,
-          "candidate_rows": 0,
-          "teaching_hospital_rows": 147412,
-          "teaching_hospital_rows_with_npi": null,
-          "amounts_not_in_whole_cents": null
-        },
-        {
-          "kind": "research",
-          "program_year": 2024,
-          "member": "OP_DTL_RSRCH_PGYR2024_P06302026_06032026.csv",
-          "member_bytes": 787357633,
-          "member_crc32": "65bd7df7",
-          "columns": 252,
-          "rows_scanned": 817215,
-          "universe_rows": null,
-          "records_naming_universe_npi": 167298,
-          "candidate_rows": 0,
-          "teaching_hospital_rows": 131407,
-          "teaching_hospital_rows_with_npi": null,
-          "amounts_not_in_whole_cents": null
-        },
-        {
-          "kind": "research",
-          "program_year": 2023,
-          "member": "OP_DTL_RSRCH_PGYR2023_P06302026_06032026.csv",
-          "member_bytes": 1046409521,
-          "member_crc32": "1f047068",
-          "columns": 252,
-          "rows_scanned": 1092474,
-          "universe_rows": null,
-          "records_naming_universe_npi": 159752,
-          "candidate_rows": 0,
-          "teaching_hospital_rows": 122180,
-          "teaching_hospital_rows_with_npi": null,
-          "amounts_not_in_whole_cents": null
-        },
-        {
-          "kind": "research",
-          "program_year": 2022,
-          "member": "OP_DTL_RSRCH_PGYR2022_P06302026_06032026.csv",
-          "member_bytes": 956306630,
-          "member_crc32": "2898edfe",
-          "columns": 252,
-          "rows_scanned": 1011616,
-          "universe_rows": null,
-          "records_naming_universe_npi": 137285,
-          "candidate_rows": 0,
-          "teaching_hospital_rows": 116260,
-          "teaching_hospital_rows_with_npi": null,
-          "amounts_not_in_whole_cents": null
-        },
-        {
-          "kind": "research",
-          "program_year": 2021,
-          "member": "OP_DTL_RSRCH_PGYR2021_P06302026_06032026.csv",
-          "member_bytes": 871858558,
-          "member_crc32": "06bac053",
-          "columns": 252,
-          "rows_scanned": 894317,
-          "universe_rows": null,
-          "records_naming_universe_npi": 132945,
-          "candidate_rows": 0,
-          "teaching_hospital_rows": 124469,
-          "teaching_hospital_rows_with_npi": null,
-          "amounts_not_in_whole_cents": null
-        },
-        {
-          "kind": "research",
-          "program_year": 2020,
-          "member": "OP_DTL_RSRCH_PGYR2020_P06302026_06032026.csv",
-          "member_bytes": 723157559,
-          "member_crc32": "01e45dac",
-          "columns": 252,
-          "rows_scanned": 760295,
-          "universe_rows": null,
-          "records_naming_universe_npi": 165143,
-          "candidate_rows": 0,
-          "teaching_hospital_rows": 133450,
-          "teaching_hospital_rows_with_npi": null,
-          "amounts_not_in_whole_cents": null
-        },
-        {
-          "kind": "research",
-          "program_year": 2019,
-          "member": "OP_DTL_RSRCH_PGYR2019_P06302026_06032026.csv",
-          "member_bytes": 762959011,
-          "member_crc32": "c96eb712",
-          "columns": 252,
-          "rows_scanned": 807295,
-          "universe_rows": null,
-          "records_naming_universe_npi": 159956,
-          "candidate_rows": 0,
-          "teaching_hospital_rows": 133539,
-          "teaching_hospital_rows_with_npi": null,
-          "amounts_not_in_whole_cents": null
-        }
-      ],
-      "rows_scanned": {
-        "general": 87655770,
-        "research": 6315171,
-        "equal_to_2026_11_11_scans": true
-      },
-      "scan_context": {
-        "note": "Counts read from the scan extracts, not from the published tables.",
-        "all_teaching_hospitals_general": {
-          "ccns": 1517,
-          "rows": 262411,
-          "usd": 6397764510.08
-        },
-        "all_teaching_hospitals_research": {
-          "ccns": 1034,
-          "rows": 908717,
-          "usd": 12365829790.9
-        },
-        "all_teaching_hospitals_general_cart_any_slot": {
-          "ccns": 58,
-          "rows": 204,
-          "usd": 1432740.0
-        },
-        "all_teaching_hospitals_research_cart_product": {
-          "ccns": 88,
-          "rows": 5019,
-          "usd": 108163989.59
-        },
-        "teaching_hospital_ccns_in_either_file": 1522,
-        "whole_file_cart_product_research_records_by_recipient_type": {
-          "Covered Recipient Non-Physician Practitioner": {
-            "rows": 3,
-            "usd": 14997.06
-          },
-          "Covered Recipient Physician": {
-            "rows": 369,
-            "usd": 745239.99
-          },
-          "Covered Recipient Teaching Hospital": {
-            "rows": 5019,
-            "usd": 108163989.59
-          },
-          "Non-covered Recipient Entity": {
-            "rows": 7062,
-            "usd": 115722691.61
-          },
-          "Non-covered Recipient Individual": {
-            "rows": 1,
-            "usd": 135620.48
-          }
-        }
-      },
-      "rules": {
-        "cart_product_patterns": {
-          "YESCARTA": "yescarta|axicabtagene|axi[- ]?cel|kte[- ]?c19",
-          "TECARTUS": "tecartus|brexucabtagene|brexu[- ]?cel|kte[- ]?x19",
-          "KYMRIAH": "kymriah|tisagenlecleucel|tisa[- ]?cel|ctl[- ]?019",
-          "BREYANZI": "breyanzi|lisocabtagene|liso[- ]?cel|jcar[- ]?017",
-          "ABECMA": "abecma|idecabtagene|ide[- ]?cel|bb[- ]?2121",
-          "CARVYKTI": "carvykti|ciltacabtagene|cilta[- ]?cel|jnj[- ]?(6828)?4528|lcar[- ]?b38m",
-          "AUCATZYL": "aucatzyl|obecabtagene|obe[- ]?cel|auto1\\b"
-        },
-        "brand_and_generic_pattern": "yescarta|axicabtagene|axi[- ]?cel|tecartus|brexucabtagene|brexu[- ]?cel|kymriah|tisagenlecleucel|tisa[- ]?cel|breyanzi|lisocabtagene|liso[- ]?cel|abecma|idecabtagene|ide[- ]?cel|carvykti|ciltacabtagene|cilta[- ]?cel|aucatzyl|obecabtagene|obe[- ]?cel",
-        "pure_play_payer_pattern": "\\bkite\\b|legend biotech|autolus|\\bjuno\\b|2seventy",
-        "pure_play_payers_observed": [
-          "Autolus Inc",
-          "Kite Pharma, Inc.",
-          "Legend Biotech USA Inc."
-        ],
-        "direct_payment": "Third_Party_Payment_Recipient_Indicator equals 'No Third Party Payment'",
-        "third_party_indicator_values_in_row_level_table": {
-          "No Third Party Payment": 39119,
-          "Entity": 536
-        },
-        "nature_class": {
-          "Compensation for services other than consulting, including serving as faculty or as a speaker at a venue other than a continuing education program": "services",
-          "Compensation for serving as faculty or as a speaker for a non-accredited and noncertified continuing education program": "services",
-          "Consulting Fee": "services",
-          "Debt forgiveness": "other_financial",
-          "Education": "hospitality_education",
-          "Food and Beverage": "hospitality_education",
-          "Honoraria": "services",
-          "Travel and Lodging": "hospitality_education"
-        },
-        "division_groups": {
-          "core": "core",
-          "affiliate_A": "affiliates",
-          "affiliate_B": "affiliates",
-          "affiliate_C": "affiliates",
-          "center_affiliate_unlinked": "affiliates",
-          "referring_proxy": "referring",
-          "hemonc_other": "other"
-        },
-        "match_rule": "Universe NPI equals covered_recipient_npi (General) or a principal-investigator NPI or covered_recipient_npi (Research); center CCN equals teaching_hospital_ccn; exact string equality."
-      },
-      "comparison_with_search_tables": {
-        "general_summary_rows_differing": 0,
-        "tier_summary_rows_differing": 0,
-        "research_summary_rows_differing": 0,
-        "center_general_rows_differing": 0,
-        "center_research_rows_differing": 0,
-        "division_cells_compared": 64,
-        "division_cells_differing": 0
-      },
-      "rows_removed": {
-        "count": 0,
-        "reason": "No record is dropped: the row-level table holds every General record to a universe NPI that names a CAR-T product or is paid by a pure-play payer; all other records are counted in the per-NPI table."
-      },
-      "columns_not_published": {
-        "contextual_information": "Free text written by manufacturers, mostly internal reference codes on these records; it cannot be screened row by row for names of people without an NPI.",
-        "third_party_recipient": "Name of the third-party payee; a payee can be a practice or company named after a person. The CMS indicator and the direct_payment flag are published instead.",
-        "names_city_state_specialty_division": "Attributes of universe NPIs are read by joining hcp_divisions.csv on npi.",
-        "manufacturer_groups_and_dominant_nature": "The search tables carried project company groups with embedded dollar amounts and a dominant-nature label; the row-level table gives the CMS manufacturer name and nature of every record instead."
-      },
-      "limitations": [
-        "Open Payments records are transfers of value reported and attested by manufacturers; CMS does not verify them. They are not payer reimbursement, product volume, discounts, or evidence of Medical Science Liaison contact.",
-        "Every CAR-T figure is a floor. Manufacturers often leave the product fields blank: Kite Pharma, Inc. on about four in ten of its records to universe NPIs and Autolus Inc on all of them. The pure_play_payer rule recovers those records but cannot see CAR-T payments by Bristol Myers Squibb, Novartis or Janssen that name no product.",
-        "The any_slot rule counts records that name a CAR-T product beside other products, mostly Janssen records listing Carvykti with a non-CAR-T product in 2022-2025. Use cart_only or lymphoma_only for CAR-T totals.",
-        "lymphoma_only is a product rule (Yescarta, Tecartus, Kymriah or Breyanzi named), not an indication rule; these products are also used for leukemia and other diseases.",
-        "Records matched only by a development code (JCAR017, BB-2121), all in program year 2019, are payments made before approval; they carry development_name_only = 1 and the division table gives the rule cart_only_named_product without them.",
-        "Direct figures exclude payments routed to a third party on the recipient's behalf; the third-party columns hold them. The headline figures for CAR-T-only services use direct payments.",
-        "Division labels are proxies. Some referring_proxy NPIs practise at treating sites, so referring totals include treating-site physicians.",
-        "Research amounts are whole-record amounts, mostly paid to institutions and repeated for every investigator on a record; they are not personal income and must not be summed across NPIs. CMS lets manufacturers delay publication of research payments for up to four years, so recent years are a floor.",
-        "The center table counts only payments made to the hospital as a covered teaching hospital under the exact CCN of cart_centers.csv. Research routed to a university, research institute or cancer-center corporation is a non-covered-entity record and is not in it; a center registered with CMS under a sibling CCN looks unpaid.",
-        "Teaching-hospital General totals are dominated by royalty and licence payments at a few hospitals.",
-        "Zero is an observed count for the 2026-06-30 publication only; CMS revises records at each refresh.",
-        "A CAR-T flag asserts a financial relationship about an identified person under this project's own product and payer rules; an error in a rule or in a manufacturer's product field carries through.",
-        "Kite Pharma, Inc. alone pays about two thirds of the cart_only services dollars (see cart_only_services_usd_by_manufacturer in the headline); Bristol Myers Squibb and Novartis name the product less often, so they are under-counted in the product rules and, on research records, their trial sites are largely invisible.",
-        "lymphoma_only is not the lymphoma_cart_product_mentioned flag of general_payments_2019_2025.csv (2026-11-11): it also counts the development code JCAR017 and it leaves out records that name another product beside the CAR-T product.",
-        "nature_class services is not advisory_usd of the 2026-11-11 tables; the two groupings differ and must not be compared.",
-        "Matching is by exact NPI and CCN. Records filed under the recipient type Non-Physician Practitioner are counted like physician records; investigators listed on a research record without an NPI cannot be matched.",
-        "All-records dollar totals are dominated by a few very large records (acquisitions, royalties); prefer the nature-class columns to general_payments_usd_2019_2025 when comparing people.",
-        "In the division table, medians for nature class all are driven by meals; compare the services medians across division groups.",
-        "Program year 2020 is low in the whole Open Payments file, not only for this universe."
-      ],
-      "defects_fixed": [
-        "Row counts written as floats in the search tables are integers here.",
-        "The search tables folded third-party-payee records into every dollar column; every rule now has direct and third-party columns, and the headline of the search report (direct CAR-T-only services) is reproduced from the row-level table.",
-        "The per-NPI CAR-T table was not zero-filled; all 17,510 universe NPIs now have a row with general_data_status.",
-        "The general summary and the tier summary are merged into one per-NPI table with one copy of the any_slot columns, named for the rule (cart_any_slot_*).",
-        "cart_mfr_any_product_* (any product of seven large company groups, not CAR-T-specific) is dropped and replaced with pure_play_payer_* columns read from the paying-entity name.",
-        "in_kind / in_kind_other is renamed hospitality_education in every table; it is a nature-of-payment class, not the CMS form of payment.",
-        "Development-code records are flagged (development_name_only) and the division table has a rule without them.",
-        "Manufacturer strings with embedded rounded dollars are dropped; the row-level table gives the CMS manufacturer name per record.",
-        "The research table is zero-filled with research_data_status, separates investigator from recipient-only records, and names the product-field columns cart_product_* so they cannot be confused with the product-or-text columns of the 2026-11-11 table; the product-or-text variant is published beside them.",
-        "The teaching-hospital table covers all 173 centers with status columns, adds cart_only and lymphoma_only values rebuilt from the records, rebuilds space rental from the records (the companion file of the search had 0 on every row), adds the compensation-for-services nature and a remainder column so the nature columns sum to the total, and adds a record count for the product-or-text research rule.",
-        "The division table is generated from the row-level table and holds the as-labelled scenario only; the two leakage scenarios of the search, which depend on Kite, Bristol Myers Squibb and BMT InfoNet pages, are not built.",
-        "Identity copies (names, city, state, credentials, specialty, division) and center attribute copies are not repeated; join hcp_divisions.csv on npi or cart_centers.csv on ccn."
-      ],
-      "defects_open": [
-        "Blank product fields cannot be repaired: product-rule totals remain floors and payers that seldom name the product (Bristol Myers Squibb, Novartis) are under-counted.",
-        "For centers with no_published_records the files cannot tell a hospital absent from the CMS teaching-hospital list from one listed and unpaid, or from one registered under a sibling CCN.",
-        "teaching_hospital_name is one of several spellings per CCN (the most frequent one).",
-        "The pure_play_payer rule also counts the few Kite Pharma records that name a non-CAR-T product.",
-        "No NPI x program-year grid is published; per-year values can be rebuilt from the row-level table for CAR-T rules only.",
-        "any_slot still counts records that name a CAR-T product beside another product (mostly Janssen records naming Carvykti); they are flagged in the row-level table by any_slot = 1 with cart_only = 0, and the cart_only and lymphoma_only columns leave them out.",
-        "Development-code records of 2019 (JCAR017, BB-2121) stay in cart_only and lymphoma_only; they are flagged by development_name_only and removed only in the division rule cart_only_named_product.",
-        "Research dollar sums repeat the whole record amount for every investigator and cannot be added across NPIs; no record-level research table is published for the universe.",
-        "The division group affiliates pools four labels (affiliate_A, affiliate_B, affiliate_C, center_affiliate_unlinked), and division labels are proxies: some referring_proxy NPIs practise at treating sites. No relabelled scenario is published.",
-        "Third-party payee names and the manufacturer free-text context are not published; they stay in the local scan extracts.",
-        "Open Payments reuse terms are recorded in the module metadata as public domain with attribution; the access policy asks automated clients for a contact in the User-Agent, which matters for a future refresh, not for this build (no request was made)."
       ]
     },
     "medicare_payments": {

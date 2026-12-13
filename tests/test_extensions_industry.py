@@ -1,87 +1,56 @@
-"""Manufacturer rule, record shaping, statement parsing, de-duplication and validation of the industry-ties tables."""
+"""Manufacturer rule, statement parsing, paper and author rows, yearly ties and validation of the disclosed-ties tables."""
+import ast
+import inspect
+import re
+
 from kolproject.common import read_csv, write_csv
+from kolproject.extensions import base, cli
 from kolproject.extensions import industry as ind
 from kolproject.extensions.base import new_rows
 
-P = ind.PERIOD
-CORE, OTHER, OUTSIDE = '1000000001', '1000000002', '1999999999'
-SCAN = {'retrieved_at_utc': '2026-11-12T00:00:00Z',
-        'members': {'ownership': {'member': 'OP_DTL_OWNRSHP_TEST.csv'}, 'research': {'member': 'OP_DTL_RSRCH_TEST.csv'}}}
+CORE, OTHER = '1000000001', '1000000002'
 BATCH = {'source_id': 'industry:test', 'retrieved_at_utc': '2026-11-20T00:00:00Z'}
-
-
-def ownership(record_id, npi, payer, value='100.00', invested='0.00', holder='Physician Covered Recipient', year=2022):
-    return {'record_id': record_id, 'physician_npi': npi, 'program_year': str(year),
-            'applicable_manufacturer_or_applicable_gpo_making_payment_name': payer,
-            'applicable_manufacturer_or_applicable_gpo_making_payment_id': '9' + record_id,
-            'submitting_applicable_manufacturer_or_applicable_gpo_name': payer, 'value_of_interest': value,
-            'total_amount_invested_usdollars': invested, 'interest_held_by_physician_or_an_immediate_family_member': holder,
-            'terms_of_interest': 'Invented terms text', 'dispute_status_for_publication': 'No', 'change_type': 'NEW',
-            'payment_publication_date': '06/30/2026'}
-
-
-def research(record_id, investigators, recipient, amount, products=(), study='', context='', last_names=()):
-    row = {'record_id': record_id, 'program_year': '2023', 'date_of_payment': '05/01/2023',
-           'total_amount_of_payment_usdollars': amount, 'covered_recipient_npi': recipient,
-           'covered_recipient_first_name': '', 'covered_recipient_last_name': '',
-           'covered_recipient_type': 'Non-covered Recipient Entity', 'teaching_hospital_ccn': '',
-           'applicable_manufacturer_or_applicable_gpo_making_payment_name': 'Kite Pharma, Inc.',
-           'applicable_manufacturer_or_applicable_gpo_making_payment_id': '1', 'name_of_study': study,
-           'context_of_research': context, 'clinicaltrials_gov_identifier': 'NCT00000001',
-           'preclinical_research_indicator': 'No', 'form_of_payment_or_transfer_of_value': 'Cash or cash equivalent',
-           'dispute_status_for_publication': 'No', 'change_type': 'NEW', 'payment_publication_date': '06/30/2026'}
-    for k in range(1, 6):
-        row[f'principal_investigator_{k}_npi'] = investigators[k - 1] if k <= len(investigators) else ''
-        row[f'principal_investigator_{k}_first_name'] = ''
-        row[f'principal_investigator_{k}_last_name'] = last_names[k - 1] if k <= len(last_names) else ('X' if k <= len(investigators) else '')
-        row[f'name_of_drug_or_biological_or_device_or_medical_supply_{k}'] = products[k - 1] if k <= len(products) else ''
-    return row
-
-
 AUTHORS = [{'last': 'Quill', 'fore': 'Ada B', 'initials': 'AB', 'collective': '', 'affiliations': ['Example University']},
            {'last': 'Marsh', 'fore': 'Cyril', 'initials': 'C', 'collective': '', 'affiliations': ['Kite, a Gilead Company']},
            {'last': 'Tern', 'fore': 'Dora', 'initials': 'D', 'collective': '', 'affiliations': []}]
 
 
+def test_tables_are_pubmed_only_and_no_payment_module_is_imported():
+    assert ind.TABLES == ['publication_industry_disclosures', 'core_author_publication_industry_ties',
+                          'core_hcp_disclosed_ties_by_year', 'new_publication_industry_disclosures',
+                          'universe_author_publication_industry_ties', 'core_hcp_new_paper_ties']
+    assert not [t for t in ind.TABLES if re.search('ownership|payment|research|ties_summary', t)]
+    assert set(ind.COLUMNS) == set(ind.KEYS) == set(ind.PROVENANCE) == set(ind.FINGERPRINTS) == set(ind.TABLES)
+    sources = {c['source'] for t in ind.TABLES for c in ind.COLUMNS[t]()}
+    assert sources == {'pubmed', 'project'}
+    tree = ast.parse(inspect.getsource(ind))
+    relative = [node.module for node in ast.walk(tree) if isinstance(node, ast.ImportFrom) and node.level]
+    absolute = [node.module for node in ast.walk(tree) if isinstance(node, ast.ImportFrom) and not node.level]
+    absolute += [alias.name for node in ast.walk(tree) if isinstance(node, ast.Import) for alias in node.names]
+    assert relative == ['base']
+    assert not [name for name in absolute if re.search('payments|volume_billing|kolproject', name)]
+    for gone in ['YEARS', 'RELEASE_DATE', 'cart_products', 'archive_url', 'research_links', 'to_cents', 'usd', 'scan']:
+        assert not hasattr(ind, gone)
+
+
+def test_names_the_agent_imports_keep_their_values():
+    assert list(ind.CART_MANUFACTURERS) == list(ind.GROUP_COLUMNS) == [
+        'Kite/Gilead', 'Bristol Myers Squibb/Celgene/Juno', 'Novartis', 'Janssen/Johnson & Johnson', 'Legend Biotech',
+        'Autolus', 'bluebird bio/2seventy bio']
+    assert list(ind.GROUP_COLUMNS.values()) == ['kite_gilead', 'bms_celgene_juno', 'novartis', 'janssen_jnj', 'legend',
+                                                'autolus', 'bluebird_2seventy']
+    assert ind.CART_MANUFACTURERS['Kite/Gilead'] == r'\bkite\b|\bgilead\b'
+
+
 def test_manufacturer_rule():
-    assert ind.manufacturer_group('Kite Pharma, Inc.') == 'Kite/Gilead'
-    assert ind.manufacturer_group('E.R. Squibb & Sons, L.L.C.') == 'Bristol Myers Squibb/Celgene/Juno'
-    assert ind.manufacturer_group('Janssen Research & Development, LLC') == 'Janssen/Johnson & Johnson'
-    assert ind.manufacturer_group('Legend Biotech USA Inc.') == 'Legend Biotech'
-    assert ind.manufacturer_group('2seventy bio, Inc.') == 'bluebird bio/2seventy bio'
-    assert ind.manufacturer_group('Kitestring Holdings') == '' and ind.manufacturer_group('Legendary Devices') == ''
+    assert ind.manufacturers_named('Kite Pharma, Inc.') == ['Kite/Gilead']
+    assert ind.manufacturers_named('E.R. Squibb & Sons, L.L.C.') == ['Bristol Myers Squibb/Celgene/Juno']
+    assert ind.manufacturers_named('Janssen Research & Development, LLC') == ['Janssen/Johnson & Johnson']
+    assert ind.manufacturers_named('Legend Biotech USA Inc.') == ['Legend Biotech']
+    assert ind.manufacturers_named('2seventy bio, Inc.') == ['bluebird bio/2seventy bio']
+    assert ind.manufacturers_named('Kitestring Holdings') == [] and ind.manufacturers_named('Legendary Devices') == []
     assert ind.manufacturers_named('Fees from Novartis and Autolus.') == ['Novartis', 'Autolus']
-
-
-def test_ownership_row_and_features():
-    rows = [ind.ownership_row(ownership('11', OTHER, 'Example GPO LLC', '250.10', '50.00'), SCAN),
-            ind.ownership_row(ownership('12', OTHER, 'Kite Pharma, Inc.', '', holder='Immediate family member'), SCAN)]
-    assert rows[0]['cart_manufacturer'] == '0' and rows[1]['cart_manufacturer_group'] == 'Kite/Gilead'
-    assert rows[1]['value_of_interest_usd'] == '' and rows[0]['amount_invested_usd'] == '50.00'
-    assert rows[0]['terms_reported'] == '1' and rows[0]['payment_publication_date'] == '2026-06-30'
-    feature = ind.ownership_features(OTHER, rows)
-    assert feature[f'ownership_rows_{P}'] == '2' and feature[f'ownership_family_held_rows_{P}'] == '1'
-    assert feature[f'ownership_value_of_interest_usd_{P}'] == '250.10'
-    assert feature[f'cart_manufacturer_ownership_rows_{P}'] == '1' and feature[f'cart_manufacturer_ownership_value_usd_{P}'] == '0.00'
-    empty = ind.ownership_features(CORE, [])
-    assert empty[f'ownership_rows_{P}'] == '0' and empty[f'ownership_value_of_interest_usd_{P}'] == ''
-    assert empty['ownership_data_status'] == 'no_published_records'
-
-
-def test_research_rows_roles_and_screen():
-    record = research('21', [CORE, OTHER], OTHER, '1000.00', ['Yescarta'], 'Phase 2 study of axi-cel')
-    rows = ind.research_rows(record, {OTHER}, SCAN)
-    assert [(r['npi'], r['role'], r['pi_slots']) for r in rows] == [(OTHER, 'investigator', '2')]
-    assert rows[0]['match_basis'] == 'product_field' and rows[0]['cart_products'] == 'YESCARTA'
-    text = ind.research_rows(research('22', [], OTHER, '5.00', ['Other drug'], 'CAR T registry'), {OTHER}, SCAN)
-    assert text[0]['role'] == 'recipient_only' and text[0]['match_basis'] == 'study_or_context_text'
-    named = ind.research_rows(research('23', [OTHER], '', '5.00', ['Kymriah'], 'Quillfeather CAR-T pilot',
-                                       last_names=['Quillfeather']), {OTHER}, SCAN)
-    assert named[0]['study_name'] == '' and named[0]['study_name_screen'] == 'failed'
-    assert ind.screen_study('Trial at 12 Example Street', []) == 'failed'
-    assert ind.screen_study('Dr. Example trial', []) == 'failed'
-    assert ind.screen_study('A Phase 1 Study of KTE-X19', ['Ada', 'Quill']) == 'passed'
-    assert ind.screen_study('  ', []) == 'blank'
+    assert ind.manufacturers_named('') == []
 
 
 def test_statement_parsing():
@@ -111,6 +80,8 @@ def test_paper_and_author_rows():
     missing = ind.paper_row('101', None, BATCH)
     assert missing['pubmed_record_status'] == 'not_returned' and missing['coi_statement_present'] == ''
     assert ind.author_row({**link, 'pmid': '101'}, None, BATCH)['named_with_cart_manufacturer'] == ''
+    tracked = [c['column'] for c in ind.paper_columns() if not c['restricted']]
+    assert 'coi_statement' not in tracked and 'coi_statement_present' in tracked
 
 
 def test_author_name_forms():
@@ -125,62 +96,32 @@ def test_author_name_forms():
     assert ind.manufacturers_named('a legend of the field') == []
 
 
-def test_universe_and_core_new_summaries():
+def test_parse_articles_reads_statement_authors_and_revision():
+    xml = (b'<PubmedArticleSet><PubmedArticle><MedlineCitation><PMID>100</PMID>'
+           b'<DateRevised><Year>2025</Year><Month>01</Month><Day>02</Day></DateRevised>'
+           b'<Article><AuthorList><Author><LastName>Quill</LastName><ForeName>Ada B</ForeName><Initials>AB</Initials>'
+           b'<AffiliationInfo><Affiliation>Example University</Affiliation></AffiliationInfo></Author></AuthorList></Article>'
+           b'<CoiStatement>A.B.Q. consults for  Kite.</CoiStatement></MedlineCitation></PubmedArticle></PubmedArticleSet>')
+    parsed = ind.parse_articles(xml)
+    assert parsed['100']['coi'] == 'A.B.Q. consults for Kite.' and parsed['100']['revised'] == '2025-01-02'
+    assert parsed['100']['kind'] == 'journal_article'
+    assert parsed['100']['authors'] == [{'last': 'Quill', 'fore': 'Ada B', 'initials': 'AB', 'collective': '',
+                                         'affiliations': ['Example University']}]
+
+
+def test_core_new_rows():
     links = [{'npi': OTHER, 'pmid': '1', 'link_table': 'universe_authorships', 'statement_status': 'author_named',
               'named_with_cart_manufacturer': '1', 'cart_manufacturers_named_for_author': 'Autolus',
               'own_affiliation_cart_manufacturer': '0', 'retrieved_at_utc': 'T'},
              {'npi': CORE, 'pmid': '2', 'link_table': 'new_authorships', 'statement_status': 'no_statement',
               'named_with_cart_manufacturer': '', 'cart_manufacturers_named_for_author': '',
               'own_affiliation_cart_manufacturer': '0', 'retrieved_at_utc': 'T'}]
-    features = [ind.ownership_features(OTHER, []), ind.ownership_features(CORE, [])]
-    research = [{'npi': OTHER, 'cart_product_mentioned': '1', 'pi_slots': '1', 'record_pi_count': '1', 'nct_id': 'NCT1',
-                 'manufacturer': 'Autolus Inc'}]
-    rows = ind.universe_rows(features, research, links, {CORE})
-    assert [r['npi'] for r in rows] == [OTHER] and rows[0]['groups_in_both_research_and_disclosure'] == '1'
-    assert rows[0][f'cart_product_research_sole_pi_rows_{P}'] == '1'
     new = ind.core_new_rows(links, {CORE})
     assert [(r['npi'], r['new_paper_links'], r['new_paper_undetermined']) for r in new] == [(CORE, '1', '1')]
+    assert new[0]['new_paper_disclosed_cart_manufacturer_groups'] == ''
 
 
-def test_research_by_year():
-    core_row = {'npi': CORE, 'record_id': '1', 'program_year': '2022', 'cart_product_mentioned': '0', 'cart_text_match': '1',
-                'pi_slots': '', 'record_pi_count': '2', 'lymphoma_cart_product_mentioned': '0', 'cart_products': 'KYMRIAH',
-                'products': 'Other drug', 'amount_usd': '10.5', 'study_name': 'Invented CAR-T registry', 'nct_id': '',
-                'manufacturer': 'Novartis Pharmaceuticals Corporation'}
-    other = ind.research_rows(research('2', [OTHER], '', '200.00', ['Breyanzi'], 'Invented trial'), {OTHER}, SCAN)
-    rows = ind.research_by_year([core_row], other, {CORE})
-    assert len(rows) == 14 and {r['source_table'] for r in rows if r['npi'] == CORE} == {ind.CORE_RESEARCH}
-    c = next(r for r in rows if r['npi'] == CORE and r['program_year'] == '2022')
-    assert (c['text_only_rows'], c['product_field_rows'], c['text_only_record_usd'], c['product_field_brands']) == ('1', '0', '10.50', '')
-    o = next(r for r in rows if r['npi'] == OTHER and r['program_year'] == '2023')
-    assert (o['product_field_sole_pi_rows'], o['lymphoma_product_rows'], o['manufacturer_groups']) == ('1', '1', 'Kite/Gilead')
-    division = ind.research_division_rows(rows, {CORE: 'core', OTHER: 'affiliate_A'})
-    assert next(r for r in division if r['division_group'] == 'affiliates' and r['program_year'] == '2023')['npis_with_product_field_record'] == '1'
-
-
-def test_new_rows_drops_published_and_internal_duplicates():
-    rows = [{'npi': OTHER, 'record_id': '1'}, {'npi': OTHER, 'record_id': '1'}, {'npi': OTHER, 'record_id': '2'}]
-    kept, dropped = new_rows(rows, ['npi', 'record_id'], {(OTHER, '2')})
-    assert kept == [rows[0]] and dropped == 2
-
-
-def general_record(npi, year, amount, nature, any_slot='1', cart_only='0', pure_play='0', direct='1'):
-    return {'npi': npi, 'record_id': npi[-1] + year + amount, 'program_year': year, 'amount_usd': amount,
-            'manufacturer_id': '7', 'nature_class': nature, 'any_slot': any_slot, 'cart_only': cart_only,
-            'lymphoma_only': cart_only, 'pure_play_payer': pure_play, 'direct_payment': direct}
-
-
-def test_yearly_tables():
-    rows = ind.general_by_year([general_record(OTHER, '2022', '2500.00', 'services', cart_only='1'),
-                                general_record(OTHER, '2022', '40.10', 'hospitality_education', direct='0')])
-    assert len(rows) == 7 and [r['year_status'] for r in rows].count('records_in_year') == 1
-    year = next(r for r in rows if r['program_year'] == '2022')
-    assert (year['cart_any_slot_rows'], year['cart_only_usd'], year['cart_only_services_usd']) == ('2', '2500.00', '2500.00')
-    assert year['cart_only_direct_services_usd'] == '2500.00' and year['cart_only_hospitality_education_usd'] == '0.00'
-    assert next(r for r in rows if r['program_year'] == '2019')['usd'] == '0.00'
-    division = ind.division_year_rows(rows, {OTHER: 'affiliate_A'})
-    cell = next(r for r in division if r['division_group'] == 'affiliates' and r['program_year'] == '2022')
-    assert (cell['cart_only_npis_paid'], cell['cart_only_services_usd']) == ('1', '2500.00')
+def test_ties_by_year():
     links = [{'npi': CORE, 'pmid': '1', 'statement_status': 'author_named', 'named_with_cart_manufacturer': '1',
               'cart_manufacturers_named_for_author': 'Novartis', 'retrieved_at_utc': 'T'},
              {'npi': CORE, 'pmid': '2', 'statement_status': 'no_statement', 'named_with_cart_manufacturer': '',
@@ -188,6 +129,40 @@ def test_yearly_tables():
     ties = ind.ties_by_year(links, {'1': '2023', '2': '2023'})
     assert len(ties) == 1 and ties[0]['held_papers'] == '2' and ties[0]['papers_determinable'] == '1'
     assert ties[0]['papers_named_with_novartis'] == '1' and ties[0]['papers_named_with_kite_gilead'] == '0'
+    assert [r['publication_year'] for r in ind.ties_by_year(links, {'1': '2023', '2': '2024'})] == ['2023', '2024']
+
+
+def test_new_rows_drops_published_and_internal_duplicates():
+    rows = [{'npi': OTHER, 'pmid': '1'}, {'npi': OTHER, 'pmid': '1'}, {'npi': OTHER, 'pmid': '2'}]
+    kept, dropped = new_rows(rows, ['npi', 'pmid'], {(OTHER, '2')})
+    assert kept == [rows[0]] and dropped == 2
+
+
+def test_fingerprint_ignores_row_order_and_sees_every_cell():
+    rows = [{'npi': '2', 'value': 'b'}, {'npi': '1', 'value': 'a'}]
+    assert ind.fingerprint(rows, ['npi']) == ind.fingerprint(rows[::-1], ['npi'])
+    assert ind.fingerprint(rows, ['npi']) != ind.fingerprint([rows[0], {**rows[1], 'value': 'c'}], ['npi'])
+
+
+def test_retired_local_files_are_not_logged_or_hashed(tmp_path, monkeypatch):
+    interim = tmp_path / 'interim'
+    for module in (base, cli):
+        monkeypatch.setattr(module, 'INTERIM', interim)
+        monkeypatch.setattr(module, 'RESTRICTED', interim / 'restricted_terms')
+    monkeypatch.setattr(base, 'RAW', tmp_path / 'raw')
+    for name in ['open_payments_2019', 'kept_input']:
+        base.dump(interim / 'local_inputs' / 'industry' / f'{name}.json',
+                  {'source_id': f'industry:local:{name}', 'retrieved_at_utc': '2026-11-20T00:00:00Z'})
+    assert [r['source_id'] for r in base.request_log('industry')] == ['industry:local:kept_input']
+    assert base.retired(interim / 'industry' / 'scan_2019.json') and base.retired(interim / 'industry' / 'research_rows_2025.csv')
+    assert not base.retired(interim / 'industry' / 'audit' / 'reads.py') and not base.retired(tmp_path / 'raw' / 'industry' / 'a.xml')
+    published = {ind.PAPERS}
+    assert cli.leftover(interim / 'local_inputs' / 'industry' / 'open_payments_2019.json', published)
+    assert cli.leftover(interim / 'dictionary' / 'a_removed_table.json', published)
+    assert cli.leftover(interim / 'restricted_terms' / 'a_removed_table__restricted.csv', published)
+    assert not cli.leftover(interim / 'dictionary' / f'{ind.PAPERS}.json', published)
+    assert not cli.leftover(interim / 'restricted_terms' / f'{ind.PAPERS}__restricted.csv', published)
+    assert not cli.leftover(interim / 'metadata' / 'industry.json', published)
 
 
 def fixture(tmp_path):
@@ -197,63 +172,21 @@ def fixture(tmp_path):
     write_csv(root / '2026-10-09' / 'hcps.csv', [{'npi': CORE, 'hcp_id': 'NPI' + CORE}])
     write_csv(root / '2026-10-09' / 'publications.csv', [{'pmid': '100', 'publication_year': '2024'}])
     write_csv(root / '2026-10-09' / 'authorships.csv', [{'npi': CORE, 'pmid': '100', 'author_position': '1', 'last_name_as_indexed': 'Quill'}])
-    write_csv(root / '2026-11-11' / 'general_payments_2019_2025.csv', [{'record_id': '900'}])
-    write_csv(root / '2026-11-19' / 'universe_cart_general_payments_2019_2025.csv', [{'record_id': '901'}])
-    write_csv(root / '2026-11-11' / 'research_payments_2019_2025.csv',
-              [{'npi': CORE, 'record_id': '20', 'cart_product_mentioned': '1', 'pi_slots': '1', 'record_pi_count': '1',
-                'nct_id': 'NCT1', 'manufacturer': 'Kite Pharma, Inc.', 'program_year': '2021', 'amount_usd': '1000.0',
-                'cart_text_match': '0', 'lymphoma_cart_product_mentioned': '1', 'cart_products': 'YESCARTA',
-                'products': 'Yescarta', 'study_name': 'Invented study'}])
-    write_csv(root / '2026-11-11' / 'hcp_research_payment_features.csv',
-              [{'npi': CORE, 'cart_research_rows_2019_2025': '1', 'cart_research_record_usd_2019_2025': '1000.0'}])
-    own = [ind.ownership_row(ownership('11', OTHER, 'Example GPO LLC'), SCAN)]
-    feat = [ind.ownership_features(CORE, []), ind.ownership_features(OTHER, own)]
-    res = ind.research_rows(research('21', [OTHER], '', '1000.00', ['Yescarta'], 'Phase 2 study'), {OTHER}, SCAN)
-    article = {'coi': 'A.B.Q. consults for Kite.', 'authors': AUTHORS, 'revised': '2025-01-02'}
-    papers = [ind.paper_row('100', article, BATCH)]
-    links = [ind.author_row(read_csv(root / '2026-10-09' / 'authorships.csv')[0], article, BATCH)]
-    core_rows = ind.core_rows({CORE}, feat, read_csv(root / '2026-11-11' / 'research_payments_2019_2025.csv'), links)
-    summary = {'npi': OTHER, f'cart_product_research_rows_{P}': '1', f'cart_product_research_investigator_rows_{P}': '1',
-               f'cart_product_research_recipient_only_rows_{P}': '0', f'cart_product_research_record_usd_{P}': '1000.00',
-               'cart_product_research_brands': 'YESCARTA', f'cart_product_or_text_research_rows_{P}': '1',
-               f'cart_product_or_text_research_record_usd_{P}': '1000.00'}
-    write_csv(root / '2026-11-19' / 'hcp_universe_research_payment_features.csv', [summary, {**summary, 'npi': CORE}])
-    detail = [general_record(OTHER, '2022', '2500.00', 'services', cart_only='1'),
-              general_record(OTHER, '2022', '40.10', 'hospitality_education', direct='0'),
-              general_record(CORE, '2024', '15.00', 'hospitality_education', any_slot='0', pure_play='1')]
-    write_csv(root / '2026-11-19' / 'universe_cart_general_payments_2019_2025.csv', detail, list(detail[0]))
-    yearly = ind.general_by_year(detail)
-    features = []
-    for npi in [CORE, OTHER]:
-        rows = [r for r in yearly if r['npi'] == npi]
-        f = {'npi': npi}
-        for prefix in ind.YEAR_RULES:
-            f[f'{prefix}_rows_{P}'] = str(sum(int(r[f'{prefix}_rows']) for r in rows))
-            f[f'{prefix}_usd_{P}'] = ind.usd(ind.cents_sum(rows, f'{prefix}_usd'))
-        for prefix in ['cart_only', 'lymphoma_only']:
-            f[f'{prefix}_services_usd_{P}'] = ind.usd(ind.cents_sum(rows, f'{prefix}_services_usd'))
-        f[f'cart_only_direct_services_usd_{P}'] = ind.usd(ind.cents_sum(rows, 'cart_only_direct_services_usd'))
-        features.append(f)
-    write_csv(root / '2026-11-19' / 'hcp_universe_general_payment_features.csv', features, list(features[0]))
-    write_csv(root / '2026-11-11' / 'hcp_general_payments_by_year.csv',
-              [{'npi': CORE, 'program_year': str(y), 'cart_product_rows': '0', 'cart_product_usd': '0'} for y in ind.YEARS])
-    division = ind.division_year_rows(yearly, {CORE: 'core', OTHER: 'affiliate_A'})
-    ties = ind.ties_by_year(links, {'100': '2024'})
     write_csv(root / ind.SNAPSHOT / 'new_publications.csv', [{'pmid': '200'}])
     write_csv(root / ind.SNAPSHOT / 'universe_authorships.csv', [{'npi': OTHER, 'pmid': '100', 'author_position': '2', 'last_name_as_indexed': 'Marsh'}])
     write_csv(root / ind.SNAPSHOT / 'new_authorships.csv', [{'npi': CORE, 'pmid': '200', 'author_position': '1', 'last_name_as_indexed': 'Quill'}])
+    article = {'coi': 'A.B.Q. consults for Kite.', 'authors': AUTHORS, 'revised': '2025-01-02'}
     new_article = {'coi': 'A.B.Q. consults for Novartis.', 'authors': AUTHORS, 'revised': '2026-03-01'}
+    papers = [ind.paper_row('100', article, BATCH)]
+    links = [ind.author_row(read_csv(root / '2026-10-09' / 'authorships.csv')[0], article, BATCH)]
+    ties = ind.ties_by_year(links, {'100': '2024'})
     new_papers = [ind.paper_row('200', new_article, BATCH)]
     uni_links = [{**ind.author_row(read_csv(root / ind.SNAPSHOT / 'universe_authorships.csv')[0], article, BATCH),
                   'link_table': 'universe_authorships', 'is_core': '0'},
                  {**ind.author_row(read_csv(root / ind.SNAPSHOT / 'new_authorships.csv')[0], new_article, BATCH),
                   'link_table': 'new_authorships', 'is_core': '1'}]
-    uni_summary = ind.universe_rows(feat, res, uni_links, {CORE})
     core_new = ind.core_new_rows(uni_links, {CORE})
-    research_year = ind.research_by_year(read_csv(root / '2026-11-11' / 'research_payments_2019_2025.csv'), res, {CORE})
-    research_division = ind.research_division_rows(research_year, {CORE: 'core', OTHER: 'affiliate_A'})
-    for table, rows in zip(ind.TABLES, [own, feat, res, papers, links, core_rows, yearly, division, ties, new_papers, uni_links,
-                                        uni_summary, core_new, research_year, research_division]):
+    for table, rows in zip(ind.TABLES, [papers, links, ties, new_papers, uni_links, core_new]):
         public = [c['column'] for c in ind.COLUMNS[table]() if not c['restricted']]
         write_csv(root / ind.SNAPSHOT / f'{table}.csv', [{k: r[k] for k in public} for r in rows], public)
     return root
@@ -265,25 +198,34 @@ def test_check_passes_and_catches_broken_tables(tmp_path, monkeypatch):
     monkeypatch.setattr(ind, 'HEADLINE', ind.headline(tables))
     monkeypatch.setattr(ind, 'FINGERPRINTS', {t: ind.fingerprint(rows, ind.KEYS[t]) for t, rows in tables.items()})
     assert not {k: v for k, v in ind.check(root).items() if v}
-    path = root / ind.SNAPSHOT / f'{ind.RESEARCH}.csv'
+    assert ind.HEADLINE['core_hcps_named_with_cart_manufacturer'] == 1 and ind.HEADLINE['non_core_npis_with_links'] == 1
+
+    path = root / ind.SNAPSHOT / f'{ind.AUTHORS}.csv'
     rows = read_csv(path)
     write_csv(path, rows + rows, list(rows[0]))
     found = ind.check(root)
-    assert found[f'industry_{ind.RESEARCH}_duplicate_keys'] == 1
-    assert found['industry_research_reconciles_with_2026_11_19_summary'] > 0
-    assert found['industry_headline_research_rows'] == 1
-    write_csv(path, [{**rows[0], 'record_id': '20', 'npi': CORE}], list(rows[0]))
-    found = ind.check(root)
-    assert found['industry_research_npi_is_core'] == 1 and found[f'industry_{ind.RESEARCH}_overlaps_earlier_snapshot'] == 1
-    write_csv(path, [{**rows[0], 'nct_id': 'NCT99999999'}], list(rows[0]))
-    found = {k: v for k, v in ind.check(root).items() if v}
-    assert list(found) == [f'industry_{ind.RESEARCH}_fingerprint']
+    assert found[f'industry_{ind.AUTHORS}_duplicate_keys'] == 1 and found['industry_headline_core_author_links'] == 1
+    assert found['industry_ties_by_year_recompute'] == 1 and found['industry_ties_by_year_sums_equal_author_links'] > 0
+    write_csv(path, [{**rows[0], 'named_with_cart_manufacturer': '0'}], list(rows[0]))
+    assert ind.check(root)['industry_author_rows_consistent'] == 1
     write_csv(path, rows, list(rows[0]))
+
+    paper_path = root / ind.SNAPSHOT / f'{ind.PAPERS}.csv'
+    papers = read_csv(paper_path)
+    write_csv(paper_path, [{**papers[0], 'pubmed_date_revised': '2025-01-03'}], list(papers[0]))
+    found = {k: v for k, v in ind.check(root).items() if v}
+    assert list(found) == [f'industry_{ind.PAPERS}_fingerprint']
+    write_csv(paper_path, [{**papers[0], 'coi_cart_manufacturer_count': '2'}], list(papers[0]))
+    assert ind.check(root)['industry_paper_counts_consistent'] == 1
+    write_csv(paper_path, papers, list(papers[0]))
+
     new_path = root / ind.SNAPSHOT / f'{ind.NEW_PAPERS}.csv'
     new_rows_ = read_csv(new_path)
     write_csv(new_path, [{**new_rows_[0], 'pmid': '100'}], list(new_rows_[0]))
-    assert ind.check(root)['industry_paper_tables_overlap'] == 1
+    found = ind.check(root)
+    assert found['industry_paper_tables_overlap'] == 1 and found['industry_new_papers_not_new_publications'] == 1
     write_csv(new_path, new_rows_, list(new_rows_[0]))
+
     uni_path = root / ind.SNAPSHOT / f'{ind.UNIVERSE_AUTHORS}.csv'
     uni = read_csv(uni_path)
     write_csv(uni_path, uni + [{**uni[0], 'npi': CORE, 'is_core': '1'}], list(uni[0]))
@@ -291,12 +233,29 @@ def test_check_passes_and_catches_broken_tables(tmp_path, monkeypatch):
     assert found['industry_author_tables_overlap'] == 1 and found['industry_universe_links_not_link_tables'] == 1
     write_csv(uni_path, uni, list(uni[0]))
     assert not {k: v for k, v in ind.check(root).items() if v}
-    feature_path = root / ind.SNAPSHOT / f'{ind.OWNERSHIP_FEATURES}.csv'
-    features = read_csv(feature_path)
-    write_csv(feature_path, [{**features[0], f'ownership_rows_{P}': '3'}] + features[1:], list(features[0]))
-    assert ind.check(root)['industry_ownership_features_recompute'] == 1
-    year_path = root / ind.SNAPSHOT / f'{ind.BY_YEAR}.csv'
-    yearly = read_csv(year_path)
-    write_csv(year_path, [{**yearly[0], 'cart_any_slot_usd': '0.01'}] + yearly[1:], list(yearly[0]))
+
+    ties_path = root / ind.SNAPSHOT / f'{ind.TIES_BY_YEAR}.csv'
+    ties = read_csv(ties_path)
+    write_csv(ties_path, [{**ties[0], 'held_papers': '3'}], list(ties[0]))
     found = ind.check(root)
-    assert found['industry_by_year_recompute'] == 1 and found['industry_by_year_sums_equal_2026_11_19_features'] > 0
+    assert found['industry_ties_by_year_recompute'] == 1 and found['industry_ties_by_year_sums_equal_author_links'] == 1
+    write_csv(ties_path, ties, list(ties[0]))
+
+    core_new_path = root / ind.SNAPSHOT / f'{ind.CORE_NEW}.csv'
+    core_new = read_csv(core_new_path)
+    write_csv(core_new_path, [{**core_new[0], 'new_paper_links': '2'}], list(core_new[0]))
+    assert ind.check(root)['industry_core_new_recompute'] == 1
+    write_csv(core_new_path, core_new, list(core_new[0]))
+
+    (root / '2026-10-09' / 'authorships.csv').unlink()
+    assert ind.check(root) == {'industry_files_present': 1}
+
+
+def test_check_reads_no_payment_snapshot(tmp_path, monkeypatch):
+    """check() passes on a directory that has no 2026-11-11 folder and no payment table of 2026-11-19."""
+    root = fixture(tmp_path)
+    tables = {t: read_csv(root / ind.SNAPSHOT / f'{t}.csv') for t in ind.TABLES}
+    monkeypatch.setattr(ind, 'HEADLINE', ind.headline(tables))
+    monkeypatch.setattr(ind, 'FINGERPRINTS', {t: ind.fingerprint(rows, ind.KEYS[t]) for t, rows in tables.items()})
+    assert not (root / '2026-11-11').exists() and not (root / '2026-11-19').exists()
+    assert not {k: v for k, v in ind.check(root).items() if v}

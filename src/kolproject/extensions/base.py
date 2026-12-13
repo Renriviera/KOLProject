@@ -8,6 +8,7 @@ columns from sources that restrict reuse in a local companion file that Git igno
 """
 from __future__ import annotations
 
+import fnmatch
 import hashlib
 import json
 import threading
@@ -28,7 +29,11 @@ INTERIM = ROOT / 'Data' / 'interim' / SNAPSHOT
 RESTRICTED = INTERIM / 'restricted_terms'
 RAW = ROOT / 'Data' / 'raw' / SNAPSHOT
 MANIFESTS = ROOT / 'Data' / 'manifests' / SNAPSHOT
-EARLIER_SNAPSHOTS = ['2026-10-09', '2026-10-15', '2026-10-24', '2026-11-11', '2026-11-19']
+EARLIER_SNAPSHOTS = ['2026-10-09', '2026-10-15', '2026-10-24', '2026-11-19']
+# Local files left behind by the Open Payments tables removed from this snapshot on 2026-12-13 (paths under INTERIM).
+# They stay on disk, outside Git, and are no longer read, logged or hashed.
+RETIRED_LOCAL = ['local_inputs/industry/open_payments_*.json', 'industry/scan_*.json', 'industry/ownership_rows_*.csv',
+                 'industry/research_rows_*.csv']
 
 # Source keys a column may name. Kite and Bristol Myers Squibb locator content is never tracked.
 SOURCES = EARLIER_SOURCES | {'europe_pmc', 'pubmed', 'orcid', 'careset', 'ash', 'nber'}
@@ -100,11 +105,18 @@ def log_local(module, name, path, obtained, release='', sha256=None, note=''):
     return record
 
 
+def retired(path):
+    """True for a local file listed in RETIRED_LOCAL."""
+    path = Path(path)
+    return path.is_relative_to(INTERIM) and any(fnmatch.fnmatchcase(path.relative_to(INTERIM).as_posix(), pattern)
+                                                for pattern in RETIRED_LOCAL)
+
+
 def request_log(module):
     """Every frozen request and local input of one module, oldest first."""
     records = [load(p) for p in sorted((RAW / module).glob('*.meta.json'))] if (RAW / module).exists() else []
     local = INTERIM / 'local_inputs' / module
-    records += [load(p) for p in sorted(local.glob('*.json'))] if local.exists() else []
+    records += [load(p) for p in sorted(local.glob('*.json')) if not retired(p)] if local.exists() else []
     return sorted(records, key=lambda r: (r['retrieved_at_utc'], r['source_id']))
 
 
@@ -183,5 +195,5 @@ def write_module_metadata(module, metadata):
 __all__ = ['CENTERS', 'DIVISION_GROUPS', 'EARLIER_SNAPSHOTS', 'INTERIM', 'LABEL_VERSION', 'MANIFESTS', 'OUT',
            'PROCESSED', 'RAW', 'RESTRICTED', 'RESTRICTED_SOURCES', 'ROOT', 'SNAPSHOT', 'SOURCES', 'UNIVERSE',
            'UNIVERSE_SNAPSHOT', 'centers', 'column', 'dump', 'duplicates', 'existing_keys', 'fetch', 'load',
-           'log_local', 'money', 'new_rows', 'now', 'number', 'publish', 'read_csv', 'request_log', 'sha', 'universe',
-           'whole', 'write_csv', 'write_module_metadata']
+           'log_local', 'money', 'new_rows', 'now', 'number', 'publish', 'read_csv', 'request_log', 'retired', 'sha',
+           'universe', 'whole', 'write_csv', 'write_module_metadata']

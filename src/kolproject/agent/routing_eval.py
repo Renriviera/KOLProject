@@ -11,7 +11,7 @@ the share that passed, by group, with the time each answer took. It reads the pa
 model; nothing leaves this machine.
 
 The skill is counted right when it is one of those the question lists, or when the answer ran the queries the
-question requires (a profile skill may also run the payment, prescribing, ties and referral queries).
+question requires (a profile skill may also run the prescribing, ties and referral queries).
 
 There are two sets. `routing_set.json` is the working set: the prompt and the skills were adjusted against its
 failures, so its score flatters the agent. `routing_holdout.json` was written before the agent saw it and is

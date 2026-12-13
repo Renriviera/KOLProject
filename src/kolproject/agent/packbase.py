@@ -12,8 +12,8 @@ from pathlib import Path
 
 from .paths import DB, PACK, PROCESSED
 
-SNAPSHOTS = {'cohort': '2026-10-09', 'utilization': '2026-10-15', 'divisions': '2026-10-24', 'payments': '2026-11-11',
-             'volume': '2026-11-19', 'extensions': '2026-11-20'}
+SNAPSHOTS = {'cohort': '2026-10-09', 'utilization': '2026-10-15', 'divisions': '2026-10-24', 'volume': '2026-11-19',
+             'extensions': '2026-11-20'}
 SCOPES = ('hcp', 'community', 'community_core', 'center', 'division_group')
 DIVISION_GROUP_NAMES = ('core', 'affiliates', 'referring', 'other')
 

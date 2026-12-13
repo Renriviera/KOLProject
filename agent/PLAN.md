@@ -3,6 +3,12 @@
 Status on 2026-11-20: **built and running locally.** Phases 0 to 5 are done; section 8 lists what was checked
 and what is still open. [`README.md`](README.md) has the run instructions.
 
+**Change on 2026-12-13: all CMS Open Payments data was removed from the tool.** Industry payments to clinicians,
+research payments and ownership interests are no longer in the pack, and the `industry-payments` skill, its nine
+queries, the `PAYMENTS` caveat and the research-dollar map links are gone. The tables below describe the tool as
+it is now. The build history in section 8 is left as written and still mentions payment views that no longer
+exist.
+
 **Use:** an academic, non-commercial demonstration. Medical Science Liaisons and a marketing team are the
 imagined audience that shapes the questions; the tool is not deployed to either.
 
@@ -12,8 +18,8 @@ A local web tool. The user types a question; the agent answers by **choosing vie
 
 - **Top: a map of the United States** (state outlines, ZIP outlines when zoomed in) with CAR-T centers and HCPs at
   their real locations. The agent moves the map to the community, center or HCP in question, removes everything
-  irrelevant, highlights leaders (PageRank) or main centers, and picks which links to draw: co-authorship,
-  shared patients, or research dollars.
+  irrelevant, highlights leaders (PageRank) or main centers, and picks which links to draw: co-authorship
+  or shared patients.
 - **Below: a flexible canvas** of charts, tables and short text that answers the question.
 
 The agent only shows views and does simple arithmetic (sum, share, difference, percent change, rank). It runs no
@@ -59,18 +65,17 @@ returns the playbook plus the exact signatures of the queries that skill may run
 
 | Skill | Answers | Default links on the map | Queries |
 |---|---|---|---|
-| `community-view` | Members, leaders, anchor centers, growth, comparison of two communities | co-authorship | 9, and 17 topic queries |
-| `hcp-profile` | One clinician: papers, co-authors, payments, ties, prescribing, referral links | co-authorship | 8, and 15 topic queries |
-| `center-profile` | A center or the centers in a state: people, Medicare CAR-T stays | none | 8, and 23 topic queries |
+| `community-view` | Members, leaders, anchor centers, growth, comparison of two communities | co-authorship | 9, and 8 topic queries |
+| `hcp-profile` | One clinician: papers, co-authors, ties, prescribing, referral links | co-authorship | 7, and 8 topic queries |
+| `center-profile` | A center or the centers in a state: people, Medicare CAR-T stays | none | 8, and 14 topic queries |
 | `referral-flow` | Where a center's shared patients come from, year-to-year flow, out-of-region share, links to core HCPs | shared patients | 15 |
-| `industry-payments` | Transfers of value by year, product, manufacturer, month; research payments; ownership | research dollars | 9 |
-| `disclosed-ties` | Companies named with an author in conflict-of-interest statements, next to reported payments | co-authorship | 5 |
+| `disclosed-ties` | Companies named with an author in conflict-of-interest statements on papers | co-authorship | 3 |
 | `prescribing-claims` | Medicare Part D and Part B, Medicaid, hospital CAR-T stays, national spending | none | 11 |
-| `product-timeline` | CAR-T medication facts, approval dates, payments and national spending by product | none | 4 |
+| `product-timeline` | CAR-T medication facts, approval dates and national spending by product | none | 3 |
 | `scope-and-help` | What can I ask; out-of-scope and methods questions | unchanged | 1 |
 
 **A wrong skill should still show the right view.** The model is told to choose the skill by what is asked
-(payments, prescribing, ties, shared patients), not by who it is about, but it sometimes opens the profile of
+(prescribing, ties, shared patients), not by who it is about, but it sometimes opens the profile of
 the community, hospital or person instead. The three profile skills may therefore also run the topic queries
 (`ALSO` in `queries.py`), listed in short form at the end of the skill text, and the map then draws that topic's
 links. Without this the model answered from the profile, or said the figures were "not published".
@@ -134,10 +139,6 @@ and describing things. Both are built only from published snapshot tables.
 | `dim_product`, `product_event`, `manufacturer` | product; dated event; company group | 7; 25; 7 |
 | `pub`, `authorship`, `hcp_pub_year`, `hcp_pub_summary` | paper; HCP x paper; HCP x year; HCP | 4,062; 6,947; 3,167; 1,117 |
 | `coauthor_pair`, `coauthor_pair_year` | HCP pair; pair x year | 17,437; 27,018 |
-| `pay_general_record`, `pay_general_record_brand` | payment record; record x brand | 39,655; 29,750 |
-| `pay_general_year`, `pay_general_hcp_mfr_year` | HCP x year; HCP x company x year | 39,781; 10,829 |
-| `pay_research_record`, `pay_research_year`, `pay_research_hcp_center_year` | record; HCP x year; investigator x hospital x year | 19,790; 4,732; 482 |
-| `ownership` | record | 606 |
 | `tie_paper`, `tie_author_paper`, `tie_author_group`, `tie_hcp_year` | paper; HCP x paper; HCP x company; HCP x year | 4,062; 6,984; 4,825; 3,174 |
 | `mcr_partb_year` | HCP x year, Medicare Part B drug and non-drug payment 2017 to 2024 | 140,080 |
 | `mcr_marker_year` | HCP x year x code, Part B lymphoma drug and infusion rows | 79,992 |
@@ -149,10 +150,12 @@ and describing things. Both are built only from published snapshot tables.
 | `ref_hcp`, `ref_hcp_change_year` | HCP; HCP x year | 17,510; 70,700 |
 | `ref_center_year`, `ref_region_center_year` | center x year; region x center x year | 1,038; 11,083 |
 | `ref_core_links`, `ref_core_senders`, `ref_group_year`, `ref_reach_group_year` | links to core HCPs; division-group totals | 6,597; 2,079; 24; 24 |
-| `card`, `alias` | text card; lookup name | 21,873; 56,947 |
+| `card`, `alias` | text card; lookup name | 21,861; 56,947 |
 
 ### 5.2 Left out on purpose
 
+- All CMS Open Payments data: general payments, research payments and ownership interests (removed 2026-12-13).
+  The build fails if a table named `pay_*` or `ownership`, or one built from those sources, is in the pack.
 - Anything commercial: hospital price-file remittance counts and the New York, California and Florida all-payer
   tables.
 - Method diagnostics: community stability, perturbation, movers, backtests, composite scores.
@@ -174,8 +177,7 @@ earlier draft is kept beside it as `cart_products.draft.json`.
 What it enables, stated honestly:
 
 - Vertical approval markers on any time chart (`options.markers`); a one-product chart gets them by default.
-- A split by product where the data names the product: industry payments (per year, per month) and national
-  Medicare and Medicaid spending.
+- A split by product where the data names the product: national Medicare and Medicaid spending.
 - **Not** a split of physician or hospital claims by product: Medicare's hospital group covers all CAR-T products
   together and physician claims carry almost no CAR-T rows. The agent says so (caveat `NOT_PRODUCT_SPECIFIC`).
 
@@ -224,7 +226,6 @@ tables it reads and the years covered. Most take `scope` (`hcp`, `community`, `c
 |---|---|---|---|
 | Co-authorship | line between two HCPs | shared papers | years covered |
 | Shared patients | arrow from HCP to center | shared Medicare patients | the year, and "Any condition, Medicare fee-for-service only. Not CAR-T referrals." with the CareSet credit |
-| Research dollars | dashed line from investigator to the hospital on the payment; circle size = payments received | whole-study dollars | years, "amounts reported by manufacturers" |
 
 ### 6.2 Canvas below the map
 

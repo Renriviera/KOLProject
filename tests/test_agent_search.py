@@ -126,8 +126,8 @@ def ids(found):
 
 def test_card_types_counts_and_shape(pack):
     assert pack['counts'] == {'hcp': 12, 'center': 6, 'community': 4, 'product': 2, 'manufacturer': 3, 'product_event': 4,
-                              'caveat': 8, 'glossary': len(cards.GLOSSARY) + 1, 'inventory': 2}
-    assert pack['counts']['glossary'] >= 25
+                              'caveat': 7, 'glossary': len(cards.GLOSSARY) + 1, 'inventory': 2}
+    assert pack['counts']['glossary'] >= 22  # three terms on industry payments went with the Open Payments data
     for card in pack['cards'].values():
         assert set(card) == {'id', 'type', 'title', 'text', 'facets', 'refs', 'sources', 'as_of'}
         assert card['id'].startswith(card['type'] + ':') and card['title'] and card['text'] and card['sources']
@@ -248,13 +248,13 @@ def test_facts_are_appended_and_paper_cards_appear(tmp_path):
     con.execute('create table pub (pmid text primary key, title text, journal text, year integer)')
     con.execute("insert into pub values ('70000001', 'An invented trial of cell therapy', 'Journal of Examples', 2021)")
     con.execute("insert into pub values ('70000002', 'A second invented paper.', null, null)")
-    facts = {('hcp', '9000000001'): ['Named on 3 invented papers from 2019 to 2021', 'Received 2 payments in 2023.'],
+    facts = {('hcp', '9000000001'): ['Named on 3 invented papers from 2019 to 2021', 'Linked to 2 invented centers in 2023.'],
              ('community', '14'): ['One isolated fact.'], ('center', '990001'): ['Had 12 stays in 2023.'],
              ('product', 'Zelvora'): ['National spending fact.'], ('manufacturer', 'Arbor/Helix'): ['Paid 5 HCPs in 2023.'],
              ('hcp', 'missing'): ['Ignored.'], ('place', 'TX'): ['Ignored too.']}
-    built = {c['id']: c for c in cards.build_cards(con, facts, {'hcp': ['pub', 'pay_general_year']})}
-    assert built['hcp:9000000001']['text'].endswith('Named on 3 invented papers from 2019 to 2021. Received 2 payments in 2023.')
-    assert built['hcp:9000000001']['sources'][-2:] == ['pub', 'pay_general_year']
+    built = {c['id']: c for c in cards.build_cards(con, facts, {'hcp': ['pub', 'tie_hcp_year']})}
+    assert built['hcp:9000000001']['text'].endswith('Named on 3 invented papers from 2019 to 2021. Linked to 2 invented centers in 2023.')
+    assert built['hcp:9000000001']['sources'][-2:] == ['pub', 'tie_hcp_year']
     assert built['community:isolated']['text'].endswith('One isolated fact.')
     assert built['center:990001']['text'].endswith('Had 12 stays in 2023.')
     assert built['product:Zelvora']['text'].endswith('National spending fact.')
@@ -467,7 +467,7 @@ def test_search_cards_kinds_and_facets(pack):
     listed = search.search_cards('who is in the Halden orbit', None, con)
     assert ids(listed)[:3] == ['community:1', 'center:990001', 'hcp:9000000001'] and listed[0]['score'] == 0.0
     assert search.parse_query('the Northgate group in Minnesota', search.index_for(con))[1:3] == ('MN', '2')
-    assert search.parse_query('Washington University papers')[1] is None and search.parse_query('payments in OR')[1] == 'OR'
+    assert search.parse_query('Washington University papers')[1] is None and search.parse_query('prescribers in OR')[1] == 'OR'
 
 
 @pytest.mark.parametrize('query', [
@@ -504,7 +504,7 @@ def test_real_dev_pack_when_present():
         count = lambda sql: con.execute(sql).fetchone()[0]
         assert count("select count(*) from card where type = 'hcp'") == count('select count(*) from dim_hcp')
         assert count("select count(*) from card where type = 'center'") == count('select count(*) from dim_center')
-        assert count("select count(*) from card where type = 'caveat'") == 8
+        assert count("select count(*) from card where type = 'caveat'") == 7
         assert count("select count(*) from card where trim(coalesce(text, '')) = ''") == 0
         expected = {('Moffitt orbit', 'community'): '11', ('the Penn group', 'community'): '4', ('MD Anderson', 'community'): '9',
                     ('Yescarta', 'product'): 'Yescarta', ('axi-cel', 'product'): 'Yescarta', ('liso cel', 'product'): 'Breyanzi',

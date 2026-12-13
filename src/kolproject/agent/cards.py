@@ -41,7 +41,7 @@ MONTHS = ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'Augus
 CAVEAT_TOPICS = {
     'REFERRAL': 'referral views and shared patients', 'MEDICARE': 'Medicare figures and blanks',
     'MEDICAID': 'Medicaid figures', 'NOT_PRODUCT_SPECIFIC': 'claims not split by CAR-T product',
-    'PAYMENTS': 'industry payments', 'TIES': 'disclosed ties', 'LABELS': 'division labels and locations',
+    'TIES': 'disclosed ties', 'LABELS': 'division labels and locations',
     'CORE_ONLY': 'communities and PageRank'}
 DIVISION_WORDS = {
     'core': 'core HCP, one of the 500 clinicians at the centre of the CAR-T lymphoma co-authorship network',
@@ -121,21 +121,10 @@ GLOSSARY = [
      'A hospital referral region is one of about 300 areas of the United States that describe where Medicare '
      'patients go for major hospital care. Each HCP and center is placed in one region by ZIP code. Regions '
      "are used to say whether shared patients come from inside or outside a center's area."),
-    ('transfer of value', 'general payment, industry payment, consulting, speaking fee',
-     'A transfer of value is a payment or benefit that a manufacturer reports giving to a clinician, such as '
-     'consulting or speaking fees, meals and travel. The figures here are payments that name a CAR-T product, '
-     '2019 to 2025. Amounts are as reported by manufacturers.'),
-    ('research payment', 'research funding, study payment, principal investigator',
-     'A research payment is money a manufacturer reports paying for a study that names the clinician as an '
-     'investigator. The amount is for the whole study and is often paid to the hospital. It is not personal '
-     'income.'),
     ('disclosed tie', 'conflict of interest, disclosure, COI',
      'A disclosed tie is a company named with an author in the conflict-of-interest statement of a paper. A '
      'missing statement is not evidence of no tie, and a tie to a company is not a tie to one of its CAR-T '
      'products.'),
-    ('ownership interest', 'stock, equity, investment interest',
-     'An ownership interest is a stake in a company, such as stock, that a manufacturer reports a physician or '
-     'a close family member holds. It is reported by year, 2019 to 2025, and is separate from payments.'),
     ('Medicare Part B', 'Part B, outpatient drugs, infusion billing',
      'Medicare Part B pays for doctor services and for drugs given in a clinic or outpatient department, such '
      'as infusions. The database holds Part B payment totals per HCP and billing of lymphoma drugs and '

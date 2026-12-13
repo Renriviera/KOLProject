@@ -1,7 +1,6 @@
 """Check published tables without requiring the excluded source-response caches."""
 import argparse
 from collections import Counter, defaultdict
-from decimal import Decimal
 import hashlib
 from pathlib import Path
 
@@ -16,8 +15,7 @@ def evaluate(root=ROOT, target=500):
     utilization = root / 'Data' / 'processed' / '2026-10-15'
     tables = {
         name: read_csv(cohort / f'{name}.csv')
-        for name in ['hcps', 'publications', 'authorships', 'coauthor_edges',
-                     'general_payments_2024', 'payment_query_status']
+        for name in ['hcps', 'publications', 'authorships', 'coauthor_edges']
     }
     h = tables['hcps']
     hmap = {row['hcp_id']: row for row in h}
@@ -40,11 +38,6 @@ def evaluate(root=ROOT, target=500):
     def invalid_identities(rows):
         return sum((row['hcp_id'], row['npi']) not in identities for row in rows)
 
-    payment_totals = defaultdict(Decimal)
-    payment_rows = Counter()
-    for row in tables['general_payments_2024']:
-        payment_totals[row['hcp_id']] += Decimal(row['amount_usd'])
-        payment_rows[row['hcp_id']] += 1
     service_counts = Counter(row['hcp_id'] for row in detail)
     checks = {
         'hcp_count_mismatch': int(len(h) != target),
@@ -69,16 +62,6 @@ def evaluate(root=ROOT, target=500):
             or int(row['publications_2017_2025']) != len(supported[row['hcp_id']])
             or set(row['supporting_pmids'].split(';')) != supported[row['hcp_id']]
             for row in h),
-        'duplicate_payment_ids': duplicates(tables['general_payments_2024'], ['record_id']),
-        'payment_identity_errors': invalid_identities(tables['general_payments_2024']),
-        'payment_reconciliation_errors': sum(not row['general_payments_usd_2024']
-            or Decimal(row['general_payments_usd_2024']) != payment_totals[row['hcp_id']]
-            or int(row['general_payment_rows_2024']) != payment_rows[row['hcp_id']] for row in h),
-        'incomplete_payment_queries': sum(row['status'] != 'complete'
-            for row in tables['payment_query_status']),
-        'payment_query_coverage_errors': len(identities.symmetric_difference(
-            {(row['hcp_id'], row['npi']) for row in tables['payment_query_status']})),
-        'duplicate_payment_queries': duplicates(tables['payment_query_status'], ['hcp_id']),
         'edge_foreign_key_errors': sum(row['hcp_id_a'] not in hmap
             or row['hcp_id_b'] not in hmap for row in tables['coauthor_edges']),
         'self_edges': sum(row['hcp_id_a'] == row['hcp_id_b'] for row in tables['coauthor_edges']),
@@ -126,83 +109,6 @@ def evaluate(root=ROOT, target=500):
             'duplicate_center_ccns': duplicates(centers, ['ccn']),
             'center_without_evidence': sum(not row['evidence'] for row in centers),
         })
-    research = root / 'Data' / 'processed' / '2026-11-11'
-    research_counts = {}
-    if (research / 'research_payments_2019_2025.csv').exists():
-        rows = read_csv(research / 'research_payments_2019_2025.csv')
-        research_features = read_csv(research / 'hcp_research_payment_features.csv')
-        research_counts = {'research_payments_2019_2025': len(rows), 'hcp_research_payment_features': len(research_features)}
-        research_rows = Counter(row['hcp_id'] for row in rows)
-        research_totals = defaultdict(Decimal)
-        record_amounts = defaultdict(set)
-        for row in rows:
-            research_totals[row['hcp_id']] += Decimal(row['amount_usd'])
-            record_amounts[row['record_id']].add(row['amount_usd'])
-        checks.update({
-            'research_identity_errors': invalid_identities(rows) + invalid_identities(research_features),
-            'duplicate_research_hcp_records': duplicates(rows, ['hcp_id', 'record_id']),
-            'research_unmatched_rows': sum(not row['pi_slots'] and row['is_covered_recipient'] != '1' for row in rows),
-            'research_unexpected_program_year': sum(not 2019 <= int(row['program_year']) <= 2025 for row in rows),
-            'research_record_amount_conflicts': sum(len(values) > 1 for values in record_amounts.values()),
-            'research_lymphoma_flag_errors': sum(row['lymphoma_cart_product_mentioned'] == '1'
-                and row['cart_product_mentioned'] != '1' for row in rows),
-            'research_feature_coverage_errors': len(identities.symmetric_difference(
-                {(row['hcp_id'], row['npi']) for row in research_features})),
-            'duplicate_research_features': duplicates(research_features, ['hcp_id']),
-            'research_reconciliation_errors': sum(
-                int(row['research_rows_2019_2025']) != research_rows[row['hcp_id']]
-                or sum(int(row[f'research_rows_{year}']) for year in range(2019, 2026)) != research_rows[row['hcp_id']]
-                or (row['research_record_usd_2019_2025'] != '') != bool(research_rows[row['hcp_id']])
-                or (row['research_record_usd_2019_2025'] != ''
-                    and abs(Decimal(row['research_record_usd_2019_2025']) - research_totals[row['hcp_id']]) > Decimal('0.01'))
-                or (row['research_data_status'] == 'published_records') != bool(research_rows[row['hcp_id']])
-                for row in research_features),
-        })
-    if (research / 'general_payments_2019_2025.csv').exists():
-        general = read_csv(research / 'general_payments_2019_2025.csv')
-        general_years = read_csv(research / 'hcp_general_payments_by_year.csv')
-        general_features = read_csv(research / 'hcp_general_payment_features.csv')
-        research_counts.update({'general_payments_2019_2025': len(general),
-                                'hcp_general_payments_by_year': len(general_years),
-                                'hcp_general_payment_features': len(general_features)})
-        year_rows, year_usd = Counter(), defaultdict(Decimal)
-        hcp_rows, hcp_usd = Counter(), defaultdict(Decimal)
-        for row in general:
-            year_rows[row['hcp_id'], row['program_year']] += 1
-            year_usd[row['hcp_id'], row['program_year']] += Decimal(row['amount_usd'])
-            hcp_rows[row['hcp_id']] += 1
-            hcp_usd[row['hcp_id']] += Decimal(row['amount_usd'])
-        groups = ['consulting', 'honoraria', 'speaking_non_cme', 'medical_education', 'grant', 'hospitality', 'other']
-        api_2024 = {row['record_id']: row for row in tables['general_payments_2024']}
-        bulk_2024 = {row['record_id']: row for row in general if row['program_year'] == '2024'}
-        cent = Decimal('0.01')
-        checks.update({
-            'general_history_identity_errors': invalid_identities(general) + invalid_identities(general_years)
-                + invalid_identities(general_features),
-            'duplicate_general_history_ids': duplicates(general, ['record_id']),
-            'general_history_unexpected_year': sum(not 2019 <= int(row['program_year']) <= 2025 for row in general),
-            'general_history_2024_mismatch': len(set(api_2024) ^ set(bulk_2024)) + sum(
-                Decimal(api_2024[key]['amount_usd']) != Decimal(bulk_2024[key]['amount_usd'])
-                or api_2024[key]['lymphoma_cart_product_mentioned'] != bulk_2024[key]['lymphoma_cart_product_mentioned']
-                for key in set(api_2024) & set(bulk_2024)),
-            'general_history_flag_errors': sum(row['lymphoma_cart_product_mentioned'] == '1'
-                and row['cart_product_mentioned'] != '1' for row in general),
-            'general_year_grid_errors': int({(row['hcp_id'], row['npi'], row['program_year']) for row in general_years}
-                != {(hcp_id, npi, str(year)) for hcp_id, npi in identities for year in range(2019, 2026)})
-                + duplicates(general_years, ['hcp_id', 'program_year']),
-            'general_year_reconciliation_errors': sum(
-                int(row['general_payment_rows']) != year_rows[row['hcp_id'], row['program_year']]
-                or abs(Decimal(row['general_payments_usd']) - year_usd[row['hcp_id'], row['program_year']]) > cent
-                or abs(sum(Decimal(row[f'{group}_usd']) for group in groups) - Decimal(row['general_payments_usd'])) > cent * 7
-                for row in general_years),
-            'general_feature_coverage_errors': len(identities.symmetric_difference(
-                {(row['hcp_id'], row['npi']) for row in general_features})) + duplicates(general_features, ['hcp_id']),
-            'general_feature_reconciliation_errors': sum(
-                int(row['general_payment_rows_2019_2025']) != hcp_rows[row['hcp_id']]
-                or abs(Decimal(row['general_payments_usd_2019_2025']) - hcp_usd[row['hcp_id']]) > cent
-                or (row['general_data_status'] == 'published_records') != bool(hcp_rows[row['hcp_id']])
-                for row in general_features),
-        })
     volume_counts = {}
     processed = root / 'Data' / 'processed'
     checks['volume_billing_snapshot_missing'] = int(not (processed / '2026-11-19').exists())
@@ -222,7 +128,7 @@ def evaluate(root=ROOT, target=500):
         'scope': 'Published-table consistency only; source responses and registry identities are not reverified.',
         'counts': {**{name: len(rows) for name, rows in tables.items()},
                    'cms_provider_service': len(detail), 'hcp_utilization_features': len(features),
-                   **division_counts, **research_counts, **volume_counts, **extension_counts},
+                   **division_counts, **volume_counts, **extension_counts},
         'checks': checks,
         'failures': [name for name, value in checks.items() if value],
         'passed': not any(checks.values()),

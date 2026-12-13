@@ -58,7 +58,6 @@
           "enum": [
             "coauthor",
             "referral",
-            "payments",
             "none"
           ]
         },
@@ -214,7 +213,6 @@
               "MEDICARE",
               "MEDICAID",
               "NOT_PRODUCT_SPECIFIC",
-              "PAYMENTS",
               "TIES",
               "LABELS",
               "CORE_ONLY"

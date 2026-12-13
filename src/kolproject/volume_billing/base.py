@@ -40,8 +40,8 @@ DIVISION_GROUPS = {
 
 # Where a column's values come from. Kite and Bristol Myers Squibb site terms limit reuse to personal,
 # non-commercial use, so nothing derived from them is written to a tracked table.
-SOURCES = {'cms', 'hhs', 'hrsa', 'fda', 'ctgov', 'nppes', 'open_payments', 'ny_sparcs', 'ca_hcai', 'fl_ahca',
-           'hospital_price_file', 'ahrq', 'bmtinfonet', 'fact', 'kite', 'bms', 'project'}
+SOURCES = {'cms', 'hhs', 'hrsa', 'fda', 'ctgov', 'nppes', 'ny_sparcs', 'ca_hcai', 'fl_ahca', 'hospital_price_file',
+           'ahrq', 'bmtinfonet', 'fact', 'kite', 'bms', 'project'}
 RESTRICTED_SOURCES = {'kite', 'bms'}
 RESTRICTED_SUFFIX = '__restricted'
 

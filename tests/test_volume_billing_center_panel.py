@@ -49,9 +49,8 @@ def synthetic_rows(without_manufacturer_records=False):
     ca, _ = cp.hcai_counts(['== 2025', "106190170 CHILDREN'S | discharges 7 | mean charge 1"])
     price = cp.price_counts([{'hospital': 'A (CCN 220110)', 'codes': 'MS-DRG:018', 'payer': 'MEDICARE [2001]', 'plan': '', 'count': '44'},
                              {'hospital': 'A (CCN 220110)', 'codes': 'MS-DRG:018', 'payer': 'Aetna', 'plan': 'HMO', 'count': '1 through 10'}], {})
-    research = {'220110': {'cart_product_research_usd': '10.5', 'cart_product_or_text_research_usd': '20'}}
     notes = {'220110': ('note that cites a manufacturer list', '')}
-    arguments = (drg, {'220110', '330024', '050999'}, ny, ca, price, research)
+    arguments = (drg, {'220110', '330024', '050999'}, ny, ca, price)
     if without_manufacturer_records:
         return cp.build_rows(centers, enrollment, [r for r in records if r['list'] == 'bmt'], *arguments, {}), centers
     return cp.build_rows(centers, enrollment, records, *arguments, notes), centers
@@ -179,10 +178,10 @@ def test_rows_assemble_with_public_flag_blind_to_lists_and_pointers_returned():
     brigham, dana, sinai = by_key['220110'], by_key['220162'], by_key['330024']
     assert (brigham['medicare_ffs_drg018_2024'], brigham['medicare_ffs_drg018_2021'], brigham['medicare_file_status_2024']) == (55, '', 'count_published')
     assert (brigham['related_center_ccn'], dana['related_site_key'], brigham['related_site_relation']) == ('220162', '220110', cp.SPLIT)
-    assert (brigham['has_public_all_payer_count'], brigham['open_payments_cart_product_research_usd_2019_2025']) == (1, '10.50')
+    assert (brigham['has_public_all_payer_count'], brigham['pt_remit_status']) == (1, 'file_parsed')
     assert brigham['linked_site_note'] and 'linked_site_note' not in cp.PUBLIC
     assert (dana['has_public_all_payer_count'], dana['has_any_all_payer_value'], dana['bmtinfonet_n_2024_band']) == (0, 1, '101-200')
-    assert (dana['medicare_file_status_2024'], dana['open_payments_research_status']) == ('not_in_file', 'no_published_records')
+    assert (dana['medicare_file_status_2024'], dana['pt_remit_status']) == ('not_in_file', 'file_not_parsed')
     assert (sinai['ny_sparcs_aprdrg011_all_payer_2024'], sinai['ny_sparcs_aprdrg011_2024_other'], sinai['medicare_file_status_2024']) == (7, 1, 'in_file_no_drg018_row')
     assert (sinai['bmtinfonet_n_2024_band'], sinai['bmtinfonet_program_count'], sinai['bmtinfonet_programs_reporting_2024']) == ('0', 2, 1)
     listed_only = by_key['050999']
@@ -197,7 +196,7 @@ def test_rows_only_a_manufacturer_list_supports_stay_out_of_the_tracked_table(tm
     rows, centers = synthetic_rows()
     tracked, held = cp.split_rows(rows)
     assert [row['site_key'] for row in held] == ['050999'] and len(tracked) == 6
-    assert cp.public_basis(held[0]) == [] and held[0]['open_payments_research_status'] == 'no_published_records'
+    assert cp.public_basis(held[0]) == [] and held[0]['pt_remit_status'] == 'file_not_parsed'
     by_key = {row['site_key']: row for row in tracked}
     assert cp.public_basis(by_key['220110']) == ['center_set'] and cp.public_basis(by_key[P]) == ['bmtinfonet_directory']
     assert cp.public_basis(by_key['053302']) == ['center_set', 'state_discharge_file']
@@ -218,7 +217,7 @@ def test_tracked_table_is_the_same_when_no_manufacturer_record_is_read():
 def test_fingerprints_notice_values_moved_between_rows():
     tracked, _ = tracked_rows()
     before = cp.fingerprints(tracked)
-    assert set(before) == {'site', 'related', 'bmtinfonet', 'medicare', 'ny_sparcs', 'ca_hcai', 'pt_remit', 'open_payments'}
+    assert set(before) == {'site', 'related', 'bmtinfonet', 'medicare', 'ny_sparcs', 'ca_hcai', 'pt_remit'}
     by_key = {row['site_key']: row for row in tracked}
     by_key[B]['medicare_ffs_drg018_2023'], by_key[D]['medicare_ffs_drg018_2023'] = '', 64
     after = cp.fingerprints(tracked)
@@ -227,30 +226,11 @@ def test_fingerprints_notice_values_moved_between_rows():
     assert cp.fingerprints(tracked)['site'] != after['site']
 
 
-def test_open_payments_agree_with_the_teaching_hospital_table(tmp_path):
-    ours = {'open_payments_research_status': 'published_records', 'open_payments_cart_product_research_usd_2019_2025': '10.50',
-            'open_payments_cart_product_or_text_research_usd_2019_2025': '20.00'}
-    theirs = {'research_data_status': 'published_records', 'cart_product_research_usd_2019_2025': '10.5',
-              'cart_product_or_text_research_usd_2019_2025': '20.00'}
-    assert cp.payments_differ(ours, theirs) == 0
-    assert cp.payments_differ(ours, {**theirs, 'cart_product_research_usd_2019_2025': '10.51'}) == 1
-    assert cp.payments_differ(ours, {**theirs, 'research_data_status': 'no_published_records'}) == 1
-    blank = {'open_payments_research_status': 'no_published_records', 'open_payments_cart_product_research_usd_2019_2025': '',
-             'open_payments_cart_product_or_text_research_usd_2019_2025': ''}
-    zero_filled = {'research_data_status': 'no_published_records', 'cart_product_research_usd_2019_2025': '0.00',
-                   'cart_product_or_text_research_usd_2019_2025': '0.00'}
-    assert cp.payments_differ(blank, zero_filled) == 0 and cp.payments_differ(ours, {'ccn': '220110'}) == 0
-    rows, centers = tracked_rows()
-    write_csv(tmp_path / '2026-11-19' / 'cart_center_teaching_hospital_payments_2019_2025.csv',
-              [{'ccn': B, **theirs, 'cart_product_or_text_research_usd_2019_2025': '19.99'}, {'ccn': D, **zero_filled}])
-    assert write_tree(tmp_path, rows, centers)['open_payments_vs_teaching_hospital_table'] == 1
-
-
 def test_check_passes_structure_on_a_clean_table_and_reports_totals(tmp_path):
     rows, centers = tracked_rows()
     result = write_tree(tmp_path, rows, centers)
     totals = {'row_count', 'site_type_counts', 'medicare_totals', 'medicare_file_status_counts', 'new_york_totals',
-              'california_totals', 'price_file_totals', 'open_payments_totals', 'bmtinfonet_totals', 'public_all_payer_flag_totals',
+              'california_totals', 'price_file_totals', 'bmtinfonet_totals', 'public_all_payer_flag_totals',
               'column_fingerprint_mismatch', 'site_without_ccn_not_named_by_project'}  # pinned to the real snapshot
     assert {name for name, n in result.items() if n} == totals
     assert all(name.startswith('center_panel_') for name in cp.check(tmp_path))
@@ -283,7 +263,6 @@ def add_column(by, name, value):
     (lambda by: by[C].update(ca_hcai_status='outside_california'), 'california_errors'),
     (lambda by: by[C].update(ca_hcai_msdrg018_all_payer_2024=0), 'california_errors'),
     (lambda by: by[B].update(pt_remit_ma_masked_rows=''), 'price_file_errors'),
-    (lambda by: by[B].update(open_payments_cart_product_or_text_research_usd_2019_2025='1.00'), 'open_payments_errors'),
     (lambda by: by[S].update(bmtinfonet_n_2024_band=''), 'bmtinfonet_errors'),
     (lambda by: by[D].update(bmtinfonet_n_2024_band='150'), 'bmtinfonet_errors'),
     (lambda by: by[D].update(has_public_all_payer_count=1), 'public_all_payer_flag_errors'),
@@ -293,8 +272,6 @@ def add_column(by, name, value):
                              bmtinfonet_fact_approved=0, bmtinfonet_programs_reporting_2024=0, bmtinfonet_n_2024_band='',
                              bmtinfonet_n_2024_nonpediatric_band=''), 'rows_without_public_basis'),
     (lambda by: by[D].update(pt_remit_status='parsed'), 'price_file_errors'),
-    (lambda by: by[D].update(open_payments_research_status='none'), 'open_payments_errors'),
-    (lambda by: by[B].update(open_payments_cart_product_research_usd_2019_2025='10.5'), 'open_payments_errors'),
     (lambda by: by[S].update(state='NJ'), 'new_york_errors'),
 ])
 def test_check_catches_a_broken_table(tmp_path, change, failing):

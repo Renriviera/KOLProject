@@ -117,13 +117,14 @@ def test_quick_run_writes_scores_for_every_hcp(tmp_path):
     scores = pd.read_csv(out / 'kol_scores.csv', dtype={'hcp_id': str, 'npi': str})
     assert len(scores) == 500 and scores.hcp_id.is_unique
     for name in cfg['composites']:
+        assert not scores.filter(like=f'{name}_contrib_industry').columns.size
         contributions = scores.filter(like=f'{name}_contrib_').sum(axis=1)
         assert np.allclose(contributions, scores[f'{name}_score'])
         assert sorted(scores[f'{name}_rank']) == list(range(1, 501))
     assert 'label_curated_seed' not in scores  # legacy pilot is local-only and absent here
     assert (out / 'report.md').read_text().count('## ') >= 4
     curves = pd.read_csv(out / 'roc_curves.csv')
-    assert set(curves.label) == {'guideline_panel', 'cart_industry_advisor'}
+    assert set(curves.label) == {'guideline_panel'}
     assert curves.groupby(['label', 'score']).tpr.max().eq(1.0).all()
     temporal = pd.read_csv(out / 'temporal_hcp.csv', dtype={'hcp_id': str})
     assert len(temporal) == 500 and 'new_coauthors_2023_2025' in temporal
@@ -160,3 +161,31 @@ def test_title_themes_use_other_communities_as_background():
     assert {'cd30', 'hodgkin'} & set(' '.join(themes.themes(1)).split())
     assert themes.product_lean(2, min_papers=3)[0].startswith('axi-cel')
     assert themes.product_lean(1) == []
+
+
+def test_no_industry_payment_data_enters_the_model(cohort, incidence):
+    """Open Payments data was removed on 2026-12-13: no table, column, feature, axis or label may bring it back."""
+    import yaml
+    banned = ('payment', 'consulting', 'manufacturer', 'industry', 'advisor')  # patient_copay_usd is an always-blank column
+    snapshot = ROOT / 'Data' / 'processed' / '2026-10-09'
+    assert not (snapshot / 'general_payments_2024.csv').exists()
+    assert not (snapshot / 'payment_query_status.csv').exists()
+    assert not [c for c in cohort.hcps.columns if any(word in c.lower() for word in banned)]
+    assert not hasattr(cohort, 'payments') and list(cohort.labels.columns)[0] == 'guideline_panel'
+    assert not [c for c in cohort.labels.columns if any(word in c.lower() for word in banned)]
+    assert not [path for path in cohort.input_hashes if 'payment' in path.lower()]
+    graph = incidence.graph()
+    features = compute_features(cohort, incidence, graph, leiden(graph, 1.0, 0))
+    assert not [c for c in features.columns if any(word in c.lower() for word in banned)]
+    cfg = yaml.safe_load((ROOT / 'configs' / 'kol.yaml').read_text())
+    assert set(cfg['axes']) == {'prestige', 'bridging', 'impact', 'leadership', 'momentum'}
+    assert all(set(weights) <= set(cfg['axes']) for weights in cfg['composites'].values())
+
+
+def test_relative_weights_are_scaled_to_one_before_a_run():
+    cfg = resolve({'seed': 1, 'quick': False, 'experiments': 'all', 'output_dir': 'a',
+                   'composites': {'one': {'prestige': 0.35, 'bridging': 0.05, 'impact': 0.25,
+                                          'leadership': 0.20, 'momentum': 0.05}}})
+    weights = cfg['composites']['one']
+    assert abs(sum(weights.values()) - 1) < 1e-12
+    assert np.isclose(weights['prestige'], 0.35 / 0.90) and np.isclose(weights['impact'] / weights['leadership'], 1.25)

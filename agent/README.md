@@ -7,6 +7,21 @@ published tables: a map of the United States on top, and charts, tables and shor
 The agent only shows views of the data and does simple arithmetic. It runs no code, has no commercial-insurance
 data, and cannot show or discuss how the communities were validated.
 
+**The tool holds no CMS Open Payments data.** Industry payments to clinicians, research payments and ownership
+interests were taken out of the database, the queries, the skills and the map on 2026-12-13, and the pack's
+checks fail if such a table comes back. A question about them is answered with "not in the database" by a
+fixed rule in `loop.py` before the model is asked (`asks_about_industry_payments`): words such as "transfer of
+value", "honoraria" or "funded" always, and "payments" or "paid" unless the question names Medicare, Medicaid
+or claims, which are claims data the tool does hold. The
+measurements further down were taken before that change, when the tool still had a payments skill; they have
+not been repeated on the local model.
+
+After the change both sets were asked once on 2026-12-13 with the OpenAI server (`gpt-4.1-mini`): every check
+passed on 97% of the 105 working questions and 96% of the 75 held-out questions, and all 19 payment questions
+were declined. The result files are `agent_routing_openai_gpt-4-1-mini.json` and
+`agent_routing_holdout_openai_gpt-4-1-mini.json` in [`../evaluations/`](../evaluations/). The local Qwen model
+has not been re-run.
+
 **To install it, get its data and ask it questions, read [USAGE.md](USAGE.md).** This file explains how the tool
 works and what was measured.
 
@@ -37,14 +52,14 @@ when it starts, so the first question is not slower than the rest.
 | Path | Contents |
 |---|---|
 | [`prompts/system_prompt.md`](prompts/system_prompt.md) | The one system prompt. Its community table, product table, approval dates and skill list are filled in from the reference files each time, so prompt and database cannot disagree. |
-| [`skills/`](skills/) | Nine short playbooks. The model loads exactly one per question; each lists the queries it may run. The three profile skills (community, center, HCP) may also run the payment, ties, prescribing and referral queries, so a question about a hospital's payments still gets the payment view if the model opens the hospital's profile. |
+| [`skills/`](skills/) | Eight short playbooks. The model loads exactly one per question; each lists the queries it may run. The three profile skills (community, center, HCP) may also run the ties, prescribing and referral queries, so a question about a hospital's prescribing still gets the prescribing view if the model opens the hospital's profile. |
 | [`reference/communities.json`](reference/communities.json) | The 13 named communities with fixed ids, labels, colours and leaders by PageRank. |
 | [`reference/cart_products.json`](reference/cart_products.json) | The seven approved CAR-T products from Kymriah (2017) on: every US approval and later indication, company, target, Medicare billing code, with the source of each date. |
 | [`schemas/view_spec.schema.json`](schemas/view_spec.schema.json) | The shape of an answer: one map directive, up to six panels, a headline, text and caveat codes. |
 | [`web/`](web/) | The page: map (MapLibre GL), charts and tables (D3). No outside map tiles. |
-| [`eval/`](eval/) | Two sets of test questions with the skill, entity, queries, map and caveats a correct answer must use: a working set of 106 and a held-out set of 83. |
-| `pack/` (not in Git) | Built files: `kol.sqlite` (41 tables, full-text index, name aliases), `cards.jsonl` (21,873 text cards), `geo/` (points and outlines), `manifest.json`. |
-| [`../src/kolproject/agent/`](../src/kolproject/agent/) | Pack builder, the 53 named queries with their panel headings, name search, the agent loop, the number check, map selection, the server, the scorer for the test questions. |
+| [`eval/`](eval/) | Two sets of test questions with the skill, entity, queries, map and caveats a correct answer must use: a working set of 105 and a held-out set of 75. Questions about industry payments are in both sets as questions the tool must decline. |
+| `pack/` (not in Git) | Built files: `kol.sqlite` (33 tables, full-text index, name aliases), `cards.jsonl` (21,861 text cards), `geo/` (points and outlines), `manifest.json`. |
+| [`../src/kolproject/agent/`](../src/kolproject/agent/) | Pack builder, the 44 named queries with their panel headings, name search, the agent loop, the number check, map selection, the server, the scorer for the test questions. |
 | [`USAGE.md`](USAGE.md) | How to install the tool, where each dataset is fetched from, and how to ask questions. |
 | [`PLAN.md`](PLAN.md) | The design, what was built and what is still open. |
 
@@ -67,15 +82,17 @@ for it, without waiting for the rest.
    supports is never shown. At the end code attaches the caveat sentences and validates the whole answer against
    the schema.
 
-Map links are one of three kinds, chosen per question, each with its own legend:
+Map links are one of two kinds, chosen per question, each with its own legend:
 
 | Links | Drawn as | Width |
 |---|---|---|
 | Co-authorship | line between two HCPs | shared papers |
 | Shared patients | arrow from an HCP to a center, one year from 2017 to 2022 | shared Medicare patients |
-| Research dollars | dashed line from an investigator to the hospital named on the payment | whole-study dollars |
 
 ## Speed and routing, measured
+
+These runs predate the removal of the Open Payments data (see the top of this file): the sets then held 106 and 83
+questions and included payment questions the tool answered.
 
 Measured on 2026-11-21 with `uv run kolproject-agent-eval`, each question asked once per run, on an Apple M5 Pro,
 with Ollama as the model server (the default at the time).
@@ -117,9 +134,8 @@ How to read this:
 - The model's choices vary a little between runs, so a rerun can differ by a question or two.
 
 The questions are in [`eval/routing_set.json`](eval/routing_set.json) and
-[`eval/routing_holdout.json`](eval/routing_holdout.json); the result files are in
-[`../evaluations/`](../evaluations/) (`agent_routing_baseline.json`, `agent_routing.json`,
-`agent_routing_holdout.json`). A held-out question stays useful only while nobody tunes against it: after fixing
+[`eval/routing_holdout.json`](eval/routing_holdout.json). The result files of these runs were deleted on
+2026-12-13 because their recorded answers held payment figures. A held-out question stays useful only while nobody tunes against it: after fixing
 something a held-out run revealed, add new held-out questions before measuring again.
 
 ## A second model server: MTPLX
@@ -164,8 +180,9 @@ How to read this:
   tokens a second and answer sentences at 45 to 51 (Ollama: about 40 for both). Most of the gain is in the first
   two replies, which is why the map moves about a second sooner.
 
-The result files are `agent_routing_mtplx.json` and `agent_routing_holdout_mtplx.json` in
-[`../evaluations/`](../evaluations/); a full run on Ollama writes the files without `_mtplx`.
+The result files of these two runs were deleted on 2026-12-13 for the same reason. A full run writes
+`agent_routing_<server>.json` and `agent_routing_holdout_<server>.json` in [`../evaluations/`](../evaluations/);
+a run on Ollama writes the files without a suffix.
 
 ## What the data can and cannot say
 
@@ -174,7 +191,7 @@ The result files are `agent_routing_mtplx.json` and `agent_routing_holdout_mtplx
   addendum). The legend and a caveat say so on every referral view. Commercial use would need a licence from
   CareSet.
 - **Claims are Medicare and Medicaid only**, and physician and hospital claims do not identify the CAR-T product.
-  Only industry payments and national spending are split by product. Approval dates can be drawn as vertical
+  Only national spending is split by product. Approval dates can be drawn as vertical
   markers on any time chart.
 - **Communities and PageRank are defined for the 500 core HCPs.** Other HCPs and centers are attached to the
   community they are most linked to (co-authors first, then their center, then their main center in the referral
@@ -197,8 +214,8 @@ leaves this machine. An address that does not match falls back to the centroid o
 uv run pytest tests/test_agent_*.py          # queries against known answers, search, map selection, the loop with a scripted model
 uv run kolproject-agent-pack --check         # re-run the pack's own checks on the built file
 uv run kolproject-agent-eval --check         # the test questions name only skills, queries and ids that exist
-uv run kolproject-agent-eval                 # ask the 106 working questions with the model and score them (about 17 minutes)
-uv run kolproject-agent-eval --set holdout   # the 83 held-out questions (about 13 minutes)
+uv run kolproject-agent-eval                 # ask the 105 working questions with the model and score them (about 17 minutes)
+uv run kolproject-agent-eval --set holdout   # the 75 held-out questions (about 13 minutes)
 ```
 
 The pack build stops if any table carries a column from the restricted list (street address, phone, email,

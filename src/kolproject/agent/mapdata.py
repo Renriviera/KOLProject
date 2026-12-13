@@ -1,8 +1,8 @@
 """Turn a map directive into the points, links, bounding box and legend the interface draws.
 
 Only what the directive keeps is returned: everything else is removed from the map, not dimmed. Points are
-HCPs and centers at their geocoded locations; links are co-authorship, shared patients (referral) or
-research dollars, never more than one kind at a time. Caps keep the picture readable.
+HCPs and centers at their geocoded locations; links are co-authorship or shared patients (referral),
+never both at a time. Caps keep the picture readable.
 """
 from __future__ import annotations
 
@@ -102,34 +102,6 @@ def referral_links(con, spec, npis, ccns, cap):
     return links, sorted({n for n, _, _ in rows}), sorted({c for _, c, _ in rows})
 
 
-def payment_links(con, spec, npis, ccns, cap):
-    """Research-payment links between investigators and the hospital named on the payment record."""
-    if not has_table(con, 'pay_research_hcp_center_year'):
-        return [], [], []
-    where, args = [], []
-    if spec.get('year'):
-        where.append('year = ?')
-        args.append(spec['year'])
-    if spec['focus']['kind'] in ('center', 'state') and ccns:
-        where.append(f'ccn in ({marks(ccns)})')
-        args += ccns
-    elif npis:
-        where.append(f'npi in ({marks(npis)})')
-        args += npis
-    else:
-        return [], [], []
-    rows = con.execute('select npi, ccn, sum(usd) from pay_research_hcp_center_year where ' + ' and '.join(where)
-                       + ' group by npi, ccn order by 3 desc limit ?', args + [cap['edges']]).fetchall()
-    return [(f'hcp:{n}', f'center:{c}', usd) for n, c, usd in rows], sorted({n for n, _, _ in rows}), sorted({c for _, c, _ in rows})
-
-
-def payment_sizes(con, npis):
-    """Dollars of payments naming lymphoma CAR-T products, per HCP, all years."""
-    if not npis or not has_table(con, 'pay_general_year'):
-        return {}
-    return dict(con.execute(f'select npi, sum(lymphoma_only_usd) from pay_general_year where npi in ({marks(npis)}) group by npi', npis).fetchall())
-
-
 def select(con, spec):
     """(npis, ccns, links, sizes, year) kept by the directive."""
     cap = CAPS[spec['show']]
@@ -147,13 +119,6 @@ def select(con, spec):
         for source, target, weight in links:
             sizes[source] = sizes.get(source, 0) + weight
             sizes[target] = sizes.get(target, 0) + weight
-    elif spec['edges'] == 'payments':
-        links, more_n, more_c = payment_links(con, spec, npis, ccns, cap)
-        seen = set(npis)
-        npis = npis + [n for n in more_n if n not in seen]
-        ccns = ccns + [c for c in more_c if c not in set(ccns)]
-        sizes = {f'hcp:{n}': v for n, v in payment_sizes(con, npis).items() if v}
-        year = spec.get('year')
     if spec['show'] == 'focus_and_linked' and spec['focus']['kind'] in ('community', 'center') and spec['edges'] in ('none', 'coauthor'):
         ids = spec['focus']['ids']
         if spec['focus']['kind'] == 'community':
@@ -214,12 +179,6 @@ def legend(con, spec, year, hcps, centers):
         out['links'] = {'kind': 'referral', 'label': f'Arrow: shared Medicare patients from an HCP to a center, {year}', 'width': 'Width: shared patients'}
         out['size'] = 'Size: shared patients on the links shown'
         out['note'] = 'Any condition, Medicare fee-for-service only. Not CAR-T referrals. Source: CareSet Systems DocGraph, non-commercial licence.'
-    elif spec['edges'] == 'payments':
-        when = str(year) if year else '2019 to 2025'
-        out['links'] = {'kind': 'payments', 'label': f'Dashed line: research payments naming a CAR-T product, investigator to hospital, {when}',
-                        'width': 'Width: whole-study dollars on the records'}
-        out['size'] = 'Circle size: payments naming lymphoma CAR-T products, 2019 to 2025'
-        out['note'] = 'Amounts reported by manufacturers (CMS Open Payments). Research amounts are whole-study totals, not personal income.'
     return out
 
 

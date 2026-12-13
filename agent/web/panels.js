@@ -130,7 +130,7 @@ function barNode(result, options) {
 }
 
 const SOURCES = [
-  [/^ref_/, 'CareSet DocGraph shared Medicare patients'], [/^pay_|^ownership|^manufacturer/, 'CMS Open Payments'],
+  [/^ref_/, 'CareSet DocGraph shared Medicare patients'], [/^manufacturer/, 'CAR-T product reference'],
   [/^tie_/, 'conflict-of-interest statements on papers (PubMed)'], [/^mcr_partd/, 'Medicare Part D'], [/^mcr_cart|^mcr_/, 'Medicare Part B'],
   [/^mcd_/, 'Medicaid provider spending (HHS)'], [/^center_medicare/, 'Medicare inpatient file'], [/^national_spending/, 'CMS spending by drug'],
   [/^dim_product|^product_event/, 'FDA approval letters and CMS code files'], [/^pub$|^authorship|^coauthor|^hcp_pub/, 'publications (Europe PMC)'],

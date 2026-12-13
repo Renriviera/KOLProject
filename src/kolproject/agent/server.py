@@ -20,7 +20,7 @@ from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import loop, mapdata, prompt
+from . import loop, mapdata, prompt, queries_people
 from .packbase import connect
 from .paths import DB, MANIFEST, WEB
 
@@ -75,7 +75,7 @@ def meta():
             'communities': rows(con, 'select community_id, label, short_label, kind, color_light, color_dark, region, core_members, attached_hcps, centers from dim_community order by community_id'),
             'products': rows(con, 'select brand, generic, short_name, company_group, target, lymphoma_product, first_us_approval from dim_product order by first_us_approval'),
             'events': rows(con, "select date, brand, event_type, label, lymphoma from product_event where verified = 1 or (select count(*) from product_event where verified = 1) = 0 order by date"),
-            'caveats': prompt.CAVEATS, 'examples': EXAMPLES,
+            'caveats': prompt.CAVEATS, 'examples': EXAMPLES, 'networks': queries_people.network_cards(con),
             'data_as_of': manifest.get('data_as_of'), 'products_verified': manifest.get('products_verified', False),
             'notice': 'Academic, non-commercial demonstration.',
         }

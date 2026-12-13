@@ -32,5 +32,5 @@ uv run python pre-processing/join_utilization.py
 
 The ranking measures selected academic visibility. It has no supervised performance
 metric, prescribing outcome, referral labels, calibration, or causal interpretation.
-Payments and social signals are excluded from the score. Publication/network
+Social signals are excluded from the score, and the project holds no industry payment data. Publication/network
 features observed in 2026 are unsuitable as prospective predictors of 2024 utilization.

@@ -1,6 +1,6 @@
 ---
 name: prescribing-claims
-use_when: The user asks about prescribing habits, lymphoma drug use, top prescribers, infusion volume, Medicare or Medicaid payments to clinicians, or how a community's or center's clinicians bill.
+use_when: The user asks about prescribing habits, lymphoma drug use, top prescribers, infusion volume, what Medicare or Medicaid paid clinicians for services (only when the user says Medicare, Medicaid, Part B or claims), or how a community's or center's clinicians bill. Never for payments from companies, which are not in the database.
 default_edges: none
 caveats: [MEDICARE, NOT_PRODUCT_SPECIFIC, LABELS]
 ---
@@ -30,7 +30,7 @@ ranking, a table for detail. The map already shows the entity, or the whole coun
 do not need `set_map`.
 
 Say every time it applies:
-- These claims do not name the CAR-T product. To split by product, offer industry payments or national spending.
+- These claims do not name the CAR-T product. To split by product, offer national spending.
 - A hospital-employed clinician's drugs are billed by the hospital, so a low figure is about who bills.
 - Part D cost is the gross cost of prescriptions, not money paid to the prescriber.
 - There is no commercial-insurance data. If asked, say so and stop.

@@ -235,6 +235,22 @@ def test_community_leaders_members_and_centers(pack):
          'main_center': 'yes', 'ccn': '100001'}]
 
 
+def test_network_cards_show_each_named_community_with_the_same_facts_the_queries_give(pack):
+    for column in ('color_light', 'color_dark'):
+        pack.execute(f"alter table dim_community add column {column} text default '#123456'")
+    cards = queries_people.network_cards(pack)
+    assert [c['label'] for c in cards] == ['Alpha orbit', 'Beta orbit']  # the legend's short names; the group outside the main network gets no card
+    alpha, summary = cards[0], run(pack, 'community_summary', community_id=1)[0]
+    assert {k: alpha[k] for k in ('core_members', 'centers', 'papers', 'region')} == {k: summary[k] for k in ('core_members', 'centers', 'papers', 'region')}
+    assert alpha['attached_hcps'] == summary['affiliate_hcps'] + summary['referring_hcps'] + summary['other_hcps'] == 2
+    assert [p['name'] for p in alpha['leaders']] == [r['name'] for r in run(pack, 'community_leaders', community_id=1)] == ['Ada Example', 'Ben Example']
+    assert alpha['leaders'][0] == {'name': 'Ada Example', 'institution': 'Alpha Institute', 'state': 'FL'}
+    assert [(x['name'], x['city'], x['state']) for x in alpha['top_centers']] == [('Alpha Cancer Center', 'Tampa', 'FL')]
+    assert alpha['states'] == [{'state': 'FL', 'core_hcps': 2}] and cards[1]['states'] == [{'state': 'FL', 'core_hcps': 1}, {'state': 'MA', 'core_hcps': 1}]
+    assert queries_people.network_cards(pack, leaders=1)[0]['leaders'] == alpha['leaders'][:1]
+    assert not {'npi', 'ccn', 'lat', 'lon'} & {key for c in cards for part in (c['leaders'] + c['top_centers']) for key in part}
+
+
 def test_community_coauthor_by_year_fills_every_year_and_leaves_the_share_blank_without_pairs(pack):
     rows = run(pack, 'community_coauthor_by_year', community_id=1)
     assert [tuple(r.values()) for r in rows] == [

@@ -1,5 +1,5 @@
 {
- "source": "docs/data/site.json run b96b018dcf02 (co-authorship Leiden grouping of the 500 core HCPs, fixed)",
+ "source": "docs/data/site.json run 74a4b2c53f17 (co-authorship Leiden grouping of the 500 core HCPs, fixed)",
  "note": "Ids, labels and colours are fixed. Colours repeat the --c1..--c13 palette of docs/site.css so the map matches the existing site. Stability tiers and method diagnostics are deliberately left out.",
  "communities": [
   {

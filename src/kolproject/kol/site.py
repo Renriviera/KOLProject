@@ -3,7 +3,6 @@
 Usage: uv run kolproject-kol-site models/kol_runs/<run-id> [--out docs/data/site.json]
 
 Reads only the run directory, the published processed tables, and their metadata.
-No payment dollar amounts are written; the site shows manufacturer counts only.
 """
 from __future__ import annotations
 
@@ -25,7 +24,6 @@ TIER_ORDER = ['firm', 'provisional', 'unstable', 'outside main network']
 SOURCE_DOCS = {
     'Europe PMC / PubMed MED': 'https://europepmc.org/RestfulWebService',
     'CMS NPPES NPI Registry': 'https://npiregistry.cms.hhs.gov/api-page',
-    'CMS Open Payments': 'https://openpaymentsdata.cms.gov/',
     'CMS Medicare Physician & Other Practitioners by Provider and Service':
         'https://data.cms.gov/provider-summary-by-type-of-service/medicare-physician-other-practitioners/'
         'medicare-physician-other-practitioners-by-provider-and-service',
@@ -60,9 +58,13 @@ def read(run: Path, name: str, **kwargs) -> pd.DataFrame:
 
 
 def layout(nodes: list[str], edges: pd.DataFrame, seed: int) -> dict[str, tuple[float, float]]:
-    """Seeded spring layout, same parameters as the published network figure in edav.py."""
+    """Seeded spring layout, same parameters as the published network figure in edav.py.
+
+    Nodes are added in id order: the starting positions follow node order, so ordering by
+    rank would move the whole map every time a composite weight changes.
+    """
     graph = nx.Graph()
-    graph.add_nodes_from(nodes)
+    graph.add_nodes_from(sorted(nodes))
     for row in edges.itertuples():
         graph.add_edge(row.hcp_id_a, row.hcp_id_b, weight=row.fractional_weight)
     positions = nx.spring_layout(graph, seed=seed, iterations=150, weight='weight', k=1.5 / math.sqrt(len(nodes)))
@@ -98,12 +100,12 @@ def build(run: Path, root: Path = ROOT) -> dict:
                 'community_split': m.community_split if isinstance(m.community_split, str) else '',
                 'pagerank': _clean(f.pagerank), 'betweenness': _clean(f.betweenness),
                 'participation': _clean(f.participation), 'degree': int(f.degree),
-                'publications': int(f.publications), 'manufacturers_2024': int(m.manufacturers_2024),
+                'publications': int(f.publications),
                 'consensus': _clean(s.community_node_consensus), 'x': x, 'y': y,
                 'ranks': {c: int(s[f'{c}_rank']) for c in composites},
                 'scores': {c: _clean(s[f'{c}_score']) for c in composites},
                 'axes': {a: _clean(s[f'axis_{a}']) for a in axes}}
-        for label in ['guideline_panel', 'cart_industry_advisor']:
+        for label in ['guideline_panel']:
             if f'label_{label}' in s:
                 node[label] = bool(s[f'label_{label}'])
         nodes.append(node)
@@ -119,7 +121,6 @@ def build(run: Path, root: Path = ROOT) -> dict:
     communities = []
     for row in profiles.sort_values(['community']).itertuples(index=False):
         record = {k: _clean(v) for k, v in row._asdict().items()}
-        record['top_manufacturer'] = record.pop('top_manufacturer_usd', None)  # a name, not an amount
         box = boxes.loc[row.community]
         record['bbox'] = {k: round(float(box[k]), 5) for k in ['x0', 'x1', 'y0', 'y1', 'cx', 'cy']}
         record['leader_ids'] = [n['id'] for n in sorted((n for n in nodes if n['community'] == row.community),
@@ -143,13 +144,11 @@ def build(run: Path, root: Path = ROOT) -> dict:
                                'publications': int(movers.loc[h, 'publications']),
                                'shares': [round(float(v), 4) for v in shares.loc[h]]}
                               for h in non_anchored.index],
-        'mover_breadth_test': records(read(run, 'mover_breadth_test')),
-        'mover_breadth_strata': records(read(run, 'mover_breadth_strata')),
         'mover_class_counts': {k: int(v) for k, v in movers.mover_class.value_counts().items()},
     }
 
     face = read(run, 'face_validity', index_col=0)
-    face = face[face.label.isin(['guideline_panel', 'cart_industry_advisor'])]
+    face = face[face.label.isin(['guideline_panel'])]
     curves = read(run, 'roc_curves')
     roc = {}
     for (label, score), group in curves.groupby(['label', 'score'], sort=False):
@@ -161,8 +160,8 @@ def build(run: Path, root: Path = ROOT) -> dict:
     temporal_hcp = read(run, 'temporal_hcp').set_index('hcp_id')
     score_columns = [c for c in temporal_hcp.columns if c not in
                      ('display_name', 'pre_period_publications', 'guideline_panel')
-                     and not c.startswith(('publications_', 'new_coauthors_', 'log_consulting'))]
-    target_columns = [c for c in temporal_hcp.columns if c.startswith(('publications_', 'new_coauthors_', 'log_consulting'))]
+                     and not c.startswith(('publications_', 'new_coauthors_'))]
+    target_columns = [c for c in temporal_hcp.columns if c.startswith(('publications_', 'new_coauthors_'))]
     temporal = {'table': records(temporal_table), 'score_columns': score_columns, 'target_columns': target_columns,
                 'hcps': [{'id': h, 'name': str(r.display_name).title(),
                           'pre_publications': int(r.pre_period_publications),
@@ -193,7 +192,6 @@ def build_sources(root: Path, hcps: pd.DataFrame) -> dict:
     catalog = json.loads(catalog_path.read_text())['sources'] if catalog_path.is_file() else []
     by_name = {s['source']: s for s in catalog}
     publications = pd.read_csv(processed / SNAPSHOT / 'publications.csv', dtype=str)
-    payments = pd.read_csv(processed / SNAPSHOT / 'general_payments_2024.csv', dtype=str)
     social = pd.read_csv(processed / SNAPSHOT / 'social_profiles.csv', dtype=str)
     authorships = pd.read_csv(processed / SNAPSHOT / 'authorships.csv', dtype=str)
     excluded = publications[publications.analysis_include == '0']
@@ -220,16 +218,6 @@ def build_sources(root: Path, hcps: pd.DataFrame) -> dict:
                          'minimum_publications': int(dataset['qualification_minimum_publications'])},
          'identity_rule': str(hcps.identity_rule.iloc[0]),
          'notes': ['Registry practice locations may be stale and are not credentialing.']},
-        {'name': 'CMS Open Payments', 'role': '2024 general payments from manufacturers',
-         'url': SOURCE_DOCS['CMS Open Payments'],
-         'dataset_id': by_name.get('CMS Open Payments', {}).get('dataset_id', 'e6b17c6a-2534-4207-a4a1-6746a14911ff'),
-         'program_year': int(dataset['payment_program_year']), 'release_date': dataset['payment_source_release_date'],
-         'counts': {'records': int(dataset['tables']['general_payments_2024']),
-                    'hcps_with_payments': int(payments.hcp_id.nunique()),
-                    'manufacturers': int(payments.manufacturer.nunique())},
-         'notes': ['General payments only; research payments and ownership are not collected.',
-                   'The site shows manufacturer counts and payment natures, never dollar amounts.',
-                   'Payments are industry transfers of value, not prescribing or influence.']},
         {'name': 'CMS Medicare Physician & Other Practitioners by Provider and Service',
          'role': '2024 Medicare Part B service activity', 'url': SOURCE_DOCS['CMS Medicare Physician & Other Practitioners by Provider and Service'],
          'dataset_version_id': utilization['source_dataset_version_id'], 'release_date': utilization['source_release_date'],
@@ -255,7 +243,6 @@ def build_sources(root: Path, hcps: pd.DataFrame) -> dict:
         {'table': 'publications.csv', 'rows': int(dataset['tables']['publications']), 'grain': 'one row per PubMed record (PMID)'},
         {'table': 'authorships.csv', 'rows': int(dataset['tables']['authorships']), 'grain': 'one row per HCP × publication'},
         {'table': 'coauthor_edges.csv', 'rows': int(dataset['tables']['coauthor_edges']), 'grain': 'one row per undirected HCP pair with a shared paper'},
-        {'table': 'general_payments_2024.csv', 'rows': int(dataset['tables']['general_payments_2024']), 'grain': 'one row per payment record'},
         {'table': 'cms_provider_service.csv', 'rows': int(utilization['tables']['cms_provider_service']), 'grain': 'one row per NPI × HCPCS × setting'},
         {'table': 'hcp_utilization_features.csv', 'rows': int(utilization['tables']['hcp_utilization_features']), 'grain': 'one row per HCP'},
     ]
@@ -268,7 +255,7 @@ def build_sources(root: Path, hcps: pd.DataFrame) -> dict:
 
 def main(argv=None) -> Path:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument('run', help='run directory, e.g. models/kol_runs/b96b018dcf02')
+    parser.add_argument('run', help='run directory, e.g. models/kol_runs/74a4b2c53f17')
     parser.add_argument('--out', default='docs/data/site.json')
     args = parser.parse_args(argv)
     run = Path(args.run) if Path(args.run).is_absolute() else ROOT / args.run

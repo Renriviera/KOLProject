@@ -17,7 +17,8 @@ caveats: [MEDICARE, NOT_PRODUCT_SPECIFIC, LABELS]
 Medicare stays count all CAR-T products and some other cell therapies together, traditional Medicare only. A
 blank year means Medicare did not publish the count (fewer than 11), not zero. Cancer hospitals paid outside the
 standard Medicare system and children's hospitals have no count at all: use the status words the query returns.
-If the question is about the center's shared patients or referrers, or the payments, research studies,
-prescribing or disclosed ties of its HCPs, the database has that too: run the matching query from "Also
+If the question is about the center's shared patients or referrers, or the prescribing or disclosed ties of
+its HCPs, the database has that too: run the matching query from "Also
 available here" below (`scope="center"` with the CCN as `id`; shared-patient queries take `ccn` and `year`).
-Never say such data is missing or not published without running its query.
+Never say such data is missing or not published without running its query. Industry payments, research
+funding and ownership interests are the exception: they are not in the database, so say so.

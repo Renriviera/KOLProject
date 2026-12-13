@@ -13,8 +13,7 @@ from . import source_terms
 from .base import (INTERIM, MANIFESTS, OUT, PROBES, RAW, RESTRICTED, RESTRICTED_SOURCES, ROOT, SNAPSHOT, UNIVERSE_SNAPSHOT,
                    LABEL_VERSION, DIVISION_GROUPS, dump, load, now, sha, write_csv)
 
-MODULES = ['center_panel', 'status_340b', 'treater_roster', 'industry_payments', 'medicare_payments',
-           'medicaid_payments']
+MODULES = ['center_panel', 'status_340b', 'treater_roster', 'medicare_payments', 'medicaid_payments']
 METADATA = 'volume_billing_metadata.json'
 # Files the operating system leaves behind; Git ignores them, so they are not counted as stray files.
 IGNORED_FILES = {'.DS_Store'}
@@ -80,6 +79,32 @@ def check(processed):
     return checks
 
 
+def local_files(fragments):
+    """Local files of the snapshot that the current modules read or write, for the checksum manifest.
+
+    A frozen search input, an interim folder or a build fragment that no current module reads or writes is
+    left on disk and is not listed.
+    """
+    read = {ROOT / entry['path'] for fragment in fragments.values() for entry in fragment['staged_inputs']}
+    written = ({INTERIM / 'metadata' / f'{name}.json' for name in MODULES}
+               | {INTERIM / 'dictionary' / f'{table}.json' for table in tables()})
+
+    def listed(path):
+        if RAW in path.parents:
+            return path in read
+        if INTERIM not in path.parents:
+            return True
+        folder = path.relative_to(INTERIM).parts[0]
+        if folder in ('metadata', 'dictionary'):
+            return path in written
+        if folder == RESTRICTED.name:
+            return path.name.startswith(tuple(tables()))
+        return folder in MODULES
+
+    return [p for base in [RAW.parent, INTERIM] if base.exists() for p in sorted(base.rglob('*'))
+            if p.is_file() and p.suffix != '.tmp' and listed(p)]
+
+
 def make_manifests():
     dictionary, restricted, summaries = {}, {}, {}
     for table in tables():
@@ -114,8 +139,7 @@ def make_manifests():
     dump(OUT / METADATA, metadata)
     dump(MANIFESTS / 'volume_billing_data_dictionary.json', dictionary)
     write_csv(MANIFESTS / 'volume_billing_source_terms.csv', source_terms.rows(), source_terms.FIELDS)
-    paths = [p for base in [RAW.parent, INTERIM] if base.exists() for p in sorted(base.rglob('*'))
-             if p.is_file() and p.suffix != '.tmp']
+    paths = local_files(fragments)
     paths += sorted(p for p in OUT.iterdir() if p.is_file() and p.name not in IGNORED_FILES)
     write_csv(MANIFESTS / 'volume_billing_file_checksums.csv',
               [{'path': str(p.relative_to(ROOT)), 'bytes': p.stat().st_size, 'sha256': sha(p),

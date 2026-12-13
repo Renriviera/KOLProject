@@ -9,12 +9,12 @@ import argparse
 import csv
 import importlib
 
-from .base import (DIVISION_GROUPS, INTERIM, LABEL_VERSION, MANIFESTS, OUT, RAW, RESTRICTED, RESTRICTED_SOURCES, ROOT,
-                   SNAPSHOT, UNIVERSE_SNAPSHOT, dump, load, now, request_log, sha, write_csv)
+from .base import (DIVISION_GROUPS, INTERIM, LABEL_VERSION, MANIFESTS, OUT, RAW, RESTRICTED, RESTRICTED_SOURCES,
+                   RESTRICTED_SUFFIX, ROOT, SNAPSHOT, UNIVERSE_SNAPSHOT, dump, load, now, request_log, retired, sha, write_csv)
 
 MODULES = ['publications', 'payer', 'industry', 'referral']
 CATEGORIES = {'publications': 'Publication history and co-authorship', 'payer': 'Payer payments and claims',
-              'industry': 'Industry payments and disclosed ties', 'referral': 'Referral and patient-flow data'}
+              'industry': 'Disclosed ties on papers', 'referral': 'Referral and patient-flow data'}
 METADATA = 'extensions_metadata.json'
 IGNORED_FILES = {'.DS_Store'}
 SOURCE_FIELDS = ['module', 'category', 'name', 'publisher', 'url', 'release_or_version', 'retrieved_from_utc',
@@ -92,6 +92,16 @@ def check(processed):
     return checks
 
 
+def leftover(path, published):
+    """True for a local file the snapshot no longer uses: a retired input, or the dictionary fragment or restricted
+    companion of a table that is no longer published."""
+    if path.parent == INTERIM / 'dictionary':
+        return path.stem not in published
+    if path.parent == RESTRICTED:
+        return path.stem.removesuffix(RESTRICTED_SUFFIX) not in published
+    return retired(path)
+
+
 def make_manifests():
     dictionary, restricted, summaries = {}, {}, {}
     owner = {table: name for name, module in zip(MODULES, modules()) for table in module.TABLES}
@@ -131,7 +141,9 @@ def make_manifests():
     write_csv(MANIFESTS / 'extension_sources.csv', sources, SOURCE_FIELDS)
     requests = [{field: record.get(field, '') for field in REQUEST_FIELDS} for name in MODULES for record in request_log(name)]
     write_csv(MANIFESTS / 'extension_request_log.csv', requests, REQUEST_FIELDS)
-    paths = [p for base in [RAW, INTERIM] if base.exists() for p in sorted(base.rglob('*')) if p.is_file() and p.suffix != '.tmp']
+    published = set(tables())
+    paths = [p for base in [RAW, INTERIM] if base.exists() for p in sorted(base.rglob('*'))
+             if p.is_file() and p.suffix != '.tmp' and not leftover(p, published)]
     paths += sorted(p for p in OUT.iterdir() if p.is_file() and p.name not in IGNORED_FILES)
     write_csv(MANIFESTS / 'extension_file_checksums.csv',
               [{'path': str(p.relative_to(ROOT)), 'bytes': p.stat().st_size, 'sha256': sha(p), 'tracked': int(OUT in p.parents)}

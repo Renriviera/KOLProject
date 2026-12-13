@@ -283,24 +283,6 @@
       "source": "hospital_price_file"
     },
     {
-      "column": "open_payments_cart_product_research_usd_2019_2025",
-      "description": "United States dollars on CMS Open Payments research records, program years 2019 to 2025 (publication of 2026-06-30), whose teaching hospital is this CCN and whose product fields name one of seven approved CAR-T products (Yescarta, Tecartus, Kymriah, Breyanzi, Abecma, Carvykti, Aucatzyl). As reported by manufacturers; institutional payments, not lymphoma-specific.",
-      "missing_value": "The CCN is the teaching hospital on no Open Payments research record in 2019 to 2025, or the site has no CCN; see open_payments_research_status. 0.00 means it has research records and none match.",
-      "source": "open_payments"
-    },
-    {
-      "column": "open_payments_cart_product_or_text_research_usd_2019_2025",
-      "description": "United States dollars on the same Open Payments research records that name a CAR-T product in a product field or whose study name or research context matches a CAR-T product name or phrase; a text rule of this project, never below the product-only amount.",
-      "missing_value": "The CCN is the teaching hospital on no Open Payments research record in 2019 to 2025, or the site has no CCN; see open_payments_research_status. 0.00 means it has research records and none match.",
-      "source": "open_payments"
-    },
-    {
-      "column": "open_payments_research_status",
-      "description": "Why the two Open Payments cells are filled or blank: published_records (the CCN is the teaching hospital on at least one research record in 2019 to 2025), no_published_records, no_ccn. Research paid to a university or institute instead of the hospital is not counted.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    },
-    {
       "column": "has_public_all_payer_count",
       "description": "1 when the New York file or the California file shows a count for the site, or its price transparency file was parsed (masked rows alone also count), else 0. Computed from the state and price-file columns of this table only; the BMT InfoNet directory plays no part.",
       "missing_value": "Never blank.",
@@ -542,7 +524,7 @@
     },
     {
       "column": "identity_source",
-      "description": "Where identity fields come from: universe_table (join hcp_divisions.csv on npi; no name is repeated here), nppes_name_query (record returned by the name query to the National Plan and Provider Enumeration System (NPPES) registry behind a published name link, 2026-11-19), nppes_number_lookup (registry lookup by NPI on 2026-11-19), nppes_number_lookup_empty (that lookup returned nothing), or no_registry_lookup (no registry record is attached: the NPI was reached through payment or Medicare records that carry the NPI, and no registry lookup by number was saved).",
+      "description": "Where identity fields come from: universe_table (join hcp_divisions.csv on npi; no name is repeated here), nppes_name_query (record returned by the name query to the National Plan and Provider Enumeration System (NPPES) registry behind a published name link, 2026-11-19), nppes_number_lookup (registry lookup by NPI on 2026-11-19), nppes_number_lookup_empty (that lookup returned nothing), or no_registry_lookup (no registry record is attached: the NPI was reached through Medicare records that carry the NPI, and no registry lookup by number was saved).",
       "missing_value": "Never blank.",
       "source": "project"
     },
@@ -572,7 +554,7 @@
     },
     {
       "column": "taxonomy_class",
-      "description": "Coarse class. in_universe for every universe NPI (not classified further). For outside-universe NPIs with a registry record: pediatric_hematology_oncology or adult_hematology_oncology if any registry taxonomy says so, otherwise from the primary taxonomy nurse_practitioner, physician_assistant, registered_nurse_or_cns (registered nurse or clinical nurse specialist), pediatrics_other, internal_medicine_other, pathology, pharmacist, student_or_trainee or other:<primary taxonomy>, written other:code <taxonomy code> when the registry gives no description. When identity_source is no_registry_lookup the same labels are assigned from the Open Payments recipient type and specialty. unknown when nothing is available.",
+      "description": "Coarse class. in_universe for every universe NPI (not classified further). For outside-universe NPIs with a registry record: pediatric_hematology_oncology or adult_hematology_oncology if any registry taxonomy says so, otherwise from the primary taxonomy nurse_practitioner, physician_assistant, registered_nurse_or_cns (registered nurse or clinical nurse specialist), pediatrics_other, internal_medicine_other, pathology, pharmacist, student_or_trainee or other:<primary taxonomy>, written other:code <taxonomy code> when the registry gives no description. unknown when no registry record is attached or the registry returned nothing.",
       "missing_value": "Never blank.",
       "source": "project"
     },
@@ -595,18 +577,6 @@
       "source": "ctgov"
     },
     {
-      "column": "ev_op_cart_research_pi",
-      "description": "1 if this NPI holds a principal-investigator (PI) slot on at least one of the Centers for Medicare & Medicaid Services (CMS) Open Payments Research records, program years 2019-2025 (publication of 2026-06-30) that names a commercial CAR-T product of any indication.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    },
-    {
-      "column": "ev_op_cart_services",
-      "description": "1 if, in Open Payments General records, program years 2019-2025 (publication of 2026-06-30), a universe NPI received more than 0 US dollars of service-type payments (consulting, honoraria, speaker or faculty compensation) on records naming only CAR-T products with at least one lymphoma product, or any service-type payment from a payer named Kite, Legend Biotech or Autolus; or an outside-universe NPI received more than 0 US dollars of service-type payments on records naming only CAR-T products of any indication.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    },
-    {
       "column": "ev_medicare_cell_therapy",
       "description": "1 if the NPI has a row for procedure code 0540T (CAR-T administration) in the CMS Medicare Physician & Other Practitioners by Provider and Service file (service years 2013-2024 searched), or provider type Hematopoietic Cell Transplantation and Cellular Therapy in the by Provider file in any service year 2019-2024. The provider type also covers transplant-only physicians.",
       "missing_value": "Never blank.",
@@ -614,25 +584,19 @@
     },
     {
       "column": "n_evidence_types_public",
-      "description": "Number of the six ev_ flags of this table equal to 1 (1 to 6). Evidence held in restricted columns is not counted.",
+      "description": "Number of the four ev_ flags of this table equal to 1 (1 to 4). It counts listings, trial roles and Medicare markers, not treatment delivery. Evidence held in restricted columns is not counted.",
       "missing_value": "Never blank.",
       "source": "project"
     },
     {
-      "column": "n_evidence_types_excl_services_public",
-      "description": "n_evidence_types_public minus ev_op_cart_services. It counts listing, trial, research and Medicare markers, not treatment delivery.",
-      "missing_value": "Never blank; 0 means the only published evidence is industry service payments.",
-      "source": "project"
-    },
-    {
-      "column": "n_evidence_types_excl_services_strict_links_public",
-      "description": "Evidence types other than service payments that remain when name-based sources with a weak link are discarded (0 to 5): ev_bmt_roster, ev_fact_director and ev_ctgov_investigator count only if a match status of that source is not weak, ev_op_cart_research_pi and ev_medicare_cell_therapy always count. Weak values are listed under bmt_match_status.",
+      "column": "n_evidence_types_strict_links_public",
+      "description": "Evidence types that remain when name-based sources with a weak link are discarded (0 to 4): ev_bmt_roster, ev_fact_director and ev_ctgov_investigator count only if a match status of that source is not weak, ev_medicare_cell_therapy always counts. Weak values are listed under bmt_match_status.",
       "missing_value": "Never blank; 0 means no such evidence survives.",
       "source": "project"
     },
     {
       "column": "evidence_score_public",
-      "description": "Arbitrary additive sort aid recomputable from this table: 3 if ev_bmt_roster, 3 if ev_fact_director, min(6, 2 x product trials as overall official + 1 x further product trials as site investigator only), min(2, context trials), 2 if a research PI slot (+1 at 10 records, +1 at 50), 1 if either service-dollar column of this table is above 0 (+1 at 10,000 US dollars), 1 if any Kite, Legend Biotech or Autolus service year, 3 if a 0540T row, 2 if the Medicare cell-therapy provider type. Not a measure of anything.",
+      "description": "Arbitrary additive sort aid recomputable from this table: 3 if ev_bmt_roster, 3 if ev_fact_director, min(6, 2 x product trials as overall official + 1 x further product trials as site investigator only), min(2, context trials), 3 if a 0540T row, 2 if the Medicare cell-therapy provider type. Not a measure of anything.",
       "missing_value": "Never blank.",
       "source": "project"
     },
@@ -703,54 +667,6 @@
       "source": "ctgov"
     },
     {
-      "column": "op_cart_research_pi_records_2019_2025",
-      "description": "Number of Open Payments Research records, program years 2019-2025 (publication of 2026-06-30) that name a commercial CAR-T product and list this NPI in a principal-investigator slot.",
-      "missing_value": "Never blank; 0 means none.",
-      "source": "open_payments"
-    },
-    {
-      "column": "op_lymphoma_cart_research_pi_records_2019_2025",
-      "description": "Subset of op_cart_research_pi_records_2019_2025 naming Yescarta, Tecartus, Kymriah or Breyanzi.",
-      "missing_value": "Never blank; 0 means none (myeloma or leukemia products only, or no record).",
-      "source": "open_payments"
-    },
-    {
-      "column": "op_cart_research_studies",
-      "description": "Number of distinct studies behind the records counted in op_cart_research_pi_records_2019_2025, by ClinicalTrials.gov identifier or, when the record has none, the first 40 characters of the study name; a study can count twice when only some of its records carry the identifier.",
-      "missing_value": "Never blank; 0 means none.",
-      "source": "open_payments"
-    },
-    {
-      "column": "op_cart_research_brands",
-      "description": "Semicolon-separated CAR-T brand names, in capitals, found on the records counted in op_cart_research_pi_records_2019_2025.",
-      "missing_value": "ev_op_cart_research_pi is 0.",
-      "source": "open_payments"
-    },
-    {
-      "column": "op_cart_research_pi_record_usd_2019_2025",
-      "description": "Sum in US dollars of the full amount of every record counted in op_cart_research_pi_records_2019_2025, program years 2019-2025. Mostly paid to institutions, not the physician; a record with several principal investigators counts in full for each.",
-      "missing_value": "Never blank; 0.00 means no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "op_lymphoma_only_cart_services_usd_2019_2025",
-      "description": "US dollars of service-type payments in Open Payments General records, program years 2019-2025 (publication of 2026-06-30) to a universe NPI on records where every named product is a CAR-T product and at least one is Yescarta, Tecartus, Kymriah or Breyanzi. Amounts are as reported by manufacturers.",
-      "missing_value": "Outside-universe NPI: not computed. 0.00 is an observed zero.",
-      "source": "open_payments"
-    },
-    {
-      "column": "op_cart_only_services_usd_2019_2025_outside_universe",
-      "description": "For outside-universe NPIs, US dollars of service-type payments in Open Payments General records, program years 2019-2025 (publication of 2026-06-30) on records where every named product is a CAR-T product of any indication.",
-      "missing_value": "Universe NPI: this column does not apply. 0.00 is an observed zero.",
-      "source": "open_payments"
-    },
-    {
-      "column": "op_kite_legend_autolus_service_years",
-      "description": "For universe NPIs, semicolon-separated company:count pairs (kite, legend_biotech, autolus) giving the number of program years 2019-2025 (1 to 7) with a service-type payment in Open Payments General records, program years 2019-2025 (publication of 2026-06-30) from a payer named Kite, Legend Biotech or Autolus, whatever product was named.",
-      "missing_value": "No such payment, or outside-universe NPI (not computed); in_universe says which.",
-      "source": "open_payments"
-    },
-    {
       "column": "medicare_0540t_year_services",
       "description": "Semicolon-separated service_year:services pairs for procedure code 0540T (CAR-T administration) rows of this NPI in the Medicare Physician & Other Practitioners by Provider and Service file, service years 2013-2024.",
       "missing_value": "No row published; CMS withholds rows with 10 or fewer beneficiaries, so blank is not zero.",
@@ -788,7 +704,7 @@
     },
     {
       "column": "flag_medicare_specialty_only_public",
-      "description": "1 if the Medicare cell-therapy provider type is the only published evidence other than service payments (no 0540T row, roster, director, trial or research evidence).",
+      "description": "1 if the Medicare cell-therapy provider type is the only published evidence (no 0540T row, roster, director or trial evidence).",
       "missing_value": "Never blank.",
       "source": "project"
     },
@@ -796,18 +712,6 @@
       "column": "flag_ctgov_context_only",
       "description": "1 if ev_ctgov_investigator is 1 and every matched trial is a context trial.",
       "missing_value": "Never blank.",
-      "source": "project"
-    },
-    {
-      "column": "flag_services_company_arm_only",
-      "description": "1 if ev_op_cart_services rests only on payments from Kite, Legend Biotech or Autolus, with no service dollars on lymphoma CAR-T product records.",
-      "missing_value": "Never blank; always 0 for outside-universe NPIs.",
-      "source": "project"
-    },
-    {
-      "column": "flag_services_legend_autolus_only",
-      "description": "1 if flag_services_company_arm_only is 1 and none of the payers is Kite, so the payments come from a company whose CAR-T product treats myeloma or leukemia.",
-      "missing_value": "Never blank; always 0 for outside-universe NPIs.",
       "source": "project"
     },
     {
@@ -824,7 +728,7 @@
     },
     {
       "column": "needs_review_reasons",
-      "description": "Semicolon-separated reasons: probable_false_name_link, possible_recipient_mixup (an outside-universe NPI paid for CAR-T services that shares name and state with a core healthcare professional), low_name_based_name_link, mixed_name_link, outside_universe_name_link_not_hematology_class, registry_lookup_empty, bmt_centers_in_two_states.",
+      "description": "Semicolon-separated reasons: probable_false_name_link, low_name_based_name_link, mixed_name_link, outside_universe_name_link_not_hematology_class, registry_lookup_empty, bmt_centers_in_two_states.",
       "missing_value": "needs_review is 0.",
       "source": "project"
     }
@@ -832,25 +736,25 @@
   "division_relabel_candidates": [
     {
       "column": "npi",
-      "description": "Ten-digit National Provider Identifier (NPI) of a healthcare professional whose division in hcp_divisions.csv (2026-10-24) is referring_proxy or hemonc_other and who has public evidence, other than industry service payments, of involvement with chimeric antigen receptor T-cell (CAR-T) therapy. Join hcp_divisions.csv or npi_cart_treater_evidence.csv on npi for the label and the full evidence.",
+      "description": "Ten-digit National Provider Identifier (NPI) of a healthcare professional whose division in hcp_divisions.csv (2026-10-24) is referring_proxy or hemonc_other and who has public evidence of involvement with chimeric antigen receptor T-cell (CAR-T) therapy. Join hcp_divisions.csv or npi_cart_treater_evidence.csv on npi for the label and the full evidence.",
       "missing_value": "Never blank.",
       "source": "project"
     },
     {
       "column": "evidence_flags",
-      "description": "Evidence types held by the NPI, joined by +: bmt_roster (listed at a center of the Blood & Marrow Transplant Information Network, BMT InfoNet, CAR-T directory), fact_director (director of a program accredited by the Foundation for the Accreditation of Cellular Therapy, FACT), ctgov_investigator (ClinicalTrials.gov), op_cart_research_pi and op_cart_services (Open Payments research principal investigator and service payments), medicare_cell_therapy.",
+      "description": "Evidence types held by the NPI, joined by +: bmt_roster (listed at a center of the Blood & Marrow Transplant Information Network, BMT InfoNet, CAR-T directory), fact_director (director of a program accredited by the Foundation for the Accreditation of Cellular Therapy, FACT), ctgov_investigator (ClinicalTrials.gov), medicare_cell_therapy (a Medicare cell-therapy marker).",
       "missing_value": "Never blank.",
       "source": "project"
     },
     {
-      "column": "n_evidence_types_excl_services_public",
-      "description": "Number of evidence types in evidence_flags other than op_cart_services (1 to 3 in this table). It counts listings, trial roles, research slots and Medicare markers, not treatment delivery.",
+      "column": "n_evidence_types_public",
+      "description": "Number of evidence types in evidence_flags (1 to 2 in this table). It counts listings, trial roles and Medicare markers, not treatment delivery.",
       "missing_value": "Never blank.",
       "source": "project"
     },
     {
-      "column": "n_evidence_types_excl_services_strict_links_public",
-      "description": "The same count when evidence that rests on a weak name link is discarded (0 to 3 in this table). Weak links are defined under bmt_match_status in npi_cart_treater_evidence.csv.",
+      "column": "n_evidence_types_strict_links_public",
+      "description": "The same count when evidence that rests on a weak name link is discarded (0 to 2 in this table). Weak links are defined under bmt_match_status in npi_cart_treater_evidence.csv.",
       "missing_value": "Never blank; 0 means all such evidence rests on weak name links.",
       "source": "project"
     },
@@ -879,12 +783,6 @@
       "source": "ctgov"
     },
     {
-      "column": "op_cart_research_pi_records_2019_2025",
-      "description": "Number of CMS Open Payments Research records, program years 2019-2025 (publication of 2026-06-30) that name a commercial CAR-T product and list this NPI in a principal-investigator slot.",
-      "missing_value": "Never blank; 0 means none.",
-      "source": "open_payments"
-    },
-    {
       "column": "medicare_hct_specialty_years",
       "description": "Semicolon-separated service years 2019-2024 in which the NPI has provider type Hematopoietic Cell Transplantation and Cellular Therapy in the CMS Medicare Physician & Other Practitioners by Provider file.",
       "missing_value": "Not listed under that provider type in any of those years.",
@@ -910,7 +808,7 @@
     },
     {
       "column": "flag_medicare_specialty_only_public",
-      "description": "1 if the Medicare provider type in medicare_hct_specialty_years is the only evidence other than service payments. The provider type also covers transplant-only physicians.",
+      "description": "1 if the Medicare provider type in medicare_hct_specialty_years is the only evidence. The provider type also covers transplant-only physicians.",
       "missing_value": "Never blank.",
       "source": "project"
     },
@@ -928,1003 +826,9 @@
     },
     {
       "column": "needs_review_reasons",
-      "description": "Semicolon-separated reasons: probable_false_name_link, possible_recipient_mixup (an outside-universe NPI paid for CAR-T services that shares name and state with a core healthcare professional), low_name_based_name_link, mixed_name_link, outside_universe_name_link_not_hematology_class, registry_lookup_empty, bmt_centers_in_two_states.",
+      "description": "Semicolon-separated reasons: probable_false_name_link, low_name_based_name_link, mixed_name_link, outside_universe_name_link_not_hematology_class, registry_lookup_empty, bmt_centers_in_two_states.",
       "missing_value": "needs_review is 0.",
       "source": "project"
-    }
-  ],
-  "universe_cart_general_payments_2019_2025": [
-    {
-      "column": "npi",
-      "description": "National Provider Identifier (NPI) of the covered recipient; always one of the 17,510 NPIs of the 2026-10-24 universe table hcp_divisions.csv, matched by exact equality.",
-      "missing_value": "Never blank.",
-      "source": "project"
-    },
-    {
-      "column": "record_id",
-      "description": "Identifier of the General Payment record in the Open Payments publication of 2026-06-30 from the Centers for Medicare & Medicaid Services (CMS); unique across program years.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cms_profile_id",
-      "description": "Open Payments profile identifier of the covered recipient on the record.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    },
-    {
-      "column": "covered_recipient_type",
-      "description": "Open Payments covered-recipient type on the record, as published: Covered Recipient Physician or Covered Recipient Non-Physician Practitioner. It describes the record, not the specialty of the person.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    },
-    {
-      "column": "program_year",
-      "description": "Open Payments program year of the record, 2019 to 2025.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    },
-    {
-      "column": "payment_date",
-      "description": "Date of payment reported by the manufacturer, in ISO format (YYYY-MM-DD); always a date within program_year.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    },
-    {
-      "column": "amount_usd",
-      "description": "Total amount of the payment or transfer of value in US dollars, as reported by the manufacturer; whole cents, always above zero in this table.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    },
-    {
-      "column": "number_of_payments",
-      "description": "Number of payments included in the total amount.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    },
-    {
-      "column": "manufacturer",
-      "description": "Name of the applicable manufacturer or group purchasing organization making the payment, as published.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    },
-    {
-      "column": "manufacturer_id",
-      "description": "CMS identifier of the manufacturer making the payment.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    },
-    {
-      "column": "submitting_manufacturer",
-      "description": "Name of the manufacturer or group purchasing organization that submitted the record.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    },
-    {
-      "column": "payment_nature",
-      "description": "CMS nature of payment or transfer of value, as published.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    },
-    {
-      "column": "nature_class",
-      "description": "Project class of payment_nature: services (CMS natures Consulting Fee, Honoraria, compensation for services other than consulting, and compensation for serving as faculty or speaker); hospitality_education (CMS natures Food and Beverage, Travel and Lodging, Education, Gift and Entertainment); other_financial (every other CMS nature, such as Grant, Royalty or License, Acquisitions or ownership interest).",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    },
-    {
-      "column": "nature_group",
-      "description": "Grouping of payment_nature used in general_payments_2019_2025.csv of the 2026-11-11 snapshot (consulting, honoraria, speaking_non_cme, medical_education, grant, hospitality, other), kept so the two snapshots can be compared.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    },
-    {
-      "column": "payment_form",
-      "description": "CMS form of payment or transfer of value, as published.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    },
-    {
-      "column": "products",
-      "description": "Product names from the five product-name fields of the record, in field order, separated by semicolons.",
-      "missing_value": "No product is named on the record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "product_categories",
-      "description": "Distinct product categories or therapeutic areas the manufacturer assigned to the named products, separated by semicolons.",
-      "missing_value": "No category is reported on the record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_products",
-      "description": "Brands of the chimeric antigen receptor T-cell (CAR-T) products matched in the product-name fields by brand, generic or development name: YESCARTA, TECARTUS, KYMRIAH, BREYANZI, ABECMA, CARVYKTI or AUCATZYL, separated by semicolons.",
-      "missing_value": "No CAR-T product is named; the record is in the table because of its payer.",
-      "source": "open_payments"
-    },
-    {
-      "column": "any_slot",
-      "description": "1 when at least one product-name field names a CAR-T product, other products allowed on the same record; else 0.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_only",
-      "description": "1 when at least one product is named and every named product is a CAR-T product; else 0. Records with all product fields blank are 0.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    },
-    {
-      "column": "lymphoma_only",
-      "description": "1 when cart_only is 1 and a named product is Yescarta, Tecartus, Kymriah or Breyanzi; else 0. A product rule, not an indication rule: these products are also used outside lymphoma.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    },
-    {
-      "column": "development_name_only",
-      "description": "1 when any_slot is 1 and no brand or generic name appears, only a development code such as JCAR017 or BB-2121 (payments made before approval); else 0.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    },
-    {
-      "column": "pure_play_payer",
-      "description": "1 when the name of the manufacturer making the payment matches Kite, Legend Biotech, Autolus, Juno or 2seventy, companies whose marketed products are CAR-T therapies, whatever the product fields say; else 0. Only Kite Pharma, Inc., Legend Biotech USA Inc. and Autolus Inc occur.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    },
-    {
-      "column": "third_party_payment_indicator",
-      "description": "CMS third-party payment recipient indicator as published. No Third Party Payment and Entity occur in this table; CMS also uses Individual, which no record here carries. The name of the third party is not published.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    },
-    {
-      "column": "direct_payment",
-      "description": "1 when third_party_payment_indicator is No Third Party Payment, that is, paid to the recipient directly; 0 when paid to a third party on the recipient's behalf.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    },
-    {
-      "column": "delay_in_publication_indicator",
-      "description": "CMS delay-in-publication indicator on the published record.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    },
-    {
-      "column": "dispute_status",
-      "description": "CMS dispute status for publication.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    },
-    {
-      "column": "change_type",
-      "description": "CMS change type of the record in this publication (NEW, ADD, CHANGED or UNCHANGED).",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    },
-    {
-      "column": "payment_publication_date",
-      "description": "Payment publication date on the CMS record, in ISO format (YYYY-MM-DD); 2026-06-30 on every record of this publication.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    },
-    {
-      "column": "source_release_date",
-      "description": "Date of the Open Payments publication the record was read from.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    },
-    {
-      "column": "source_file",
-      "description": "General Payment detail file inside the program-year archive the record was read from.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    }
-  ],
-  "hcp_universe_general_payment_features": [
-    {
-      "column": "npi",
-      "description": "National Provider Identifier (NPI) from the 2026-10-24 universe table hcp_divisions.csv; every universe NPI has exactly one row. Join that table on npi for name, place and division.",
-      "missing_value": "Never blank.",
-      "source": "project"
-    },
-    {
-      "column": "general_data_status",
-      "description": "published_records when at least one General Payment record of the Centers for Medicare & Medicaid Services (CMS) Open Payments publication of 2026-06-30 names this NPI as covered recipient in program years 2019-2025, else no_published_records.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    },
-    {
-      "column": "general_payment_rows_2019_2025",
-      "description": "Number of General Payment records whose covered-recipient NPI equals this NPI, program years 2019-2025; every nature, manufacturer and product, payments to third parties included.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "general_payments_usd_2019_2025",
-      "description": "US dollars on the records counted in general_payment_rows_2019_2025, as reported by manufacturers.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "services_rows_2019_2025",
-      "description": "Number of General Payment records to this NPI, program years 2019-2025, in nature class services (CMS natures Consulting Fee, Honoraria, compensation for services other than consulting, and compensation for serving as faculty or speaker).",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "services_usd_2019_2025",
-      "description": "US dollars on the records counted in services_rows_2019_2025. The three class columns sum to general_payments_usd_2019_2025.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "hospitality_education_rows_2019_2025",
-      "description": "Number of General Payment records to this NPI, program years 2019-2025, in nature class hospitality_education (CMS natures Food and Beverage, Travel and Lodging, Education, Gift and Entertainment).",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "hospitality_education_usd_2019_2025",
-      "description": "US dollars on the records counted in hospitality_education_rows_2019_2025. The three class columns sum to general_payments_usd_2019_2025.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "other_financial_rows_2019_2025",
-      "description": "Number of General Payment records to this NPI, program years 2019-2025, in nature class other_financial (every other CMS nature, such as Grant, Royalty or License, Acquisitions or ownership interest).",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "other_financial_usd_2019_2025",
-      "description": "US dollars on the records counted in other_financial_rows_2019_2025. The three class columns sum to general_payments_usd_2019_2025.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "general_direct_rows_2019_2025",
-      "description": "Records counted in general_payment_rows_2019_2025 whose CMS third-party payment indicator is No Third Party Payment, that is, paid to the recipient directly.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "general_direct_usd_2019_2025",
-      "description": "US dollars on the records counted in general_direct_rows_2019_2025.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "services_direct_rows_2019_2025",
-      "description": "Records counted in services_rows_2019_2025 that were paid to the recipient directly.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "services_direct_usd_2019_2025",
-      "description": "US dollars on the records counted in services_direct_rows_2019_2025.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "hospitality_education_direct_rows_2019_2025",
-      "description": "Records counted in hospitality_education_rows_2019_2025 that were paid to the recipient directly.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "hospitality_education_direct_usd_2019_2025",
-      "description": "US dollars on the records counted in hospitality_education_direct_rows_2019_2025.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "other_financial_direct_rows_2019_2025",
-      "description": "Records counted in other_financial_rows_2019_2025 that were paid to the recipient directly.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "other_financial_direct_usd_2019_2025",
-      "description": "US dollars on the records counted in other_financial_direct_rows_2019_2025.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "general_third_party_rows_2019_2025",
-      "description": "Records counted in general_payment_rows_2019_2025 paid to a third-party entity or individual on the recipient's behalf; direct plus third-party equals the total.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "general_third_party_usd_2019_2025",
-      "description": "US dollars on the records counted in general_third_party_rows_2019_2025.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "general_active_years",
-      "description": "Number of program years of 2019-2025 (0 to 7) with at least one General Payment record to this NPI.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_any_slot_rows_2019_2025",
-      "description": "Number of General Payment records to this NPI, program years 2019-2025, that name a chimeric antigen receptor T-cell (CAR-T) product (brand, generic or development name of Yescarta, Tecartus, Kymriah, Breyanzi, Abecma, Carvykti or Aucatzyl) in at least one product-name field, other products allowed on the same record.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_any_slot_usd_2019_2025",
-      "description": "US dollars on the records counted in cart_any_slot_rows_2019_2025, all payment natures, payments to third parties included.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_any_slot_services_usd_2019_2025",
-      "description": "Part of cart_any_slot_usd_2019_2025 whose nature class is services (consulting, honoraria, speaking and faculty compensation). The rest of cart_any_slot_usd_2019_2025 is hospitality_education: no record under this rule has an other_financial nature.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_any_slot_direct_rows_2019_2025",
-      "description": "Records counted in cart_any_slot_rows_2019_2025 that were paid to the recipient directly (no third-party payee).",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_any_slot_direct_usd_2019_2025",
-      "description": "US dollars on the records counted in cart_any_slot_direct_rows_2019_2025.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_any_slot_direct_services_usd_2019_2025",
-      "description": "Part of cart_any_slot_direct_usd_2019_2025 whose nature class is services.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_any_slot_third_party_rows_2019_2025",
-      "description": "Records counted in cart_any_slot_rows_2019_2025 that were paid to a third party on the recipient's behalf; direct plus third-party equals the total.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_any_slot_third_party_usd_2019_2025",
-      "description": "US dollars on the records counted in cart_any_slot_third_party_rows_2019_2025.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_any_slot_active_years",
-      "description": "Number of program years of 2019-2025 (0 to 7) with at least one record counted in cart_any_slot_rows_2019_2025.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_only_rows_2019_2025",
-      "description": "Number of General Payment records to this NPI, program years 2019-2025, on which every named product is a CAR-T product.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_only_usd_2019_2025",
-      "description": "US dollars on the records counted in cart_only_rows_2019_2025, all payment natures, payments to third parties included.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_only_services_usd_2019_2025",
-      "description": "Part of cart_only_usd_2019_2025 whose nature class is services (consulting, honoraria, speaking and faculty compensation). The rest of cart_only_usd_2019_2025 is hospitality_education: no record under this rule has an other_financial nature.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_only_direct_rows_2019_2025",
-      "description": "Records counted in cart_only_rows_2019_2025 that were paid to the recipient directly (no third-party payee).",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_only_direct_usd_2019_2025",
-      "description": "US dollars on the records counted in cart_only_direct_rows_2019_2025.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_only_direct_services_usd_2019_2025",
-      "description": "Part of cart_only_direct_usd_2019_2025 whose nature class is services.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_only_third_party_rows_2019_2025",
-      "description": "Records counted in cart_only_rows_2019_2025 that were paid to a third party on the recipient's behalf; direct plus third-party equals the total.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_only_third_party_usd_2019_2025",
-      "description": "US dollars on the records counted in cart_only_third_party_rows_2019_2025.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_only_active_years",
-      "description": "Number of program years of 2019-2025 (0 to 7) with at least one record counted in cart_only_rows_2019_2025.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "lymphoma_only_rows_2019_2025",
-      "description": "Number of General Payment records to this NPI, program years 2019-2025, on which every named product is a CAR-T product and one is Yescarta, Tecartus, Kymriah or Breyanzi.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "lymphoma_only_usd_2019_2025",
-      "description": "US dollars on the records counted in lymphoma_only_rows_2019_2025, all payment natures, payments to third parties included.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "lymphoma_only_services_usd_2019_2025",
-      "description": "Part of lymphoma_only_usd_2019_2025 whose nature class is services (consulting, honoraria, speaking and faculty compensation). The rest of lymphoma_only_usd_2019_2025 is hospitality_education: no record under this rule has an other_financial nature.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "lymphoma_only_direct_rows_2019_2025",
-      "description": "Records counted in lymphoma_only_rows_2019_2025 that were paid to the recipient directly (no third-party payee).",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "lymphoma_only_direct_usd_2019_2025",
-      "description": "US dollars on the records counted in lymphoma_only_direct_rows_2019_2025.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "lymphoma_only_direct_services_usd_2019_2025",
-      "description": "Part of lymphoma_only_direct_usd_2019_2025 whose nature class is services.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "lymphoma_only_third_party_rows_2019_2025",
-      "description": "Records counted in lymphoma_only_rows_2019_2025 that were paid to a third party on the recipient's behalf; direct plus third-party equals the total.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "lymphoma_only_third_party_usd_2019_2025",
-      "description": "US dollars on the records counted in lymphoma_only_third_party_rows_2019_2025.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "lymphoma_only_active_years",
-      "description": "Number of program years of 2019-2025 (0 to 7) with at least one record counted in lymphoma_only_rows_2019_2025.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "pure_play_payer_rows_2019_2025",
-      "description": "Number of General Payment records to this NPI, program years 2019-2025, paid by Kite Pharma, Legend Biotech or Autolus, whatever the product fields say.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "pure_play_payer_usd_2019_2025",
-      "description": "US dollars on the records counted in pure_play_payer_rows_2019_2025, all payment natures, payments to third parties included.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "pure_play_payer_services_usd_2019_2025",
-      "description": "Part of pure_play_payer_usd_2019_2025 whose nature class is services (consulting, honoraria, speaking and faculty compensation).",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "pure_play_payer_direct_rows_2019_2025",
-      "description": "Records counted in pure_play_payer_rows_2019_2025 that were paid to the recipient directly (no third-party payee).",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "pure_play_payer_direct_usd_2019_2025",
-      "description": "US dollars on the records counted in pure_play_payer_direct_rows_2019_2025.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "pure_play_payer_direct_services_usd_2019_2025",
-      "description": "Part of pure_play_payer_direct_usd_2019_2025 whose nature class is services.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "pure_play_payer_third_party_rows_2019_2025",
-      "description": "Records counted in pure_play_payer_rows_2019_2025 that were paid to a third party on the recipient's behalf; direct plus third-party equals the total.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "pure_play_payer_third_party_usd_2019_2025",
-      "description": "US dollars on the records counted in pure_play_payer_third_party_rows_2019_2025.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "pure_play_payer_active_years",
-      "description": "Number of program years of 2019-2025 (0 to 7) with at least one record counted in pure_play_payer_rows_2019_2025.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_only_or_pure_play_rows_2019_2025",
-      "description": "Number of General Payment records to this NPI, program years 2019-2025, that satisfy the cart_only rule or the pure_play_payer rule, each record counted once.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_only_or_pure_play_usd_2019_2025",
-      "description": "US dollars on the records counted in cart_only_or_pure_play_rows_2019_2025, all payment natures, payments to third parties included.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_only_or_pure_play_services_usd_2019_2025",
-      "description": "Part of cart_only_or_pure_play_usd_2019_2025 whose nature class is services (consulting, honoraria, speaking and faculty compensation).",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_only_or_pure_play_direct_rows_2019_2025",
-      "description": "Records counted in cart_only_or_pure_play_rows_2019_2025 that were paid to the recipient directly (no third-party payee).",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_only_or_pure_play_direct_usd_2019_2025",
-      "description": "US dollars on the records counted in cart_only_or_pure_play_direct_rows_2019_2025.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_only_or_pure_play_direct_services_usd_2019_2025",
-      "description": "Part of cart_only_or_pure_play_direct_usd_2019_2025 whose nature class is services.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_only_or_pure_play_third_party_rows_2019_2025",
-      "description": "Records counted in cart_only_or_pure_play_rows_2019_2025 that were paid to a third party on the recipient's behalf; direct plus third-party equals the total.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_only_or_pure_play_third_party_usd_2019_2025",
-      "description": "US dollars on the records counted in cart_only_or_pure_play_third_party_rows_2019_2025.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_only_or_pure_play_active_years",
-      "description": "Number of program years of 2019-2025 (0 to 7) with at least one record counted in cart_only_or_pure_play_rows_2019_2025.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_any_slot_brands",
-      "description": "CAR-T brands matched on the records counted in cart_any_slot_rows_2019_2025, sorted and separated by semicolons.",
-      "missing_value": "No record to this NPI names a CAR-T product.",
-      "source": "open_payments"
-    },
-    {
-      "column": "program_years_scanned",
-      "description": "Range of Open Payments program years scanned in full.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    },
-    {
-      "column": "source_release_date",
-      "description": "Date of the Open Payments publication the values were read from.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    }
-  ],
-  "hcp_universe_research_payment_features": [
-    {
-      "column": "npi",
-      "description": "National Provider Identifier (NPI) from the 2026-10-24 universe table hcp_divisions.csv; every universe NPI has exactly one row.",
-      "missing_value": "Never blank.",
-      "source": "project"
-    },
-    {
-      "column": "research_data_status",
-      "description": "published_records when at least one Research Payment record of the Centers for Medicare & Medicaid Services (CMS) Open Payments publication of 2026-06-30 names this NPI in program years 2019-2025, else no_published_records.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    },
-    {
-      "column": "research_rows_2019_2025",
-      "description": "Number of Research Payment records, program years 2019-2025, naming this NPI in one of the five principal-investigator fields or as covered recipient; each record counted once per NPI.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "research_investigator_rows_2019_2025",
-      "description": "Records counted in research_rows_2019_2025 on which the NPI is a listed principal investigator.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "research_recipient_only_rows_2019_2025",
-      "description": "Records counted in research_rows_2019_2025 on which the NPI is the covered recipient without being a listed principal investigator.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "research_record_usd_2019_2025",
-      "description": "Sum in US dollars of the full record amounts over the records counted in research_rows_2019_2025. The whole amount is repeated for every investigator and is mostly paid to institutions: not personal income and not additive across NPIs.",
-      "missing_value": "No research record names this NPI (research_rows_2019_2025 is 0).",
-      "source": "open_payments"
-    },
-    {
-      "column": "research_active_years",
-      "description": "Number of program years of 2019-2025 (0 to 7) with at least one research record naming this NPI.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_product_research_rows_2019_2025",
-      "description": "Records counted in research_rows_2019_2025 that name a chimeric antigen receptor T-cell (CAR-T) product (brand, generic or development name of seven approved products) in a product-name field. Study titles are not read, so this is narrower than cart_research_rows_2019_2025 in hcp_research_payment_features.csv of the 2026-11-11 snapshot.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_product_research_investigator_rows_2019_2025",
-      "description": "Records counted in cart_product_research_rows_2019_2025 on which the NPI is a listed principal investigator.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_product_research_recipient_only_rows_2019_2025",
-      "description": "Records counted in cart_product_research_rows_2019_2025 on which the NPI is only the covered recipient.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_product_research_record_usd_2019_2025",
-      "description": "Sum in US dollars of the full record amounts over the records counted in cart_product_research_rows_2019_2025; not personal income and not additive across NPIs.",
-      "missing_value": "No research record naming this NPI names a CAR-T product in a product field.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_product_research_brands",
-      "description": "CAR-T brands matched in the product-name fields of the records counted in cart_product_research_rows_2019_2025, sorted and separated by semicolons.",
-      "missing_value": "No research record naming this NPI names a CAR-T product in a product field.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_product_or_text_research_rows_2019_2025",
-      "description": "Records counted in research_rows_2019_2025 that name a CAR-T product in a product field, or whose study name or research context names one or uses generic CAR-T wording (a text heuristic); the rule of cart_research_rows_2019_2025 in hcp_research_payment_features.csv of the 2026-11-11 snapshot.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_product_or_text_research_record_usd_2019_2025",
-      "description": "Sum in US dollars of the full record amounts over the records counted in cart_product_or_text_research_rows_2019_2025; not personal income and not additive across NPIs.",
-      "missing_value": "No research record naming this NPI matches the product-or-text rule.",
-      "source": "open_payments"
-    },
-    {
-      "column": "program_years_scanned",
-      "description": "Range of Open Payments program years scanned in full.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    },
-    {
-      "column": "source_release_date",
-      "description": "Date of the Open Payments publication the values were read from.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    }
-  ],
-  "cart_industry_payments_by_division_2019_2025": [
-    {
-      "column": "rule",
-      "description": "Rule selecting the Open Payments General Payment records to universe NPIs that the cell counts: any_slot (a chimeric antigen receptor T-cell, CAR-T, product named in any product field); cart_only (every named product is a CAR-T product); cart_only_named_product (cart_only without development-code records); lymphoma_only (cart_only naming Yescarta, Tecartus, Kymriah or Breyanzi); pure_play_payer (paid by Kite Pharma, Legend Biotech or Autolus); cart_only_or_pure_play_payer (either, each record once).",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    },
-    {
-      "column": "division_group",
-      "description": "Group of division labels of hcp_divisions.csv (2026-10-24, label version 1.0.0): core; affiliates (affiliate_A, affiliate_B, affiliate_C and center_affiliate_unlinked); referring (referring_proxy); other (hemonc_other).",
-      "missing_value": "Never blank.",
-      "source": "project"
-    },
-    {
-      "column": "nature_class",
-      "description": "all, or one project class of the CMS (Centers for Medicare & Medicaid Services) nature of payment: services (CMS natures Consulting Fee, Honoraria, compensation for services other than consulting, and compensation for serving as faculty or speaker); hospitality_education (CMS natures Food and Beverage, Travel and Lodging, Education, Gift and Entertainment); other_financial (every other CMS nature, such as Grant, Royalty or License, Acquisitions or ownership interest).",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    },
-    {
-      "column": "npis_in_division_group",
-      "description": "Number of universe NPIs (National Provider Identifiers) in the division group; the denominator for shares.",
-      "missing_value": "Never blank.",
-      "source": "project"
-    },
-    {
-      "column": "npis_paid",
-      "description": "Number of NPIs in the group with at least one matching General Payment record, program years 2019-2025, direct or through a third party.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "rows",
-      "description": "Number of matching General Payment records, program years 2019-2025; equals direct_rows plus third_party_rows.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "usd",
-      "description": "US dollars on the records counted in rows; equals direct_usd plus third_party_usd.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "direct_npis_paid",
-      "description": "Number of NPIs in the group with at least one matching record paid to the recipient directly (CMS third-party payment indicator No Third Party Payment).",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "direct_rows",
-      "description": "Number of matching records paid to the recipient directly.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "direct_usd",
-      "description": "US dollars on the records counted in direct_rows. The headline figures of this snapshot for CAR-T-only services are this column for rule cart_only and nature class services.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "direct_median_usd_per_paid_npi",
-      "description": "Median, over the NPIs counted in direct_npis_paid, of each NPI's direct dollars in the cell summed over program years 2019-2025; half a cent rounds up.",
-      "missing_value": "No NPI in the cell has a direct payment.",
-      "source": "open_payments"
-    },
-    {
-      "column": "third_party_npis_paid",
-      "description": "Number of NPIs in the group with at least one matching record paid to a third party on the recipient's behalf; an NPI can also be counted in direct_npis_paid.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "third_party_rows",
-      "description": "Number of matching records paid to a third party on the recipient's behalf.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "third_party_usd",
-      "description": "US dollars on the records counted in third_party_rows; not included in direct_usd.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "universe_snapshot_date",
-      "description": "Snapshot date of the hcp_divisions.csv table whose division labels were used.",
-      "missing_value": "Never blank.",
-      "source": "project"
-    },
-    {
-      "column": "division_label_version",
-      "description": "Version of the division labels in hcp_divisions.csv that the groups were built from.",
-      "missing_value": "Never blank.",
-      "source": "project"
-    },
-    {
-      "column": "program_years_scanned",
-      "description": "Range of Open Payments program years scanned in full.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    },
-    {
-      "column": "source_release_date",
-      "description": "Date of the Open Payments publication the values were read from.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    }
-  ],
-  "cart_center_teaching_hospital_payments_2019_2025": [
-    {
-      "column": "ccn",
-      "description": "Centers for Medicare & Medicaid Services (CMS) Certification Number (CCN) of a center in the 2026-10-24 table cart_centers.csv; every one of the 173 centers has exactly one row. Six characters, to be read as text.",
-      "missing_value": "Never blank.",
-      "source": "project"
-    },
-    {
-      "column": "teaching_hospital_name",
-      "description": "Teaching hospital name most often written on Open Payments records carrying this CCN, program years 2019-2025 (General records, else Research records); spellings vary between records and can differ from the name in cart_centers.csv.",
-      "missing_value": "No Open Payments record carries this CCN as teaching hospital.",
-      "source": "open_payments"
-    },
-    {
-      "column": "general_data_status",
-      "description": "published_records when at least one General Payment record of the CMS Open Payments publication of 2026-06-30 carries this CCN as teaching hospital in program years 2019-2025, else no_published_records. The files do not say whether a center without records is absent from the CMS teaching-hospital list or listed and unpaid.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    },
-    {
-      "column": "general_payment_rows_2019_2025",
-      "description": "Number of General Payment records paid to this teaching hospital (teaching-hospital CCN equals ccn), program years 2019-2025; all natures, manufacturers and products.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "general_payments_usd_2019_2025",
-      "description": "US dollars on the records counted in general_payment_rows_2019_2025; payments to the institution, not to its physicians.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "general_payments_usd_2024_2025",
-      "description": "Part of general_payments_usd_2019_2025 on records of program years 2024 and 2025 only, in US dollars.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "general_active_years",
-      "description": "Number of program years of 2019-2025 (0 to 7) with at least one General Payment record to this hospital.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "royalty_license_usd_2019_2025",
-      "description": "US dollars, program years 2019-2025, on General Payment records to this hospital whose CMS nature of payment is Royalty or License.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "grant_usd_2019_2025",
-      "description": "US dollars, program years 2019-2025, on General Payment records to this hospital whose CMS nature of payment is Grant.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "space_rental_usd_2019_2025",
-      "description": "US dollars, program years 2019-2025, on General Payment records to this hospital whose CMS nature of payment is Space rental or facility fees.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "consulting_usd_2019_2025",
-      "description": "US dollars, program years 2019-2025, on General Payment records to this hospital whose CMS nature of payment is Consulting Fee.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "other_services_compensation_usd_2019_2025",
-      "description": "US dollars, program years 2019-2025, on General Payment records to this hospital whose CMS nature of payment is compensation for services other than consulting.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "education_usd_2019_2025",
-      "description": "US dollars, program years 2019-2025, on General Payment records to this hospital whose CMS nature of payment is Education.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "other_nature_usd_2019_2025",
-      "description": "US dollars, program years 2019-2025, on General Payment records to this hospital in every other CMS nature; the seven nature columns sum to general_payments_usd_2019_2025.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_any_slot_rows_2019_2025",
-      "description": "General Payment records to this hospital, program years 2019-2025, that name a chimeric antigen receptor T-cell (CAR-T) product (brand, generic or development name of seven approved products) in at least one product-name field.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_any_slot_usd_2019_2025",
-      "description": "US dollars on the records counted in cart_any_slot_rows_2019_2025.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_only_rows_2019_2025",
-      "description": "General Payment records to this hospital, program years 2019-2025, on which every named product is a CAR-T product.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_only_usd_2019_2025",
-      "description": "US dollars on the records counted in cart_only_rows_2019_2025.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "lymphoma_only_rows_2019_2025",
-      "description": "Records counted in cart_only_rows_2019_2025 that name Yescarta, Tecartus, Kymriah or Breyanzi.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "lymphoma_only_usd_2019_2025",
-      "description": "US dollars on the records counted in lymphoma_only_rows_2019_2025.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "research_data_status",
-      "description": "published_records when at least one Research Payment record of the same publication carries this CCN as teaching hospital in program years 2019-2025, else no_published_records.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    },
-    {
-      "column": "research_rows_2019_2025",
-      "description": "Number of Research Payment records on which this teaching hospital is the recipient, program years 2019-2025. Research paid to a university, research institute or other non-covered entity is not included.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "research_payments_usd_2019_2025",
-      "description": "US dollars on the records counted in research_rows_2019_2025; each record counted once.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "research_active_years",
-      "description": "Number of program years of 2019-2025 (0 to 7) with at least one Research Payment record to this hospital.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_product_research_rows_2019_2025",
-      "description": "Records counted in research_rows_2019_2025 that name a CAR-T product in a product-name field.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_product_research_usd_2019_2025",
-      "description": "US dollars on the records counted in cart_product_research_rows_2019_2025.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_product_or_text_research_rows_2019_2025",
-      "description": "Records counted in research_rows_2019_2025 that name a CAR-T product in a product field, or whose study name or research context names one or uses generic CAR-T wording; a text heuristic that also catches trials of unapproved CAR-T products.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "cart_product_or_text_research_usd_2019_2025",
-      "description": "US dollars on the records counted in cart_product_or_text_research_rows_2019_2025.",
-      "missing_value": "Never blank; 0 means the full scan of the 2026-06-30 publication found no such record.",
-      "source": "open_payments"
-    },
-    {
-      "column": "program_years_scanned",
-      "description": "Range of Open Payments program years scanned in full.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
-    },
-    {
-      "column": "source_release_date",
-      "description": "Date of the Open Payments publication the values were read from.",
-      "missing_value": "Never blank.",
-      "source": "open_payments"
     }
   ],
   "hcp_medicare_partb_payments_by_year": [

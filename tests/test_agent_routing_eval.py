@@ -25,22 +25,25 @@ def test_the_tracked_set_names_only_skills_queries_parameters_and_caveats_that_e
     assert check_set(items) == [] and len(items) >= 80
     assert {i['group'] for i in items} >= {'community', 'hcp', 'center', 'payments', 'ties', 'prescribing', 'referral', 'product', 'scope', 'ambiguity',
                                            'follow-up', 'new-topic'}
+    paid = [i for i in items if i['group'] == 'payments']  # the database holds no Open Payments data: these questions are refused
+    assert len(paid) >= 10 and all(i.get('outcome') == 'decline' and i['skill'] == ['scope-and-help'] and not i.get('queries') for i in paid)
     switched = [i for i in items if i['group'] == 'new-topic']  # a new entity named after another answer must not be answered about the old one
     assert len(switched) >= 3 and all(i['memory'] and not any(ident in i['memory'] for entry in i['ids'] for ident in routing_eval.any_of(entry)) for i in switched)
     assert sum(1 for i in items if i.get('outcome') in ('decline', 'ask')) >= 10  # refusals and questions back are tested too
     held_out = load_set(routing_eval.SETS['holdout'])
     assert check_set(held_out) == [] and len(held_out) >= 30
+    assert all(i.get('outcome') == 'decline' for i in held_out if i['group'] == 'payments')
     assert not {i['question'] for i in held_out} & {i['question'] for i in items}  # no question is in both sets
 
 
 def test_a_set_with_a_wrong_name_is_reported():
     queries.load_parts()
     broken = [{'id': 'a', 'group': 'g', 'question': 'q', 'skill': ['no-such-skill'], 'queries': ['no_such_query']},
-              {'id': 'a', 'group': 'g', 'question': 'q', 'skill': ['center-profile'], 'queries': ['payments_by_year'], 'params': {'ccn': '1'},
+              {'id': 'a', 'group': 'g', 'question': 'q', 'skill': ['center-profile'], 'queries': ['community_leaders'], 'params': {'ccn': '1'},
                'caveats': ['NOPE'], 'outcome': 'shrug'}]
     problems = check_set(broken)
     assert problems == ['a: unknown skill no-such-skill', 'a: unknown query no_such_query', 'a: duplicate id', 'a: unknown outcome shrug',
-                        'a: no accepted skill may run payments_by_year', 'a: none of its queries takes the parameter ccn', 'a: unknown caveat NOPE']
+                        'a: no accepted skill may run community_leaders', 'a: none of its queries takes the parameter ccn', 'a: unknown caveat NOPE']
 
 
 def test_a_correct_answer_passes_every_check_and_each_mistake_fails_its_own():
@@ -77,9 +80,9 @@ def test_questions_back_refusals_and_alternatives_are_scored():
     assert shown == {**shown, 'outcome': False, 'skill': None, 'text': False, 'map': False}
     help_ = {'id': 'x', 'group': 'scope', 'question': 'What can I ask?', 'skill': ['scope-and-help'], 'outcome': 'help'}
     assert score(help_, final(skill='scope-and-help', results=[('data_inventory', {})]))['outcome'] is True  # the inventory is not data about an entity
-    either = {'id': 'x', 'group': 'payments', 'question': 'Studies at City of Hope?', 'skill': ['industry-payments'], 'ids': [['050146', '12']],
+    either = {'id': 'x', 'group': 'ties', 'question': 'Disclosed ties at City of Hope?', 'skill': ['disclosed-ties'], 'ids': [['050146', '12']],
               'params': {'scope': ['center', 'community'], 'state': 'CA'}, 'focus': 'state'}
-    by_center = final(skill='industry-payments', results=[('research_studies', {'scope': 'center', 'id': '050146', 'state': 'CA'})], focus={'kind': 'state', 'ids': ['CA']})
+    by_center = final(skill='disclosed-ties', results=[('ties_by_manufacturer', {'scope': 'center', 'id': '050146', 'state': 'CA'})], focus={'kind': 'state', 'ids': ['CA']})
     assert score(either, by_center) == {**score(either, by_center), 'entity': True, 'params': True, 'map': True}
 
 

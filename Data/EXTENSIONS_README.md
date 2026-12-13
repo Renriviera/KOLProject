@@ -1,15 +1,19 @@
 # Extensions of the four dataset categories — 2026-11-20 snapshot
 
-44 tables under `Data/processed/2026-11-20/` extend each of the project's four dataset categories.
-They were built on 2026-11-20 by four modules of `src/kolproject/extensions/`, one per category. Earlier snapshots
-are unchanged, and no table repeats an entry that an earlier snapshot already holds.
+35 tables under `Data/processed/2026-11-20/` extend each of the project's four dataset categories.
+They were built on 2026-11-20 by four modules of `src/kolproject/extensions/`, one per category. The build left
+earlier snapshots unchanged, and no table repeats an entry that an earlier snapshot already holds.
 
 | Category | Tables | Rows | Sources logged |
 |---|---|---|---|
 | 1. Publication history and co-authorship | 12 | 223,076 | 5 |
 | 2. Payer payments and claims | 7 | 193,083 | 28 |
-| 3. Industry payments and disclosed ties | 15 | 85,160 | 2 |
+| 3. Disclosed ties on papers | 6 | 13,334 | 1 |
 | 4. Referral and patient-flow data | 10 | 378,843 | 9 |
+
+Removed on 2026-12-13: the nine tables of category 3 that held or summarised CMS Open Payments records were deleted
+from this snapshot, with the code that built them. The snapshot had 44 tables before. The remaining tables of
+category 3 come from PubMed only and were not changed.
 
 People are keyed by NPI (National Provider Identifier) and hospitals by CCN (CMS Certification Number; CMS is the
 Centers for Medicare & Medicaid Services). Per-NPI tables do not repeat a clinician's name, place or division:
@@ -42,8 +46,8 @@ duplicate or an overlap with an earlier snapshot fails validation.
 ## What stays out of Git
 
 This repository is public. Text that belongs to publishers or that cannot be screened row by row stays in
-`Data/interim/2026-11-20/restricted_terms/` (4 columns across 4 tables):
-conflict-of-interest statement text, free-text ownership terms, and a study name that failed the person-name screen.
+`Data/interim/2026-11-20/restricted_terms/` (2 columns across 2 tables): the conflict-of-interest statement text of
+the held papers and of the 2026 papers.
 Author links that rest on a name alone are kept in a local review file and are not tracked. Pair-level shared-patient
 edges stay local, as before. CareSet-derived tables are shared under CC BY-NC-SA 4.0 with the CareSet non-commercial
 addendum.
@@ -151,7 +155,7 @@ The share of pairs that cross groups rises from 4.6% in 2017 to 29.6% in 2025 an
 
 - **Rule replayed on core slots.** Against the 5,001 core slots of the 2026-10-09 links, which used NPPES middle names, all 2,525 tier A links and all 1,823 tier B links agree.
 - **Hand-check of multi-site links.** All 15 links in a random sample of multi-site institution links agree with the affiliation text.
-- **Independent signal.** The share of linked NPIs with an independent CAR-T research or treater signal is 57% for tier A and 52% for tier B, against 6.6% for the non-core universe.
+- **Independent signal.** The share of linked NPIs with an independent CAR-T research or treater signal is 52% for tier A and 49% for tier B, against 6.2% for the non-core universe. The signals are a ClinicalTrials.gov investigator role, a BMT InfoNet roster listing or a FACT program directorship.
 
 ### Limits
 
@@ -182,40 +186,27 @@ Sources:
 
 `check()` reads only the processed directory. It checks duplicate keys, overlap with earlier snapshots (the 2024 marker, drug-row and Part D tables, the 2019-2024 payment table and the volume panel), universe and center joins, complete grids, suppression and display thresholds, status consistency, code validity, estimated payments and split sums, a frozen headline, and a cell fingerprint of every table.
 
-## 3. Industry payments and disclosed ties
+## 3. Disclosed ties on papers
 
-Built by `uv run python -m kolproject.extensions.industry` from three sources:
-- The Ownership and Research detail files of the seven CMS Open Payments program-year archives (2019-2025, publication of 2026-06-30), already on disk from the 2026-11-11 snapshot.
-- The published row-level table `2026-11-19/universe_cart_general_payments_2019_2025.csv`, for the yearly view; no record is published again.
-- PubMed records of the 3,363 held papers and the 699 papers of `new_publications.csv`. These come from NCBI E-utilities efetch on 2026-11-20 (22 requests) and are frozen under `Data/raw/2026-11-20/industry/`.
+Built by `uv run python -m kolproject.extensions.industry` from one source: PubMed records of the 3,363 held papers and the 699 papers of `new_publications.csv`. These come from NCBI E-utilities efetch on 2026-11-20 (22 requests) and are frozen under `Data/raw/2026-11-20/industry/`.
 
-Statement text, ownership terms and the one study name that fails the screen stay in `Data/interim/2026-11-20/restricted_terms/`.
+The module reads the conflict-of-interest statement and the author affiliations of each record. Statement text stays in `Data/interim/2026-11-20/restricted_terms/`; only flags derived from it are tracked.
 
-CAR-T manufacturer groups: Kite/Gilead; Bristol Myers Squibb/Celgene/Juno; Novartis; Janssen/Johnson & Johnson; Legend Biotech; Autolus; bluebird bio/2seventy bio. The CMS names matched are listed in the module metadata.
+CAR-T manufacturer groups: Kite/Gilead; Bristol Myers Squibb/Celgene/Juno; Novartis; Janssen/Johnson & Johnson; Legend Biotech; Autolus; bluebird bio/2seventy bio. The patterns that match each group are in the module metadata (`cart_manufacturer_patterns`).
 
 | Table | Key | Rows | What it adds |
 |---|---|---|---|
-| `universe_ownership_interests_2019_2025` | `record_id` | 606 | Ownership and investment interests of universe physicians, with a CAR-T manufacturer flag. |
-| `hcp_universe_ownership_features` | `npi` | 17,510 | Per-NPI ownership counts (zero-filled) and sums (blank without a record). |
-| `universe_cart_research_payments_2019_2025` | (`npi`, `record_id`) | 8,023 | CAR-T research records of non-core universe NPIs: role, investigator slots, screened study name, ClinicalTrials.gov id, payer, record total. |
-| `hcp_universe_cart_general_payments_by_year` | (`npi`, `program_year`) | 39,781 | Yearly CAR-T general payments under the any_slot, cart_only, lymphoma_only and pure_play_payer rules, for the 5,683 NPIs in the 2026-11-19 row-level table; NPIs without a record are absent. |
-| `hcp_universe_cart_research_by_year` | (`npi`, `program_year`) | 4,732 | Yearly CAR-T research series for the 676 universe NPIs (247 core) named on a CAR-T research record: product-field and text-only records, as investigator, as sole principal investigator, record-total dollars, lymphoma-product records, studies, ClinicalTrials.gov ids, manufacturer groups. Core rows aggregate `2026-11-11/research_payments_2019_2025.csv`, the others this snapshot's universe research table, under the same definitions. NPIs without a record are absent. |
-| `cart_research_by_division_year` | (`division_group`, `program_year`) | 28 | NPIs with a product-field CAR-T research record, records, and as-investigator records, by division group and year. |
-| `cart_general_payments_by_division_year` | (`division_group`, `program_year`) | 28 | cart_only services and hospitality dollars and NPIs paid, by division group and year. |
 | `publication_industry_disclosures` | `pmid` | 3,363 | Held papers: statement present, CAR-T manufacturer groups named, industry co-authorship. |
 | `new_publication_industry_disclosures` | `pmid` | 699 | The same for papers first published in 2026; no PMID is in both tables. 471 have a statement, 228 are returned without one. |
 | `core_author_publication_industry_ties` | (`npi`, `pmid`) | 4,991 | Core HCPs on held papers: named in the statement, named with a CAR-T manufacturer (1, 0, or blank when not determinable), own industry affiliation. |
 | `universe_author_publication_industry_ties` | (`npi`, `pmid`) | 1,993 | The same for non-core NPIs on held papers (`universe_authorships`) and all universe NPIs on 2026 papers (`new_authorships`); no pair is in both author tables. |
 | `core_hcp_disclosed_ties_by_year` | (`npi`, `publication_year`) | 1,996 | Core ties on held papers by publication year and manufacturer group. |
-| `core_hcp_industry_ties_summary` | `npi` | 500 | Per core HCP: ownership, CAR-T product research roles (from 2026-11-11), disclosed ties on held papers. |
 | `core_hcp_new_paper_ties` | `npi` | 292 | Per core HCP with a 2026 paper: new-paper statement and tie counts. |
-| `universe_hcp_industry_ties_summary` | `npi` | 618 | Per non-core NPI with a paper link, in the core summary layout: ownership, CAR-T product research rows, disclosed ties. |
 
 Findings:
-- No physician reports an ownership interest in a CAR-T manufacturer in 2019-2025.
+- 1,922 of the 3,354 held papers that PubMed returned carry a statement, and 783 name a CAR-T manufacturer group in it.
 - 261 of the 500 core HCPs are named with a CAR-T manufacturer on a held paper, and 131 on a 2026 paper.
 - 105 of the 618 non-core NPIs with a paper link are named with one.
-- Product-field CAR-T research records naming a universe NPI rose every year, from 628 (143 NPIs) in 2019 to 2,384 (281 NPIs) in 2025; about 98% name the NPI as investigator.
 
 Statement parsing: a passage starts at a mention of the author and ends at the next mention of another author or at a general sentence. A mention can be a full name, initials, first initial and surname, the surname alone, or an honorific with the surname.
 - Precision (hand-checked): 30/30 on all positives, and 20/20 on the new rows.
@@ -223,22 +214,19 @@ Statement parsing: a passage starts at a mention of the author and ends at the n
 
 `check()` asserts:
 - unique keys
-- no overlap with earlier snapshots or between the paired paper and author tables
+- no overlap between the paired paper tables or between the paired author tables
 - joins to the universe, core, publication and authorship tables, including the publications module's three 2026-11-20 tables
-- every derived table equals its recomputation
-- the yearly general-payment table agrees with the 2026-11-19 and 2026-11-11 payment tables
-- the yearly research table sums to the 2026-11-19 per-NPI research features for every NPI, and to the 2026-11-11 core research features
-- the tables of earlier passes are rebuilt byte-identical (asserted before publishing)
-- research reconciles with the 2026-11-19 per-NPI summaries
+- consistency of every author row with its paper row
+- the yearly table and the 2026 per-HCP table equal their recomputation, and the yearly rows sum to each HCP's author links
+- the six tables are rebuilt byte-identical (asserted before publishing)
 - every headline value and a SHA-256 fingerprint of every table
 
 Limitations:
 - A missing statement is not evidence of no ties, especially for 2026 papers indexed recently.
 - Authors who share initials cannot be told apart.
 - A company match is a tie to the company, not to a CAR-T product.
-- `amount_usd` and the research dollar columns are record totals, repeated across the NPIs of a record; they are not personal income.
-- `studies_named` leaves out one non-core study name withheld by the screen.
-- Ownership values are per program year.
+- `core_hcp_disclosed_ties_by_year` uses the publication year; a statement can describe ties of an earlier period.
+- PubMed returned no record for 9 held papers (2021 meeting abstracts); their rows are `not_returned` with blank flags.
 - The new author links depend on the publications module's name matching.
 
 ## 4. Referral and patient-flow data

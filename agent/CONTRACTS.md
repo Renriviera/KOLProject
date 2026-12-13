@@ -46,7 +46,7 @@ Shared rules for everyone writing a part of `src/kolproject/agent/`. Read `agent
 - Columns: declare `(name, label, unit)` in display order; labels are plain words a non-specialist reads on a
   chart axis; units from `queries.UNITS`. Shares are 0 to 1. Dollar columns end in `_usd`. Use `year` for years.
 - Give each query a `default_panel` that draws it sensibly without the model's help, the caveat codes that apply
-  (REFERRAL, MEDICARE, MEDICAID, NOT_PRODUCT_SPECIFIC, PAYMENTS, TIES, LABELS, CORE_ONLY), the tables read and
+  (REFERRAL, MEDICARE, MEDICAID, NOT_PRODUCT_SPECIFIC, TIES, LABELS, CORE_ONLY), the tables read and
   the years covered.
 - An id that does not exist should produce an empty result or a `QueryError` with a sentence the model can act
   on, never an exception trace.

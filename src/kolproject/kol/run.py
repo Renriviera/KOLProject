@@ -14,12 +14,12 @@ from ..common import ROOT, dump, now
 from .data import load_cohort
 from .experiments import ALL_EXPERIMENTS, EXPERIMENTS, Context
 from .graph import WEIGHTING_NOTES
+from .scores import renormalize
 
 QUICK = {('community', 'seeds'): 6, ('community', 'small_seeds'): 3, ('bootstrap', 'replicates'): 8,
          ('bootstrap', 'leiden_seeds'): 1,
          ('perturbation', 'draws'): 200, ('face_validity', 'auc_bootstrap'): 50,
-         ('temporal', 'difference_bootstrap'): 50, ('node_removal', 'top_k'): [1, 10],
-         ('movers', 'breadth_bootstrap'): 50}
+         ('temporal', 'difference_bootstrap'): 50, ('node_removal', 'top_k'): [1, 10]}
 
 
 def resolve(cfg: dict) -> dict:
@@ -29,6 +29,9 @@ def resolve(cfg: dict) -> dict:
             cfg[section][key] = value
         # Smoke-test outputs go to an ignored folder so they never mix with real runs.
         cfg['output_dir'] = 'evaluations/runs/kol_quick'
+    # Composite weights are relative. Scaling them here means the scores, the report, the
+    # run metadata and the site all carry the weights that were actually used.
+    cfg['composites'] = {name: renormalize(weights) for name, weights in cfg.get('composites', {}).items()}
     selected = cfg.get('experiments', 'all')
     cfg['experiments'] = list(ALL_EXPERIMENTS) if selected in ('all', None) else list(selected)
     unknown = set(cfg['experiments']) - set(ALL_EXPERIMENTS)
@@ -95,8 +98,7 @@ def hcp_table(ctx: Context, tables: dict) -> pd.DataFrame:
         out['community_nameable'] = out.community.map(profiles.nameable)
     if 'movers' in tables:
         movers = tables['movers']
-        for column in ['mover_class', 'mover_score', 'home_communities', 'community_split',
-                       'manufacturers_2024']:
+        for column in ['mover_class', 'mover_score', 'home_communities', 'community_split']:
             out[column] = movers[column]
     for axis in ctx.primary.axes.columns:
         out[f'axis_{axis}'] = ctx.primary.axes[axis]
@@ -124,7 +126,7 @@ def hcp_table(ctx: Context, tables: dict) -> pd.DataFrame:
 def report(ctx: Context, cfg: dict, results: dict, tables: dict, scores: pd.DataFrame, rid: str) -> str:
     top_k = int(cfg['top_k'])
     lines = [f'# KOL community and composite-score experiments (run {rid})', '',
-             'Scores describe academic visibility and observed 2024 industry engagement in a '
+             'Scores describe academic visibility in a '
              'publication-selected cohort of 500 CAR-T lymphoma HCPs. They are not measures of '
              'prescribing influence, clinical quality, or referral volume.', '',
              f'- Inputs: {len(ctx.cohort.nodes)} HCPs, {ctx.primary.graph.ecount()} coauthorship edges, '
@@ -157,10 +159,10 @@ def report(ctx: Context, cfg: dict, results: dict, tables: dict, scores: pd.Data
                   'weighting': [('weighting_comparison', None)],
                   'bootstrap': [('bootstrap_communities', None), ('bootstrap_summary', None)],
                   'node_removal': [('node_removal_global', None), ('node_removal_leader', None)],
-                  'movers': [('movers_top', None), ('mover_breadth_test', None), ('mover_breadth_strata', None)],
+                  'movers': [('movers_top', None)],
                   'leave_one_axis_out': [('axis_importance', None)],
                   'collinearity': [('volume_loading', None), ('feature_vif', None)],
-                  'face_validity': [('face_validity', ['label', 'score', 'circular', 'auc', 'auc_ci_low',
+                  'face_validity': [('face_validity', ['label', 'score', 'auc', 'auc_ci_low',
                                                        'auc_ci_high', 'precision_at_25', 'lift_at_50'])],
                   'temporal': [('temporal_compact', None)],
                   'interpretability': [('community_profiles', ['community', 'label', 'tier', 'archetype', 'size',
@@ -172,7 +174,7 @@ def report(ctx: Context, cfg: dict, results: dict, tables: dict, scores: pd.Data
     if 'movers' in tables:
         top = tables['movers'][tables['movers'].mover_class != 'anchored'].head(25)
         tables = dict(tables, movers_top=top[['display_name', 'institution', 'mover_class', 'mover_score',
-                                              'community_split', 'publications', 'manufacturers_2024']])
+                                              'community_split', 'publications']])
     for name in cfg['experiments']:
         result = results[name]
         lines += [f'## {titles[name]}', '', f'_{EXPERIMENTS[name].__doc__.strip().splitlines()[0]}_', '']

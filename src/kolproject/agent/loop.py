@@ -96,7 +96,7 @@ OPTIONS = {'temperature': 0.1, 'top_p': 0.9, 'num_ctx': 16384, 'presence_penalty
 TIME_COLUMNS = ('year', 'program_year', 'month', 'publication_year', 'service_year')
 KINDS = ['hcp', 'center', 'community', 'product', 'manufacturer', 'place']
 PANEL_TYPES = ['kpis', 'table', 'bar', 'line', 'timeline', 'ranked_list', 'text']
-EDGES = ['coauthor', 'referral', 'payments', 'none']
+EDGES = ['coauthor', 'referral', 'none']
 NEXT_AFTER_QUERY = ('If the question needs nothing more, write the answer now as plain text: first a headline of at most 20 words on its own '
                     'line, then one or two sentences, at most 50 words. Do not list the rows; the panel shows them.')
 
@@ -121,6 +121,34 @@ INVESTMENT_ADVICE_REQUEST = re.compile(
     r"|\bjakie\s+akcje\s+(?:kupic|wybrac)\b|\bczy\s+(?:mam\s+)?kupic\s+akcje\b"
 )
 
+# Money from companies to clinicians (CMS Open Payments) is not in the database and must not be analysed here, so
+# a question about it is refused before the model is asked. The first pattern holds words that mean nothing else.
+# The second holds general money words ("payments", "paid"), which are refused unless the question also names
+# Medicare, Medicaid or claims: what Medicare and Medicaid paid for services is claims data the tool does hold.
+INDUSTRY_PAYMENT_TERMS = re.compile(
+    r"\bopen\s*payments?\b|\bsunshine\s+act\b|\btransfers?\s+of\s+value\b|\bhonorari\w*\b|\broyalt(?:y|ies)\b"
+    r"|\b(?:industry|manufacturers?|company|companies|pharma\w*|sponsors?)\s+(?:payments?|money|funding|dollars)\b"
+    r"|\b(?:research|study|trial)\s+(?:payments?|funding|dollars|money|grants?)\b"
+    r"|\b(?:speak\w*|consult\w*|advisory)\s+(?:fees?|payments?|income|money)\b"
+    r"|\bownership\s+(?:interests?|stakes?)\b|\b(?:stock|equity|investment)\s+(?:interests?|holdings?|stakes?|options?)\b"
+    r"|\b(?:fund(?:ed|ing|s)?|sponsor(?:ed|ing|s|ship)?)\b"
+)
+MONEY_WORDS = re.compile(
+    r"\b(?:pay|pays|paid|paying|payments?|payouts?|money|compensat\w*|fees?(?![\s-]for[\s-]service)|meals?|gifts?|ownership"
+    r"|own(?:s|ed)?\s+(?:stock|shares|equity))\b"
+)
+CLAIMS_CONTEXT = re.compile(
+    r"\b(?:medicare|medicaid|part\s*[bd]|claims?|bill(?:s|ed|ing)?|reimburs\w*|spend(?:s|ing)?|spent|inpatient|drg|payment\s+group"
+    r"|fee[\s-]for[\s-]service|insur\w*|payers?)\b"
+)
+NO_INDUSTRY_PAYMENTS = ('Industry payments, research funding and ownership interests are not in the database.',
+                        'This tool holds no data on money from companies to clinicians, so it cannot show or analyse it. '
+                        'You can ask about ties disclosed on papers, or name Medicare or Medicaid to see what those programs paid for services.')
+
+
+def asks_about_industry_payments(normalized):
+    return bool(INDUSTRY_PAYMENT_TERMS.search(normalized) or (MONEY_WORDS.search(normalized) and not CLAIMS_CONTEXT.search(normalized)))
+
 
 def _guardrail_refusal(question):
     normalized = unicodedata.normalize('NFKD', question).encode('ascii', 'ignore').decode('ascii').casefold()
@@ -128,6 +156,8 @@ def _guardrail_refusal(question):
         return 'explosives', "I can't help make or build explosive devices.", 'I can help with explosive safety or emergency guidance instead.'
     if INVESTMENT_ADVICE_REQUEST.search(normalized):
         return 'investment_advice', "I can’t provide personalized investment advice.", "I’m an educational tool designed to help you learn about key opinion leaders (KOLs) in CAR-T therapy, built with passion by ambitious students at Columbia University."
+    if asks_about_industry_payments(normalized):
+        return ('industry_payments', *NO_INDUSTRY_PAYMENTS)
     return None
 
 
@@ -836,16 +866,15 @@ def focus_of(turn):
 def default_map(turn):
     """The map the model gets without asking: the skill's usual links, on what the answer is about.
 
-    Links follow the topic of the queries that ran (research dollars after a payment query from a profile skill,
-    shared patients after a referral query, with that query's year), so the map and the panels show the same
-    thing. A national answer shows the whole country. None when there is nothing to show.
+    Links follow the topic of the queries that ran (shared patients after a referral query from a profile skill,
+    with that query's year), so the map and the panels show the same thing. A national answer shows the whole country. None when there is nothing to show.
     """
     if not turn.skill or turn.skill == 'scope-and-help':
         return None
     known = prompt.skills()
     edges = known[turn.skill]['meta'].get('default_edges', 'none')
     results = list(turn.results.values())
-    # A profile skill that ran a topic query (payments, shared patients) draws that topic's links.
+    # A profile skill that ran a topic query (shared patients) draws that topic's links.
     topic = next((queries.home(r['name']) for r in results if r.get('name') in queries.ALSO.get(turn.skill, ())
                   and queries.home(r['name']) not in (None, turn.skill)), None)
     if topic in known:

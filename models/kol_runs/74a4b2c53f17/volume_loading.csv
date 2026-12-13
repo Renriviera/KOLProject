@@ -1,0 +1,4 @@
+composite,prestige_axis_primary,prestige_axis_volume_loaded,spearman_loaded_vs_primary,top50_overlap_loaded_vs_primary,spearman_primary_vs_publication_count,spearman_loaded_vs_publication_count
+academic_authority,pagerank,pagerank+strength+degree+publications,0.979800483808419,0.98,0.7530092762941598,0.7607610806572668
+network_connector,pagerank,pagerank+strength+degree+publications,0.9940791493325232,1.0,0.7165996063588754,0.7138514208578888
+rising_voice,pagerank,pagerank+strength+degree+publications,0.9970413872424851,0.96,0.36805856236435613,0.3645113158637685

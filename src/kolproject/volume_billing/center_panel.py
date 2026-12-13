@@ -26,7 +26,7 @@ import urllib.request
 from collections import Counter, defaultdict
 
 from .base import (INTERIM, OUT, RAW, RESTRICTED, RESTRICTED_SUFFIX, ROOT, SNAPSHOT, UNIVERSE_SNAPSHOT, centers, column,
-                   dump, load, money, now, publish, read_csv, stage, write_csv, write_module_metadata)
+                   dump, load, now, publish, read_csv, stage, write_csv, write_module_metadata)
 
 MODULE = 'center_panel'
 TABLE = 'cart_site_volume_panel'
@@ -44,7 +44,6 @@ HCAI_EXTRACT = 'state-discharge-apcd/ca_hcai_top25_msdrg_by_hospital_drg018.txt'
 PRICE_ROWS = 'price-transparency/allowed_amount_counts_all_hospitals.csv'
 PRICE_ROWS_MGB = {'220071': 'price-transparency/verify/mgh_cart_rows_verify.txt',
                   '220110': 'price-transparency/verify/bwh_cart_rows_verify.txt'}
-RESEARCH = 'local-industry-payments-by-division/teaching_hospital_research_payments_x_centers.csv'
 ENROLLMENT = ROOT / 'Data' / 'raw' / '2026-10-24' / 'bulk' / 'Hospital_Enrollments_2026.09.29.csv'
 
 # Medicare Inpatient Hospitals by Provider and Service, data year 2024, pinned dataset version (the same
@@ -358,14 +357,6 @@ def price_fields(site, tally):
     return out
 
 
-def research_fields(site, research):
-    row = research.get(site['ccn']) if site['ccn'] else None
-    return {'open_payments_cart_product_research_usd_2019_2025': money(row['cart_product_research_usd']) if row else '',
-            'open_payments_cart_product_or_text_research_usd_2019_2025': money(row['cart_product_or_text_research_usd']) if row else '',
-            'open_payments_research_status': ('no_ccn' if not site['ccn'] else 'published_records' if row
-                                              else 'no_published_records')}
-
-
 def has_public_all_payer_count(row):
     """1 when a state discharge file or a parsed hospital price file shows something for the site."""
     return int(any(row[name] != '' for name in STATE_COUNT_COLUMNS) or row['pt_remit_status'] == 'file_parsed')
@@ -384,7 +375,7 @@ def split_rows(rows):
     return [r for r in rows if public_basis(r)], [r for r in rows if not public_basis(r)]
 
 
-def build_rows(center_rows, enrollment, records, drg, in_file, ny, ca, price, research, notes):
+def build_rows(center_rows, enrollment, records, drg, in_file, ny, ca, price, notes):
     """Assemble every column of every site from parsed inputs; all arguments are plain dicts and lists."""
     by_source = defaultdict(list)
     for record in records:
@@ -413,7 +404,6 @@ def build_rows(center_rows, enrollment, records, drg, in_file, ny, ca, price, re
         row.update(new_york_fields(site, ny))
         row.update(california_fields(site, ca))
         row.update(price_fields(site, price))
-        row.update(research_fields(site, research))
         row['has_public_all_payer_count'] = has_public_all_payer_count(row)
         row.update(list_fields(site['ccn'], by_source[source]))
         row['has_any_all_payer_value'] = int(bool(row['has_public_all_payer_count'])
@@ -441,7 +431,6 @@ NY_SPLIT_BLANK = 'Site has no 2024 New York record (see ny_sparcs_status). 0 mea
 CA_BLANK = 'Site outside California, or MS-DRG 018 is in none of the hospital\'s top-25 tables that year (not evidence of zero); see ca_hcai_status. 0 never appears.'
 PRICE_EXACT_BLANK = 'Price file not parsed (see pt_remit_status), or the parsed file has no row of this payer class with an exact count. A blank is not zero volume.'
 PRICE_MASKED_BLANK = 'Price file not parsed (see pt_remit_status). 0 means a parsed file with no masked row of this payer class.'
-PAYMENTS_BLANK = 'The CCN is the teaching hospital on no Open Payments research record in 2019 to 2025, or the site has no CCN; see open_payments_research_status. 0.00 means it has research records and none match.'
 
 COLUMNS = [
     column('site_key', 'Identifier of the site, filled on every row: the CMS Certification Number (CCN) for the 218 hospital rows, otherwise a lowercase slug of site type, name, city and state or country written by this project (for example practice-tennessee-oncology-nashville-tn).', 'Never blank.', 'project'),
@@ -491,9 +480,6 @@ COLUMNS = [
     column('pt_remit_commercial_masked_rows', 'Number of commercial payer-plan rows whose remittance count the file masks as 1 through 10 (for APR-DRG 011 one row per plan and severity level). A count of file rows, not of cases.', PRICE_MASKED_BLANK, 'hospital_price_file'),
     column('pt_remit_medicaid_masked_rows', 'Number of Medicaid payer-plan rows (state fee-for-service and managed care together, classed by keyword) whose remittance count the file masks as 1 through 10. A count of file rows, not of cases; no parsed file shows an exact Medicaid count.', PRICE_MASKED_BLANK, 'hospital_price_file'),
     column('pt_remit_status', 'Whether the hospital\'s price transparency file was parsed for the remittance columns: file_parsed (7 hospitals), file_not_parsed (hospital whose file was not read for this table, which says nothing about its volume), no_ccn.', 'Never blank.', 'hospital_price_file'),
-    column('open_payments_cart_product_research_usd_2019_2025', 'United States dollars on CMS Open Payments research records, program years 2019 to 2025 (publication of 2026-06-30), whose teaching hospital is this CCN and whose product fields name one of seven approved CAR-T products (Yescarta, Tecartus, Kymriah, Breyanzi, Abecma, Carvykti, Aucatzyl). As reported by manufacturers; institutional payments, not lymphoma-specific.', PAYMENTS_BLANK, 'open_payments'),
-    column('open_payments_cart_product_or_text_research_usd_2019_2025', 'United States dollars on the same Open Payments research records that name a CAR-T product in a product field or whose study name or research context matches a CAR-T product name or phrase; a text rule of this project, never below the product-only amount.', PAYMENTS_BLANK, 'open_payments'),
-    column('open_payments_research_status', 'Why the two Open Payments cells are filled or blank: published_records (the CCN is the teaching hospital on at least one research record in 2019 to 2025), no_published_records, no_ccn. Research paid to a university or institute instead of the hospital is not counted.', 'Never blank.', 'open_payments'),
     column('has_public_all_payer_count', '1 when the New York file or the California file shows a count for the site, or its price transparency file was parsed (masked rows alone also count), else 0. Computed from the state and price-file columns of this table only; the BMT InfoNet directory plays no part.', 'Never blank.', 'project'),
     # Local companion only: manufacturer locators, values computed with them, exact directory counts, copied text.
     column('on_kite_atc_list', '1 when a Kite authorized treatment center record (locator file retrieved 2026-11-19; collection-only records excluded) was matched to the site, else 0.', 'Never blank.', 'kite'),
@@ -609,8 +595,6 @@ def reconcile(rows, search_rows):
         differences['site_name'] += hospital and row['ccn'] not in NAME_OVERRIDES and row['site_name'] != clean_name(old['name'])  # other names are project-written
         for name in PRICE_CLASSES:  # the search table wrote zero masked rows as blank
             differences[f'pt_remit_{name}_masked_rows'] += str(row[f'pt_remit_{name}_masked_rows'] or '') != old[f'pt_drg018_{name}_rows_banded_1to10']
-        for name in ('open_payments_cart_product_research_usd_2019_2025', 'open_payments_cart_product_or_text_research_usd_2019_2025'):
-            differences[name] += row[name] != money(old[name])
         differences['hospital_site_type'] += hospital != (old['site_type'] == 'hospital')
     return {name: n for name, n in differences.items() if n}
 
@@ -638,7 +622,6 @@ def headline(rows):
            'ny_sparcs_status': dict(Counter(r['ny_sparcs_status'] for r in rows)),
            'ca_hcai_status': dict(Counter(r['ca_hcai_status'] for r in rows)),
            'price_files_parsed': sum(r['pt_remit_status'] == 'file_parsed' for r in rows),
-           'open_payments_research_status': dict(Counter(r['open_payments_research_status'] for r in rows)),
            'has_public_all_payer_count_sites': sum(integer(r['has_public_all_payer_count']) for r in rows),
            'has_public_all_payer_count_center_set': sum(integer(r['has_public_all_payer_count']) for r in in_set),
            'rows_with_related_site': sum(r['related_site_key'] != '' for r in rows),
@@ -655,9 +638,6 @@ def headline(rows):
     for name in ([f'medicare_ffs_drg018_{y}' for y in MEDICARE_YEARS] + STATE_COUNT_COLUMNS
                  + [f'ny_sparcs_aprdrg011_2024_{g}' for g in NY_GROUPS] + PRICE_COLUMNS):
         out[name] = {'sites': len(filled(name)), 'sum': sum(integer(r[name]) for r in rows)}
-    for name in ('open_payments_cart_product_research_usd_2019_2025', 'open_payments_cart_product_or_text_research_usd_2019_2025'):
-        cents = [round(float(r[name]) * 100) for r in filled(name)]
-        out[name] = {'sites': len(cents), 'sites_above_zero': sum(c > 0 for c in cents), 'sum_usd': f'{sum(cents) / 100:.2f}'}
     return out
 
 
@@ -691,7 +671,6 @@ SOURCES = [
     {'name': 'Hospital Inpatient Discharges (SPARCS De-Identified), APR-DRG 011 records', 'publisher': 'New York State Department of Health', 'url': 'https://health.data.ny.gov/resource/sf4k-39ay.json (2024) and https://health.data.ny.gov/resource/46xm-urtu.json (2023)', 'release_or_version': 'discharge years 2023 and 2024', 'retrieved': '2026-11-19', 'how_obtained': 'open data API, record-level rows saved by the search', 'terms_class': 'a: Open NY terms of use dated 2013-03-08, revocable licence'},
     {'name': 'Top 25 MS-DRGs Individual Hospital pivot profile, MS-DRG 018 lines', 'publisher': 'California Department of Health Care Access and Information', 'url': 'https://data.chhs.ca.gov/dataset/top-25-ms-drgs-individual-hospital-pivot-profile', 'release_or_version': '2024 and 2025 workbooks', 'retrieved': '2026-11-19', 'how_obtained': 'text extract of the workbook lines saved by the search; only the derived extract exists locally', 'terms_class': 'a: Creative Commons Attribution per the state catalog; portal terms page not read'},
     {'name': 'Hospital price transparency machine-readable files (7 hospitals)', 'publisher': 'each hospital, under 45 CFR 180.50', 'url': 'https://github.com/CMSgov/hospital-price-transparency (file template); files posted on each hospital site', 'release_or_version': 'CMS template 3.0.0, files dated 2026-03-23 to 2026-04-01 where recorded', 'retrieved': '2026-11-19', 'how_obtained': 'rows extracted by the first search pass; only the extracts exist locally', 'terms_class': 'b: mandated public files, no licence; derived counts only'},
-    {'name': 'Open Payments research payments to teaching hospitals', 'publisher': 'Centers for Medicare & Medicaid Services', 'url': 'https://openpaymentsdata.cms.gov', 'release_or_version': 'program years 2019 to 2025, publication 2026-06-30', 'retrieved': '2026-11-12', 'how_obtained': 'per-hospital table derived by the search from the bulk archives; only the derived table is read here', 'terms_class': 'a: federal public domain, attribution appreciated'},
     {'name': 'CAR T-cell Center Directory', 'publisher': 'BMT InfoNet', 'url': 'https://bmtinfonet.org/car-t-cell-therapy-center-directory-search', 'release_or_version': '277 records, no update date shown', 'retrieved': '2026-11-19', 'how_obtained': 'directory pages read by the search; matched records saved from the session', 'terms_class': 'b: all rights reserved, silent on reuse; flags, program counts, record numbers and a 2024 size band are tracked, exact counts and copied text stay local'},
     {'name': 'FACT accredited institutions listing', 'publisher': 'Foundation for the Accreditation of Cellular Therapy', 'url': 'https://accredited.factglobal.org/', 'release_or_version': 'as attached to cart_centers 2026-10-24', 'retrieved': '2026-10-24', 'how_obtained': 'through cart_centers; no new pull', 'terms_class': 'b: all rights reserved, silent on reuse; accreditation flags only'},
     {'name': 'Kite authorized treatment center locator file', 'publisher': 'Kite Pharma', 'url': 'https://www.kitepharma.com/-/media/atc-qac/getgaimatcdetails.json', 'release_or_version': 'not published', 'retrieved': '2026-11-19', 'how_obtained': 'file read by the search; matched records saved from the session', 'terms_class': 'c: terms limit reuse to own non-commercial use; nothing derived from it is tracked'},
@@ -702,7 +681,7 @@ ROW_DEFINITION = ('One CAR-T treating site that a public source supports: a Medi
                   'hospitals that appear only in the state discharge file) or a site without a CCN that is on the BMT InfoNet '
                   'directory (10 physician practices, 1 federal hospital, 11 Canadian centers).')
 LIMITATIONS = [
-    'No column is lymphoma-specific: MS-DRG 018 and APR-DRG 011 include myeloma and leukemia CAR-T and other cell therapies, BMT InfoNet counts cover all indications, and Open Payments amounts include myeloma products.',
+    'No column is lymphoma-specific: MS-DRG 018 and APR-DRG 011 include myeloma and leukemia CAR-T and other cell therapies, and BMT InfoNet counts cover all indications.',
     'Columns come from different sources, years and definitions and overlap; do not add them across sources.',
     'Medicare columns are fee-for-service inpatient stays only: no Medicare Advantage, no outpatient infusions, nothing below 11, and nothing for hospitals absent from the file. Only the 2024 blanks are split by reason.',
     'State columns are inpatient stays by licensed facility mapped to a CCN by hand. California lists a hospital only when MS-DRG 018 is in one of its top-25 tables. The New York Medicare payer group includes Medicare Advantage. New York cells below 11 are published as the public record-level file gives them.',
@@ -717,7 +696,7 @@ LIMITATIONS = [
 
 def build():
     """Stage inputs, rebuild the panel, compare it with the search table, publish and write metadata."""
-    staged = {name: stage(name) for name in [SEARCH_PANEL, MATCHED, HCAI_EXTRACT, PRICE_ROWS, RESEARCH, *PRESERVED,
+    staged = {name: stage(name) for name in [SEARCH_PANEL, MATCHED, HCAI_EXTRACT, PRICE_ROWS, *PRESERVED,
                                              *PRICE_ROWS_MGB.values(),
                                              *[DRG_RESPONSE.format(year=y) for y in MEDICARE_YEARS],
                                              *[SPARCS_ROWS.format(year=y) for y in ('2023', '2024')]]}
@@ -733,11 +712,10 @@ def build():
     ca, ca_statewide = hcai_counts(staged[HCAI_EXTRACT].read_text(encoding='utf-8').splitlines())
     price = price_counts(read_csv(staged[PRICE_ROWS]),
                          {ccn: staged[name].read_text(encoding='utf-8').splitlines() for ccn, name in PRICE_ROWS_MGB.items()})
-    research = {row['ccn']: row for row in read_csv(staged[RESEARCH])}
     search_rows = read_csv(staged[SEARCH_PANEL])
     notes = {row['site_id'] or row['ccn']: (row['linked_site_note'], row['set_registration_flag']) for row in search_rows
              if row['linked_site_note'] or row['set_registration_flag']}
-    rows = build_rows(center_rows, enrollment, records, drg, in_file, ny, ca, price, research, notes)
+    rows = build_rows(center_rows, enrollment, records, drg, in_file, ny, ca, price, notes)
 
     differences = reconcile(rows, search_rows)
     assert not differences, f'Rebuilt table differs from the search table: {differences}'
@@ -746,7 +724,7 @@ def build():
     tracked, held = split_rows(rows)
     assert not [k for k in list(RELATED) + list(BMT_MATCH_REVIEW) if k not in {row['site_key'] for row in tracked}]
     # The tracked table must come out the same when no manufacturer record is read at all.
-    blind = build_rows(center_rows, enrollment, [r for r in records if r['list'] == 'bmt'], drg, in_file, ny, ca, price, research, {})
+    blind = build_rows(center_rows, enrollment, [r for r in records if r['list'] == 'bmt'], drg, in_file, ny, ca, price, {})
     assert [{n: r[n] for n in PUBLIC} for r in blind] == [{n: r[n] for n in PUBLIC} for r in tracked], 'Tracked values depend on a manufacturer list'
     summary = publish(TABLE, tracked, COLUMNS, ['site_key'])
     write_csv(RESTRICTED / HELD_ROWS_FILE, held, [c['column'] for c in COLUMNS])
@@ -767,7 +745,7 @@ def build():
         'reconciliation_with_search_table': {'cells_different': 0, 'note': 'Every rebuilt column was compared with all_payer_center_panel.csv on all 267 rows of the search table before renaming, before the fixes listed under defects_fixed and before rows were held back.'},
         'rows_removed': [{'reason': f'The site is in the search table only because a manufacturer center locator lists it (not in the center set, not on the BMT InfoNet directory, not in a state discharge file). The locator terms restrict reuse, so the whole row is written to Data/interim/{SNAPSHOT}/restricted_terms/{HELD_ROWS_FILE} and to no tracked file.', 'rows': len(held)}],
         'tracked_table_unchanged_without_manufacturer_records': True,
-        'inputs_read_as_derived_tables_only': [RESEARCH, HCAI_EXTRACT, PRICE_ROWS, *PRICE_ROWS_MGB.values(), MATCHED,
+        'inputs_read_as_derived_tables_only': [HCAI_EXTRACT, PRICE_ROWS, *PRICE_ROWS_MGB.values(), MATCHED,
                                                f'{SEARCH_PANEL} (two hand-note columns)'],
         'price_file_secondary_medicare_remittances_not_in_any_column': medicare_other,
         'defects_fixed': [
@@ -778,14 +756,13 @@ def build():
             f'{renamed} hospital names repaired (an apostrophe stored as an inverted question mark for 363302, a pipe for 190064).',
             'site_type values are single tokens without slashes or parentheses.',
             'medicare_file_status_2024 added from a pull of the whole 2024 file, so a blank is no longer ambiguous between suppression and absence from the file.',
-            'Status columns added for the New York, California, price-file and Open Payments blanks.',
+            'Status columns added for the New York, California and price-file blanks.',
             'Sibling pointers added (related_center_ccn, related_site_key, related_site_relation, related_site_note) for the eight misattached set CCNs, the two split programs and their counterparts.',
             'The suspected double count of one Novant Health program on two directory pages is flagged on both rows (bmtinfonet_duplicate_suspect_site_key).',
             'bmtinfonet_programs_reporting_2024 added so a partial directory sum can be told from a complete one.',
             'Price-file columns renamed as remittance counts; masked-row columns are 0, not blank, at a parsed hospital with no such row; the two columns empty on every row and the one-value note column are dropped.',
             'The New York other-payer column is counted from the records instead of by subtraction.',
             'Columns dropped as the specification asks: fact_iec_in_set (redundant), list_names (cut at 400 characters), and the 340B columns (wrong on 18 rows; published corrected in cart_center_340b_status).',
-            'Open Payments dollars are written to cents.',
         ],
         'defects_open': [
             'Eight center-set CCNs are attached to the wrong or a partial sibling site (340166, 490101, 390114, 380004, 490007, 390050, 340014, 440161). They are flagged through the related_site columns; the set and the division labels are not changed here.',
@@ -807,7 +784,7 @@ def build():
           'LOCAL COLUMNS', len(held), 'ROWS KEPT LOCAL', 'MEDICARE 2024', metadata['headline']['medicare_file_status_2024'], flush=True)
 
 
-FINGERPRINT_PREFIXES = ['related_', 'bmtinfonet_', 'medicare_', 'ny_sparcs_', 'ca_hcai_', 'pt_remit_', 'open_payments_']
+FINGERPRINT_PREFIXES = ['related_', 'bmtinfonet_', 'medicare_', 'ny_sparcs_', 'ca_hcai_', 'pt_remit_']
 
 
 def fingerprints(rows):
@@ -836,18 +813,14 @@ EXPECTED = {
     'price': {'pt_remit_medicare_ffs_exact_n': (2, 91), 'pt_remit_ma_exact_n': (1, 24), 'pt_remit_commercial_exact_n': (3, 59),
               'pt_remit_ma_masked_rows': (7, 27), 'pt_remit_commercial_masked_rows': (7, 42), 'pt_remit_medicaid_masked_rows': (7, 17)},
     'price_files_parsed': 7,
-    # filled rows, rows above zero, dollars in cents
-    'open_payments': {'open_payments_cart_product_research_usd_2019_2025': (197, 66, 9538396176),
-                      'open_payments_cart_product_or_text_research_usd_2019_2025': (197, 95, 24951907335)},
     'public_all_payer_flag': (34, 31),
     'bmtinfonet': {'sites': 229, 'programs': 277, 'band_sites': 179,
                    'bands': {'0': 15, '1-10': 53, '11-25': 33, '26-50': 26, '51-100': 36, '101-200': 13, '201+': 3}},
     'fingerprints': {'site': '4e9e18fdc021bc83', 'related': '7be7fdb0af533f92', 'bmtinfonet': '7201d30442007cbd',
                      'medicare': '9f2a063c0ce92ea9', 'ny_sparcs': '039d58584119b744', 'ca_hcai': '2dd7deba6fc35a1c',
-                     'pt_remit': '036c7912a87a1554', 'open_payments': '71f1cde904a8cf28'},
+                     'pt_remit': '036c7912a87a1554'},
 }
 PRICE_STATUSES = {'file_parsed', 'file_not_parsed', 'no_ccn'}
-PAYMENT_STATUSES = {'published_records', 'no_published_records', 'no_ccn'}
 
 
 def count_sum(rows, name):
@@ -888,7 +861,7 @@ def check(processed):
     out['blank_required_values'] = sum(r[name] == '' for r in rows for name in (
         'site_name', 'city', 'country', 'site_type', 'in_cart_center_set', 'on_bmtinfonet_directory', 'bmtinfonet_program_count',
         'bmtinfonet_fact_approved', 'bmtinfonet_programs_reporting_2024', 'medicare_file_status_2024', 'ny_sparcs_status',
-        'ca_hcai_status', 'pt_remit_status', 'open_payments_research_status', 'has_public_all_payer_count'))
+        'ca_hcai_status', 'pt_remit_status', 'has_public_all_payer_count'))
     out['text_errors'] = sum(bool(re.search(r'\||¿|@', value)) or value in ('no CCN', 'Canada') for r in rows for value in r.values())
     out['center_set_mismatch'] = len({r['ccn'] for r in in_set} ^ set(center_rows)) + sum(r['site_type'] != 'hospital' for r in in_set)
     out['center_fields_mismatch'] = sum(
@@ -932,17 +905,6 @@ def check(processed):
         or (r['pt_remit_status'] == 'no_ccn') != (r['ccn'] == '') or r['pt_remit_status'] not in PRICE_STATUSES for r in rows)
     out['price_file_totals'] = (sum(count_sum(rows, name) != expected for name, expected in EXPECTED['price'].items())
                                 + int(sum(r['pt_remit_status'] == 'file_parsed' for r in rows) != EXPECTED['price_files_parsed']))
-    product, text = 'open_payments_cart_product_research_usd_2019_2025', 'open_payments_cart_product_or_text_research_usd_2019_2025'
-    out['open_payments_errors'] = sum(
-        (r[product] == '') != (r[text] == '') or (r['open_payments_research_status'] == 'published_records') != (r[product] != '')
-        or (r['open_payments_research_status'] == 'no_ccn') != (r['ccn'] == '')
-        or r['open_payments_research_status'] not in PAYMENT_STATUSES
-        or any(r[name] != '' and not re.fullmatch(r'\d+\.\d\d', r[name]) for name in (product, text))
-        or r[product] != '' and r[text] != '' and not 0 <= float(r[product]) <= float(r[text]) for r in rows)
-    out['open_payments_totals'] = sum(
-        (sum(r[name] != '' for r in rows), sum(r[name] != '' and float(r[name]) > 0 for r in rows),
-         sum(round(float(r[name]) * 100) for r in rows if r[name] != '')) != expected
-        for name, expected in EXPECTED['open_payments'].items())
     out['bmtinfonet_errors'] = sum(
         (r['on_bmtinfonet_directory'] == '1') != (integer(r['bmtinfonet_program_count']) > 0)
         or len([i for i in r['bmtinfonet_directory_ids'].split(';') if i]) != integer(r['bmtinfonet_program_count'])
@@ -969,27 +931,12 @@ def check(processed):
     other = processed / '2026-11-19' / 'cart_center_340b_status.csv'
     other_rows = read_csv(other) if other.exists() else []
     out['340b_table_ccns_missing_from_panel'] = sum(r['ccn'] not in by_key for r in other_rows if 'ccn' in r)
-    # Same Open Payments amounts as the teaching-hospital table of this snapshot, which zero-fills where this table is blank.
-    other = processed / '2026-11-19' / 'cart_center_teaching_hospital_payments_2019_2025.csv'
-    out['open_payments_vs_teaching_hospital_table'] = sum(
-        payments_differ(by_key[t['ccn']], t) for t in (read_csv(other) if other.exists() else []) if t.get('ccn') in by_key)
     written = {**US_SITES_WITHOUT_CCN, **CANADIAN_CENTERS}
     out['site_without_ccn_not_named_by_project'] = sum(
         (r['site_name'], r['city']) != written.get(r['bmtinfonet_directory_ids']) for r in rows if r['ccn'] == '')
     found = fingerprints(rows)
     out['column_fingerprint_mismatch'] = sum(found[group] != EXPECTED['fingerprints'].get(group) for group in found)
     return {f'{MODULE}_{name}': int(n) for name, n in out.items()}
-
-
-def payments_differ(row, other):
-    """1 when a panel row and the teaching-hospital payments row of the same CCN disagree on status or dollars."""
-    pairs = [('open_payments_cart_product_research_usd_2019_2025', 'cart_product_research_usd_2019_2025'),
-             ('open_payments_cart_product_or_text_research_usd_2019_2025', 'cart_product_or_text_research_usd_2019_2025')]
-    if 'research_data_status' not in other or any(theirs not in other for _, theirs in pairs):
-        return 0
-    if row['open_payments_research_status'] != other['research_data_status']:
-        return 1
-    return int(any(row[ours] != '' and round(float(row[ours]) * 100) != round(float(other[theirs] or 0) * 100) for ours, theirs in pairs))
 
 
 def related_errors(row, by_key):

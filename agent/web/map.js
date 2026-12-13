@@ -149,7 +149,6 @@ export async function createMap(container, meta, handlers) {
       return { type: 'Feature', geometry: { type: 'LineString', coordinates: arc(at.get(l.source), at.get(l.target), kind === 'coauthor' ? (i % 2 ? 0.16 : -0.16) : 0.08) },
         properties: { color, width: 0.5 + 3.6 * Math.sqrt((l.weight || 0) / maxWeight), opacity: kind === 'coauthor' ? (same ? 0.42 : 0.2) : 0.38 } };
     }) });
-    map.setPaintProperty('links', 'line-dasharray', kind === 'payments' ? [2, 2] : [1, 0]);
     labels.forEach((m) => m.remove());
     // Largest first, so the leading name keeps the place next to its point when names have to stack.
     labels = points.filter((p) => p.label || p.focus).sort((a, b) => (b.size || 0) - (a.size || 0)).slice(0, 28)
@@ -175,7 +174,7 @@ export async function createMap(container, meta, handlers) {
     }
     const extra = [];
     if (L.highlight) extra.push(item(el('span', { class: 'sw ring' }), L.highlight));
-    if (L.links) { extra.push(item(el('span', { class: 'ln' + (L.links.kind === 'payments' ? ' dashed' : '') }), L.links.label)); extra.push(item(el('span', {}), L.links.width)); }
+    if (L.links) { extra.push(item(el('span', { class: 'ln' }), L.links.label)); extra.push(item(el('span', {}), L.links.width)); }
     if (L.size) extra.push(item(el('span', {}), L.size));
     if (extra.length) nodes.push(el('ul', {}, extra));
     if (L.note) nodes.push(el('p', { class: 'note', text: L.note }));

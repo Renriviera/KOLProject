@@ -15,8 +15,7 @@ the command to exit with status 1. Use `--output /path/to/report.json` to save a
 separate report. Processed tables are never changed by evaluation.
 
 Checks cover the 500-person cohort, unique keys, published registry eligibility
-fields, supporting publications, authorship identity/foreign keys, exact payment
-totals, query coverage, edge keys, holdout separation, PageRank normalization,
+fields, supporting publications, authorship identity/foreign keys, edge keys, holdout separation, PageRank normalization,
 utilization keys, service row counts, and selected missingness rules.
 This validates internal table consistency; it does not reverify identities against
 live NPPES or prove the completeness of excluded raw API responses.

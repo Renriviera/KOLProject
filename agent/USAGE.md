@@ -82,7 +82,7 @@ not.
 |---|---|---|---|
 | Tables of 2026-10-09, 2026-10-15 and 2026-10-24: the 500 core clinicians, their papers, the 173 centers, the 17,510 clinicians with division labels, shared-patient flows | Yes | | Nothing to do |
 | The 13 named communities with their colours, and the CAR-T product reference | Yes, in `docs/data/site.json` and [`reference/`](reference/) | | Nothing to do |
-| Tables of 2026-11-11, 2026-11-19 and 2026-11-20: payments, claims, disclosed ties, co-authorship beyond the core 500, shared-patient links | Yes | 231 MB | Nothing to do |
+| Tables of 2026-11-19 and 2026-11-20: claims, disclosed ties, co-authorship beyond the core 500, shared-patient links | Yes | 170 MB | Nothing to do |
 | Two address files from the Centers for Medicare & Medicaid Services (CMS) | No | 900 MB and 2.5 MB | Download, see below |
 | State and ZIP outlines, and the location of each address | No | 67 MB | The geography step downloads them |
 | The model | No | 8.7 GB | The model server downloads it, see "The model server" |
@@ -95,20 +95,22 @@ address-level coordinates, so pass it on privately and not through a public link
 
 ### Rebuilding the newest table folders
 
-You do not need to rebuild anything: the tables are in the repository. Each of the three newest folders has a
-command that rebuilds it from its sources, but only the first can run in a fresh clone:
+You do not need to rebuild anything: the tables are in the repository. Each of the two folders the tool reads
+has a command that rebuilds it from its sources, but neither can run in a fresh clone:
 
 | Folder | Size | Rebuild command | What the rebuild needs |
 |---|---|---|---|
-| `2026-11-11` | 61 MB | `uv run kolproject-research-payments`, then `uv run kolproject-general-payments --skip-collect` | Only tables already in the repository. The first command downloads the seven Open Payments archives for 2019 to 2025 (6.6 GB) from `download.cms.gov/openpayments/`. This has not been re-run from an empty folder. |
-| `2026-11-19` | 43 MB | `uv run kolproject-volume-billing` | Saved source files under `Data/raw/2026-11-19/`, which were collected by a one-off search and are not in Git, plus the Open Payments archives. |
+| `2026-11-19` | 43 MB | `uv run kolproject-volume-billing` | Saved source files under `Data/raw/2026-11-19/`, which were collected by a one-off search and are not in Git. |
 | `2026-11-20` | 127 MB | `uv run kolproject-extensions` | Saved source responses under `Data/raw/2026-11-20/` and `Data/interim/`, which are not in Git. They include the CareSet DocGraph files, which CareSet supplies under its own licence. |
 
 The reasons, the checks and the sources of each folder are in
-[`Data/RESEARCH_PAYMENTS_README.md`](../Data/RESEARCH_PAYMENTS_README.md),
-[`Data/GENERAL_PAYMENTS_README.md`](../Data/GENERAL_PAYMENTS_README.md),
 [`Data/VOLUME_BILLING_README.md`](../Data/VOLUME_BILLING_README.md) and
 [`Data/EXTENSIONS_README.md`](../Data/EXTENSIONS_README.md).
+
+**No CMS Open Payments data is in the tool.** Industry payments to clinicians, research payments and ownership
+interests are deliberately left out of the pack (removed on 2026-12-13): the pack builder reads none of the
+Open Payments tables, and its checks fail if a payment or ownership table appears in the database. If your
+`agent/pack/` was built before that date, rebuild it with `uv run kolproject-agent-pack` or copy a newer one.
 
 ### The two address files
 
@@ -145,7 +147,6 @@ says which snapshot under `Data/processed/` holds the tables.
 |---|---|---|---|
 | Clinicians, papers and co-authorship | Europe PMC (EMBL-EBI); NPI registry (CMS) | `ebi.ac.uk/europepmc/webservices/rest`; `npiregistry.cms.hhs.gov/api` | 2026-10-09, 2026-11-20 |
 | Ties disclosed on papers | PubMed records (National Library of Medicine) | `eutils.ncbi.nlm.nih.gov` | 2026-11-20 |
-| Industry payments, research funding and ownership interests, 2019 to 2025 | CMS Open Payments, publication of 2026-06-30 | `download.cms.gov/openpayments/` | 2026-11-11, 2026-11-19, 2026-11-20 |
 | Medicare Part B services and payments, Part D prescribing, 2017 to 2024 | CMS Medicare Physician & Other Practitioners; Medicare Part D Prescribers | `data.cms.gov` | 2026-10-15, 2026-10-24, 2026-11-19, 2026-11-20 |
 | Medicare hospital stays for CAR-T, 2021 to 2024 | CMS Medicare Inpatient Hospitals by Provider and Service | `data.cms.gov` | 2026-10-24, 2026-11-19 |
 | National spending by CAR-T product, 2020 to 2024 | CMS Medicare Part B Spending by Drug; Medicaid Spending by Drug | `data.cms.gov` | 2026-11-20 |
@@ -165,11 +166,18 @@ and [`Data/manifests/2026-11-20/extension_sources.csv`](../Data/manifests/2026-1
 
 ## Ask a question
 
-Type a question in the box at the top and press Ask, or click one of the example questions under the box.
+Type a question in the box at the top and press Ask.
+
+Under the box are two dropdowns. One is open at a time; click an open one, or press Escape, to close it.
+
+- **Example questions** lists questions by topic; click one to ask it. It is open when you first visit. If you
+  close it, it stays closed the next time you open the page.
+- **Networks and orbits** opens a card for each of the 13 named networks: its size, its leaders, its largest
+  centers and the states its core clinicians are in. Click a card to show that network on the map and who leads it.
 
 - **The map** moves to the place, center, clinician or community in question. Points are centers and clinicians,
   coloured by community. The Links menu on the map chooses what the lines mean: co-authorship, shared patients
-  (with a Year menu, 2017 to 2022) or research dollars. The legend names what is drawn. "Show everything" brings
+  (with a Year menu, 2017 to 2022). The legend names what is drawn. "Show everything" brings
   back the whole country.
 - **The answer** below the map is a one-line headline and one or two sentences.
 - **The panels** under it are charts, tables and fact boxes. Each one is drawn straight from the tables; the
@@ -177,7 +185,7 @@ Type a question in the box at the top and press Ask, or click one of the example
 - **The notes** at the bottom say what the figures can and cannot support. Read them with each answer.
 
 Clicking a point on the map asks about that center or clinician. A follow-up such as "What about their
-payments by year?" is read as being about what the last answer showed. If a name fits several people or places,
+prescribing by year?" is read as being about what the last answer showed. If a name fits several people or places,
 the tool asks which one you mean and offers the choices as buttons.
 
 Questions that work, by topic:
@@ -190,16 +198,16 @@ Questions that work, by topic:
 | | Who does Caron Jacobson co-author with most? |
 | A center | Tell me about Moffitt Cancer Center. |
 | | Which CAR-T centers are in Texas? |
-| Industry payments | Which companies pay the MD Anderson community the most? |
-| | Payments naming Yescarta to the Stanford orbit by year, with approval dates marked. |
 | Ties disclosed on papers | What industry ties has Frederick Locke disclosed? |
 | Prescribing and claims | Who are the top prescribers of ibrutinib in the Moffitt orbit? |
 | Shared patients | Where does MD Anderson get its shared patients from, and how has that changed since 2017? |
 | CAR-T products | When was Breyanzi approved, and for what? |
 | What the tool holds | What can I ask? |
 
-The tool says so when a question is outside its data. It does not hold commercial-insurance claims, patient
-outcomes or conference activity. It does not write or run code, and it does not show how the communities were
+The tool says so when a question is outside its data. It does not hold industry payments to clinicians,
+research funding or ownership interests (CMS Open Payments), commercial-insurance claims, patient outcomes or
+conference activity. A question with "payments" or "paid" in it is refused unless it names Medicare, Medicaid or
+claims: ask for "Medicare Part B payment" or "Medicaid paid amounts" to see what those programs paid for services. It does not write or run code, and it does not show how the communities were
 validated.
 
 ## Limits to keep in mind
@@ -207,7 +215,7 @@ validated.
 - **Shared patients are not CAR-T referrals.** They are Medicare fee-for-service patients seen by both
   clinicians for any condition.
 - **Claims are Medicare and Medicaid only.** Physician and hospital claims do not say which CAR-T product was
-  given; only industry payments and national spending are split by product.
+  given; only national spending is split by product.
 - **Communities and their leaders are defined for the 500 core clinicians.** Other clinicians and centers are
   attached to the community they are most linked to.
 - **The model's sentences can be wrong in wording.** A sentence containing a number that no table supports is
@@ -234,7 +242,7 @@ validated.
 uv run pytest tests/test_agent_*.py          # the tool's tests; they need no model and no data pack
 uv run kolproject-agent-pack --check         # re-run the pack's own checks on the built file
 uv run kolproject-agent-eval --check         # the test questions name only skills, queries and ids that exist (needs the pack)
-uv run kolproject-agent-eval                 # ask the 106 working questions with the model and score them, about 15 minutes
+uv run kolproject-agent-eval                 # ask the 105 working questions with the model and score them, about 15 minutes
 uv run kolproject-evaluate                   # the project's check of every published table
 ```
 

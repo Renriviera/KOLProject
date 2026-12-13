@@ -1,9 +1,10 @@
 # CAR-T volume, hospital billing and payments by division — 2026-11-19 snapshot
 
-Seventeen tables under `Data/processed/2026-11-19/` hold what a search on 2026-11-19 found about
+Twelve tables under `Data/processed/2026-11-19/` hold what a search on 2026-11-19 found about
 three questions: who is involved in CAR-T (chimeric antigen receptor T-cell) therapy and at what
-volume, what hospitals bill for it beyond the single Medicare count already held, and what payers and
-manufacturers pay the project's core, affiliate and referring HCPs (healthcare professionals). The
+volume, what hospitals bill for it beyond the single Medicare count already held, and what Medicare
+and Medicaid pay for the services of the project's core, affiliate and referring HCPs (healthcare
+professionals). The
 search report, `reports/CAR-T physician and hospital volume data.md`, is kept local and is not in Git. Earlier
 snapshots are unchanged.
 
@@ -27,13 +28,8 @@ referring (`referring_proxy`) and other (`hemonc_other`), label version 1.0.0.
 | `cart_site_volume_panel.csv` | CAR-T treating site supported by a public source, with each source's volume measure | 240 | `site_key` |
 | `cart_center_340b_status.csv` | CAR-T center hospital and its standing in the 340B drug discount program | 173 | `ccn` |
 | `cart_product_orphan_designations.csv` | CAR-T product and indication with an orphan designation in an FDA document | 16 | `product`, `designated_indication` |
-| `npi_cart_treater_evidence.csv` | NPI named in a public, non-claims source as involved with CAR-T | 2,366 | `npi` |
-| `division_relabel_candidates.csv` | Universe NPI labelled referring or other that has such evidence (review queue) | 147 | `npi` |
-| `universe_cart_general_payments_2019_2025.csv` | Open Payments general record to a universe NPI naming a CAR-T product or paid by a CAR-T-only company | 39,655 | `record_id` |
-| `hcp_universe_general_payment_features.csv` | Universe NPI, seven-year general payment summary | 17,510 | `npi` |
-| `hcp_universe_research_payment_features.csv` | Universe NPI, seven-year research payment summary | 17,510 | `npi` |
-| `cart_industry_payments_by_division_2019_2025.csv` | Record rule × division group × nature class | 96 | `rule`, `division_group`, `nature_class` |
-| `cart_center_teaching_hospital_payments_2019_2025.csv` | CAR-T center, Open Payments to the teaching hospital | 173 | `ccn` |
+| `npi_cart_treater_evidence.csv` | NPI named in a public, non-claims source as involved with CAR-T | 1,776 | `npi` |
+| `division_relabel_candidates.csv` | Universe NPI labelled referring or other that has such evidence (review queue) | 137 | `npi` |
 | `hcp_medicare_partb_payments_by_year.csv` | Universe NPI × service year, Medicare Part B drug and non-drug payment | 105,060 | `npi`, `service_year` |
 | `hcp_medicare_service_product_features_2024.csv` | Universe NPI, four 2024 Medicare sums | 17,510 | `npi` |
 | `medicare_partb_drug_rows_2024.csv` | NPI × drug billing code × place of service, 2024 | 46,191 | `npi`, `hcpcs_code`, `place_of_service` |
@@ -46,12 +42,21 @@ referring (`referring_proxy`) and other (`hemonc_other`), label version 1.0.0.
 tables. Field definitions are in `Data/manifests/2026-11-19/volume_billing_data_dictionary.json`,
 which gives every column a description, the meaning of a blank, and its source.
 
+## Removed on 2026-12-13
+
+Everything that came from CMS Open Payments was removed from this snapshot on 2026-12-13: the five
+tables of general, research and teaching-hospital payments, three columns of `cart_site_volume_panel.csv`,
+and the two Open Payments evidence types of the treater tables with every column derived from them.
+Roster counts changed as a result. `npi_cart_treater_evidence.csv` went from 2,366 to 1,776 rows,
+because 590 NPIs had no other published evidence, and `division_relabel_candidates.csv` went from 147
+to 137 rows. `cart_site_volume_panel.csv` keeps its 240 rows. The Medicare and Medicaid tables are
+claims data and are unchanged.
+
 ## How this snapshot differs from the earlier ones
 
 The inputs were collected by an ad hoc search, not by the dated collectors of the earlier snapshots.
 Each input was then frozen under `Data/raw/2026-11-19/` with its hash, and every table is rebuilt in
-code from those frozen files; the Open Payments tables are rebuilt from the 2026-06-30 archives
-already held. Where the search saved no request time for an input, the metadata says so. Tables whose
+code from those frozen files. Where the search saved no request time for an input, the metadata says so. Tables whose
 values could not be recomputed from another tracked table are guarded by a fingerprint of their cells,
 so `kolproject-evaluate` notices any edit.
 
@@ -76,7 +81,7 @@ legal advice.
 - **Every other source** is federal or state open data, or facts that hospitals must publish, and is
   tracked with attribution.
 
-The 35 held columns, and the held rows, are written to
+The 34 held columns, and the held rows, are written to
 `Data/interim/2026-11-19/restricted_terms/`, which Git ignores. They join to the tracked tables on the
 same key, so nothing is lost locally. Publishing any of them needs written permission from the source.
 The search's own working files under `research_notes/*/probes/` are also ignored, because they hold raw
@@ -91,8 +96,7 @@ uv run kolproject-volume-billing --only status_340b  # rebuild one group
 uv run kolproject-evaluate                         # published-table checks, usable in a fresh clone
 ```
 
-A rebuild needs the frozen inputs under `Data/raw/2026-11-19/`, which are excluded from GitHub, and
-for the Open Payments tables the archives under `Data/raw/2026-11-11/`. A fresh clone can run
+A rebuild needs the frozen inputs under `Data/raw/2026-11-19/`, which are excluded from GitHub. A fresh clone can run
 `kolproject-evaluate`, which reads only `Data/processed/`. The Medicaid extract was made once by remote
 query with DuckDB; with the frozen extract present no extra package is needed, and without it run
 `uv run --with duckdb python -m kolproject.volume_billing.medicaid_payments`.
@@ -107,7 +111,7 @@ One table under `Data/processed/2026-11-19/` lists the sites that the 2026-11-19
 |---|---|---|---|
 | `cart_site_volume_panel.csv` | One CAR-T treating site | 240 | `site_key` |
 
-The 240 sites are 173 center-set hospitals, 45 other hospitals (43 on the BMT InfoNet directory and 2 California hospitals that appear only in the state discharge file), 10 physician practices, 1 federal hospital and 11 Canadian centers. A row is in the table when the site is in the center set, on the BMT InfoNet directory, or in a state discharge file. `site_key` is filled on every row: it is the CCN for the 218 hospital rows and a lowercase slug (for example `practice-tennessee-oncology-nashville-tn`) for the 22 other rows, where `ccn` is blank. The table has 51 columns. Hospital 340B status is not repeated here: join `cart_center_340b_status.csv` of the same snapshot on `ccn`.
+The 240 sites are 173 center-set hospitals, 45 other hospitals (43 on the BMT InfoNet directory and 2 California hospitals that appear only in the state discharge file), 10 physician practices, 1 federal hospital and 11 Canadian centers. A row is in the table when the site is in the center set, on the BMT InfoNet directory, or in a state discharge file. `site_key` is filled on every row: it is the CCN for the 218 hospital rows and a lowercase slug (for example `practice-tennessee-oncology-nashville-tn`) for the 22 other rows, where `ccn` is blank. The table has 48 columns. Hospital 340B status is not repeated here: join `cart_center_340b_status.csv` of the same snapshot on `ccn`.
 
 ### What was collected and from where
 
@@ -122,10 +126,9 @@ The 240 sites are 173 center-set hospitals, 45 other hospitals (43 on the BMT In
 | All-payer inpatient discharges in MS-DRG 018 | California HCAI (Department of Health Care Access and Information), Top 25 MS-DRGs Individual Hospital profile | 2024 | 16 | 738 |
 | | | 2025 | 19 | 921 |
 | Remittance counts by payer class for MS-DRG 018 or APR-DRG 011 | Each hospital's own price transparency file | about January 2025 to March 2026 | 7 | not additive |
-| Research dollars naming a CAR-T product, paid to the CCN as teaching hospital | CMS Open Payments, publication of 2026-06-30 | 2019 to 2025 | 197 | 95,383,961.76 dollars |
 | Size band of self-reported CAR-T therapies | BMT InfoNet (Blood & Marrow Transplant Information Network) CAR T-cell Center Directory, read 2026-11-19 | 2024 | 179 | bands only |
 
-The 2024 New York payer split is Medicare 258, Medicaid 66, commercial 219 and other 14. Statewide California totals are 788 (2024) and 976 (2025). The Open Payments amount that also counts records matched by study text is 249,519,073.35 dollars.
+The 2024 New York payer split is Medicare 258, Medicaid 66, commercial 219 and other 14. Statewide California totals are 788 (2024) and 976 (2025).
 
 For the 2024 Medicare column, every CCN was checked against the whole 2024 file (145,879 rows, 2,906 hospitals, pinned dataset version `ca9b5ef0-1386-4759-b2b6-5f9b35116786`, pulled 2026-11-19). The raw pages are under `Data/raw/2026-11-19/cms_inpatient_2024/`, each with its hash and retrieval time.
 
@@ -134,7 +137,6 @@ For the 2024 Medicare column, every CCN was checked against the whole 2024 file 
 - 49 hospitals have a published 2024 Medicare count. 121 hospitals are in the 2024 file without an MS-DRG 018 row (fewer than 11 discharges, or none); 91 of them are in the center set. 48 hospitals are absent from the file for every group (33 in the center set): 36 children's hospitals, 10 cancer hospitals paid outside the prospective payment system, and two others (050778, 400016). 22 rows have no CCN.
 - 57 hospitals have a Medicare count in at least one year from 2021 to 2024; all are in the center set, and the smallest published value is 11.
 - 229 sites are on the BMT InfoNet directory (164 of the 173 centers), through 277 directory records. 179 sites have a 2024 size band (142 of the 173 centers): 0 at 15 sites, 1-10 at 53, 11-25 at 33, 26-50 at 26, 51-100 at 36, 101-200 at 13, and 201+ at 3. Four bands are partial sums because one matched program reports a number and another does not.
-- 197 hospitals are the teaching hospital on at least one Open Payments research record in 2019 to 2025; 66 have a product-named CAR-T amount above zero and 95 an amount above zero under the wider text rule. 21 hospitals have no record.
 - 34 sites (31 in the center set) have at least one all-payer measure from a state file or a parsed price file (`has_public_all_payer_count`).
 - 22 rows must be read together with another row or carry an accreditation-only note; `related_site_key` points to the other row (21 rows) and `related_site_note` says why. Eight of the 173 centers carry an accreditation that belongs wholly or partly to another site (340166, 490101, 390114, 380004, 490007, 390050, 340014, 440161). They are flagged, not relabelled.
 
@@ -148,13 +150,11 @@ A blank never means zero in this table, and each ambiguous blank has a status co
 | New York | `ny_sparcs_status` | `discharges_in_file`, `in_state_none_in_file`, `in_state_no_ccn` (none in this snapshot), `outside_new_york` |
 | California | `ca_hcai_status` | `drg018_in_top25_table`, `in_state_drg018_not_in_top25_table`, `in_state_no_ccn`, `outside_california` |
 | Price files | `pt_remit_status` | `file_parsed`, `file_not_parsed`, `no_ccn` |
-| Open Payments | `open_payments_research_status` | `published_records`, `no_published_records`, `no_ccn` |
 
 - Medicare counts below 11 are suppressed by CMS, so the smallest published value is 11 and 0 never appears. Medicare blanks for 2021 to 2023 are not split by reason.
 - 3 New York hospitals in the table have no APR-DRG 011 record (`in_state_none_in_file`). California lists a hospital only when MS-DRG 018 is in one of its top-25 tables, so `in_state_drg018_not_in_top25_table` (5 hospitals) is not evidence of zero.
 - In the price-file columns, an `_exact_n` column is the sum of exact remittance counts and stays blank when the file has no exact row. A `_masked_rows` column counts file rows whose count is masked as 1 through 10; it is 0 at a parsed hospital with no such row. Masked rows are never added to cases.
 - A blank `bmtinfonet_n_2024_band` means no matched program shows a 2024 number; the band `0` means a reported zero.
-- Open Payments dollars are blank when the CCN is the teaching hospital on no research record, and 0.00 when it has records but none match. The table `cart_center_teaching_hospital_payments_2019_2025.csv` writes 0.00 with its own status column in the first case; the amounts agree on all 173 centers.
 
 ### What is not in the tracked table
 
@@ -164,7 +164,7 @@ The BMT InfoNet site reserves all rights and is silent on reuse, so the table ca
 
 ### Limits
 
-- No column is specific to lymphoma. MS-DRG 018 and APR-DRG 011 include myeloma and leukemia CAR-T and other cell therapies; BMT InfoNet counts cover all indications; Open Payments amounts include myeloma products.
+- No column is specific to lymphoma. MS-DRG 018 and APR-DRG 011 include myeloma and leukemia CAR-T and other cell therapies; BMT InfoNet counts cover all indications.
 - The columns come from different sources, years and definitions, and they overlap. Do not add them across sources.
 - Medicare columns cover fee-for-service inpatient stays only: no Medicare Advantage and no outpatient infusions.
 - State columns are inpatient stays at a licensed facility mapped to a CCN by hand. The New York Medicare payer group includes Medicare Advantage. New York cells below 11 are published as counted from the public record-level file.
@@ -172,9 +172,8 @@ The BMT InfoNet site reserves all rights and is silent on reuse, so the table ca
 - BMT InfoNet counts are self-reported and unaudited, and the site does not define them. The records of 340014 and 340053 show identical numbers in all five years and may be one program counted twice (`bmtinfonet_duplicate_suspect_site_key`).
 - Presence on the directory records a listing on 2026-11-19, not proof of treatment. Of the 277 directory records, 113 were matched to a site by name similarity and 47 by hand, verified by spot checks only; four judgement calls carry a `bmtinfonet_match_review_note`.
 - Rows are CCNs, not programs. Children's programs that share a hospital CCN are summed into that hospital's row.
-- Open Payments amounts are as reported by manufacturers, and count only research paid to the hospital itself, not to a university or institute.
 
-Attribution: Centers for Medicare & Medicaid Services (Medicare inpatient file, Hospital Enrollments, Open Payments); New York State Department of Health (SPARCS de-identified file, Open NY terms of 2013-03-08); California Department of Health Care Access and Information (Creative Commons Attribution); each hospital's price transparency file; BMT InfoNet directory (read 2026-11-19); Foundation for the Accreditation of Cellular Therapy (accreditation flags through `cart_centers`).
+Attribution: Centers for Medicare & Medicaid Services (Medicare inpatient file, Hospital Enrollments); New York State Department of Health (SPARCS de-identified file, Open NY terms of 2013-03-08); California Department of Health Care Access and Information (Creative Commons Attribution); each hospital's price transparency file; BMT InfoNet directory (read 2026-11-19); Foundation for the Accreditation of Cellular Therapy (accreditation flags through `cart_centers`).
 
 ## 340B status of the CAR-T centers and orphan designations
 
@@ -331,76 +330,67 @@ Two tables under `Data/processed/2026-11-19/` record which individual National P
 
 | Table | One row represents | Rows |
 |---|---|---|
-| `npi_cart_treater_evidence.csv` | NPI with at least one published evidence type | 2,366 |
-| `division_relabel_candidates.csv` | Universe NPI labelled `referring_proxy` or `hemonc_other` with evidence other than service payments | 147 |
+| `npi_cart_treater_evidence.csv` | NPI with at least one published evidence type | 1,776 |
+| `division_relabel_candidates.csv` | Universe NPI labelled `referring_proxy` or `hemonc_other` with at least one published evidence type | 137 |
 
-Of the 2,366 NPIs, 1,846 are in the 17,510-NPI universe (`hcp_divisions.csv`, 2026-10-24) and 520 are outside it (`division = outside_universe`). Names, state and specialty of universe NPIs are not repeated; join on `npi`.
+Of the 1,776 NPIs, 1,444 are in the 17,510-NPI universe (`hcp_divisions.csv`, 2026-10-24) and 332 are outside it (`division = outside_universe`). Names, state and specialty of universe NPIs are not repeated; join on `npi`.
 
 ### What was collected
 
 | Flag | Source | How the NPI was reached | NPIs |
 |---|---|---|---|
 | `ev_bmt_roster` | BMT InfoNet (Blood & Marrow Transplant Information Network) CAR T-cell center directory, pages read 2026-11-19 | Name and state match | 1,562 |
-| `ev_op_cart_services` | Centers for Medicare & Medicaid Services (CMS) Open Payments General records, 2019–2025 | NPI on the record | 850 |
-| `ev_op_cart_research_pi` | CMS Open Payments Research records, 2019–2025, principal-investigator slots | NPI on the record | 493 |
 | `ev_ctgov_investigator` | ClinicalTrials.gov, 337 CAR-T lymphoma trials kept from 402 records processed 2026-11-19 | Name and state match | 316 |
 | `ev_medicare_cell_therapy` | Medicare Physician & Other Practitioners files: code 0540T rows (2013–2024) or the cell-therapy provider type (2019–2024) | NPI on the record | 215 |
 | `ev_fact_director` | Foundation for the Accreditation of Cellular Therapy (FACT) program directors, listing observed 2026-10-25 | Name and state match | 180 |
 
-The trial filter and the name matching are this project's modifications of ClinicalTrials.gov data. Open Payments amounts are as reported by manufacturers. Outside-universe names and states come only from the National Plan and Provider Enumeration System (NPPES) registry, as cached on 2026-11-19.
+The trial filter and the name matching are this project's modifications of ClinicalTrials.gov data. Outside-universe names and states come only from the National Plan and Provider Enumeration System (NPPES) registry, as cached on 2026-11-19.
 
-The tables are rebuilt in code from the saved search files. The rebuild reproduces the search's own table on all 2,413 NPIs before the fixes below are applied.
+The tables are rebuilt in code from the saved search files. The search's own table has 2,413 NPIs; 1,830 of them hold one of the four evidence types above or a Kite listing, and on those the rebuild reproduces the search table, for the columns still loaded, before the fixes below are applied. The other 583 are not rebuilt (see "Removed on 2026-12-13").
 
 ### Changes from the search table
 
 - **2 rows removed** because their only evidence was a name link judged false.
-- **45 NPIs left out** because their only evidence was a Kite treatment-team listing. The Kite site terms restrict reuse, so Kite evidence is kept in local files only. Counts and the sort aid ending in `_public` are computed without it.
+- **52 NPIs left out** because their only evidence was a Kite treatment-team listing. The Kite site terms restrict reuse, so Kite evidence is kept in local files only. Counts and the sort aid ending in `_public` are computed without it.
 - The five per-physician allocation columns were dropped. A center total divided across listed names is not a physician's volume.
-- Columns once called "delivery" evidence are now `..._excl_services`; they count listings, trial roles, research slots and Medicare markers, not treatment.
+- The strict-link count once called "delivery" evidence is now `n_evidence_types_strict_links_public`; it counts listings, trial roles and Medicare markers, not treatment.
 - Link confidence uses the best match per source. Rows with no name matching at all are labelled `npi_keyed_only`.
-- Company service counts are now distinct program years (1 to 7).
-- `taxonomy_class` uses one set of labels whether the class comes from the registry or from Open Payments.
 
 ### Headline counts
 
-- 381 of the 500 core healthcare professionals (HCPs) have a row; 347 have evidence other than service payments, and 340 keep it when weak name links are discarded. 119 have no row.
-- 1,933 NPIs have evidence other than service payments; 606 have two or more such types.
-- 433 NPIs have service payments as their only published evidence.
-- Link confidence: 1,571 high, 680 NPI-keyed only, 105 low, 10 mixed.
-- 177 rows carry `needs_review = 1`.
-- Review list: 147 candidates (78 `hemonc_other`, 69 `referring_proxy`); 143 remain under strict name links.
+- 322 of the 500 core healthcare professionals (HCPs) have a row; 141 have two or more evidence types, and 309 keep at least one when weak name links are discarded. 178 have no row.
+- 416 NPIs have two or more evidence types and 78 have three or more; 1,682 keep at least one when weak name links are discarded.
+- Link confidence: 1,571 high, 90 NPI-keyed only, 105 low, 10 mixed.
+- 174 rows carry `needs_review = 1`.
+- Review list: 137 candidates (75 `hemonc_other`, 62 `referring_proxy`); 132 remain under strict name links.
 
 ### Over-inclusion flags
 
 | Flag | Meaning | NPIs |
 |---|---|---|
 | `flag_bmt_pediatric_program_only` | Listed only at pediatric programs | 355 |
-| `flag_services_company_arm_only` | Service flag rests only on payments from Kite, Legend Biotech or Autolus | 120 |
-| `flag_services_legend_autolus_only` | Of those, no Kite payment (myeloma or leukemia company) | 75 |
-| `flag_medicare_specialty_only_public` | Medicare cell-therapy provider type is the only non-service evidence | 80 |
-| `flag_non_physician_taxonomy_class` | Nurse practitioner, physician assistant, nurse, pharmacist, trainee or similar | 67 |
+| `flag_medicare_specialty_only_public` | Medicare cell-therapy provider type is the only published evidence | 89 |
+| `flag_non_physician_taxonomy_class` | Nurse practitioner, physician assistant, nurse, pharmacist, trainee or similar | 16 |
 | `flag_ctgov_context_only` | Matched only on trials that mention CAR-T without giving it | 52 |
 | `flag_bmt_centers_in_two_states` | Rostered at centers in two states | 4 |
 
-For an adult lymphoma reading, exclude at least the pediatric-only listings: 56 of the 147 review candidates and 20 core HCPs carry that flag.
+For an adult lymphoma reading, exclude at least the pediatric-only listings: 56 of the 137 review candidates and 20 core HCPs carry that flag.
 
 ### Reading blanks
 
 - An `ev_` flag of 0 means no accepted match, not confirmed absence.
-- `op_lymphoma_only_cart_services_usd_2019_2025` is blank for outside-universe NPIs because it was not computed for them; `0.00` is an observed zero. The outside-universe dollar column is blank for universe NPIs for the same reason.
 - `medicare_0540t_year_services` is blank when CMS published no row. CMS withholds rows with 10 or fewer beneficiaries, so blank is not zero.
-- `nppes_` columns are blank for universe NPIs and for 132 outside-universe NPIs with no registry record attached; `identity_source` says which. `nppes_primary_taxonomy` is blank for 4 more whose registry record gives a taxonomy code without a description.
+- `nppes_` columns are blank for universe NPIs and for 1 outside-universe NPI with no registry record attached; `identity_source` says which. `nppes_primary_taxonomy` is blank for 4 more whose registry record gives a taxonomy code without a description.
 - A blank match-status column means that source did not link the NPI.
 
 ### Limits
 
 - Absence is not evidence of non-involvement. Some centers list few physicians, pivotal trials list no investigators in the registry, and 255 name mentions in the published sources (BMT InfoNet, FACT, ClinicalTrials.gov) could not be tied to an NPI.
-- BMT InfoNet, FACT and the Medicare markers cover all indications, adult and pediatric. Only the Open Payments lymphoma-brand fields and the trial filter are lymphoma-specific.
+- BMT InfoNet, FACT and the Medicare markers cover all indications, adult and pediatric. Only the trial filter is lymphoma-specific.
 - Name links rest on name and state. `high` is not verified identity, and the best match per source can hide a weak link to one center or trial. Check `needs_review` rows by hand before changing any label.
 - `evidence_score_public` is an arbitrary additive sort aid; its formula is in the data dictionary.
-- Research and service flags skew toward Kite and Johnson & Johnson relationships, whose products dominate the CAR-T records. 153 of the 493 research NPIs have no lymphoma-brand record.
 - Rosters are self-reported, undated and stale in places. Listings at centers that report no CAR-T therapies cannot be separated in the tracked table.
-- The 520 outside-universe rows are not cohort HCPs; 250 are pediatric hematology-oncology physicians.
+- The 332 outside-universe rows are not cohort HCPs; 211 are pediatric hematology-oncology physicians.
 - `division_relabel_candidates.csv` is a review queue, not a decision.
 
 ### Checks
@@ -409,103 +399,13 @@ For an adult lymphoma reading, exclude at least the pediatric-only listings: 56 
 
 ### Local files not in Git
 
-`Data/interim/2026-11-19/restricted_terms/npi_cart_treater_evidence__restricted.csv` holds 14 columns keyed by `npi`: Kite evidence, counts that include it, and center names, role titles and program names as the sites write them. `npi_cart_treater_evidence_kite_only__restricted.csv` holds the 45 Kite-only NPIs.
+`Data/interim/2026-11-19/restricted_terms/npi_cart_treater_evidence__restricted.csv` holds 13 columns keyed by `npi`: Kite evidence, counts that include it, and center names, role titles and program names as the sites write them. `npi_cart_treater_evidence_kite_only__restricted.csv` holds the 52 Kite-only NPIs.
 
 ### Rebuild
 
 ```bash
 uv run python -m kolproject.volume_billing.treater_roster
 ```
-
-## Open Payments for the universe and the centers, 2019–2025
-
-These tables extend the 2026-11-11 Open Payments tables from the 500 core HCPs to all 17,510 NPIs (National Provider Identifiers) of `Data/processed/2026-10-24/hcp_divisions.csv`, and to the 173 hospitals of `cart_centers.csv`. They are rebuilt from the same seven program-year archives of the CMS (Centers for Medicare & Medicaid Services) Open Payments publication of 2026-06-30. No new download was made. The 2026-11-11 tables are unchanged, and the core rows here reproduce them.
-
-### Tables
-
-| Table | One row represents | Rows |
-|---|---|---|
-| `universe_cart_general_payments_2019_2025.csv` | General Payment record to a universe NPI that names a CAR-T product or is paid by a CAR-T-only company | 39,655 |
-| `hcp_universe_general_payment_features.csv` | Universe NPI, seven-year General Payment summary, zero-filled | 17,510 |
-| `hcp_universe_research_payment_features.csv` | Universe NPI, seven-year Research Payment summary | 17,510 |
-| `cart_industry_payments_by_division_2019_2025.csv` | Record rule × division group × nature class | 96 |
-| `cart_center_teaching_hospital_payments_2019_2025.csv` | CAR-T center (CCN, CMS Certification Number), payments to the teaching hospital, zero-filled | 173 |
-
-Per-NPI tables carry no name, place or division. Join `hcp_divisions.csv` on `npi`, and `cart_centers.csv` on `ccn`.
-
-### What was collected
-
-| Program year | General rows scanned | Rows to a universe NPI | Rows kept in the row-level table | Research rows scanned | Research records naming a universe NPI |
-|---|---|---|---|---|---|
-| 2019 | 10,558,933 | 429,262 | 3,543 | 807,295 | 159,956 |
-| 2020 | 5,851,438 | 205,377 | 2,603 | 760,295 | 165,143 |
-| 2021 | 11,558,469 | 258,197 | 3,864 | 894,317 | 132,945 |
-| 2022 | 13,322,266 | 353,098 | 5,048 | 1,011,616 | 137,285 |
-| 2023 | 14,734,121 | 422,039 | 5,708 | 1,092,474 | 159,752 |
-| 2024 | 15,498,687 | 452,041 | 5,902 | 817,215 | 167,298 |
-| 2025 | 16,131,856 | 463,438 | 12,987 | 931,959 | 218,340 |
-
-Both detail files of each archive were scanned in full (87,655,770 General rows and 6,315,171 Research rows). The row counts equal the 2026-11-11 scans. NPIs and CCNs are matched by exact equality.
-
-### Record rules
-
-Each row of the row-level table carries the first four as flags; the fifth is their combination. The per-NPI and division tables are sums over them. The division table has six `rule` values: these five and `cart_only_named_product`, which is `cart_only` without the records matched only by a development code. Its `nature_class` has a fourth value, `all`, the sum of the three classes.
-
-| Rule | Meaning | Records | USD | NPIs |
-|---|---|---|---|---|
-| `any_slot` | A CAR-T (chimeric antigen receptor T-cell) product is named in at least one of the five product fields; other products may be named too | 29,750 | 17,803,679.45 | 5,082 |
-| `cart_only` | Every named product is a CAR-T product | 23,563 | 13,215,749.36 | 4,638 |
-| `lymphoma_only` | `cart_only`, and the product is Yescarta, Tecartus, Kymriah or Breyanzi | 16,725 | 11,348,829.12 | 3,648 |
-| `pure_play_payer` | Paid by Kite Pharma, Legend Biotech or Autolus, whatever the product fields say | 24,860 | 11,534,540.33 | 4,455 |
-| `cart_only` or `pure_play_payer` | Either rule, each record once | 33,468 | 15,612,193.08 | 5,301 |
-
-Products are matched by brand, generic or development name of seven approved products, with the same patterns as the 2026-11-11 tables. `development_name_only` marks the 471 records ($447,824.08, all in 2019) matched only by the codes JCAR017 or BB-2121. `direct_payment` is 1 when the CMS third-party indicator says the payment went to the recipient; 536 records in the table went to a third-party entity instead.
-
-`nature_class` groups the CMS nature of payment: `services` (consulting, honoraria, speaking and faculty compensation), `hospitality_education` (food and beverage, travel and lodging, education, gift, entertainment) and `other_financial` (everything else, such as grants and royalties). It is not the `advisory` grouping of the 2026-11-11 tables. No record that names a CAR-T product has an `other_financial` nature, so under the three product rules the dollars that are not services are hospitality and education.
-
-### Headline counts
-
-- 16,317 of 17,510 universe NPIs have at least one General Payment record: 2,583,452 records, $692.9 million. Services account for $552.2 million across 7,294 NPIs. 31,152 records ($55.1 million) were paid to a third party.
-- Direct CAR-T-only services payments (`cart_only`, `services`, direct) by division group:
-
-| Division group | NPIs in group | NPIs paid | Direct USD | Median per paid NPI | Paid to a third party, USD |
-|---|---|---|---|---|---|
-| core | 500 | 200 | 4,944,607.60 | 12,761.25 | 376,415.70 |
-| affiliates | 9,548 | 338 | 4,475,902.33 | 5,000.00 | 480,440.50 |
-| referring | 4,632 | 148 | 727,654.80 | 3,337.50 | 35,575.00 |
-| other | 2,830 | 28 | 278,690.20 | 4,522.85 | 21,212.50 |
-
-  Affiliates are the labels `affiliate_A`, `affiliate_B`, `affiliate_C` and `center_affiliate_unlinked`; referring is `referring_proxy`; other is `hemonc_other`. Without the development-code records the first three rows are 196 NPIs / $4,740,660.35, 326 / $4,352,677.33 and 142 / $674,472.30.
-- 8,072 universe NPIs are named on a research record, through 1,142,639 NPI-record links: 1,118,148 as investigator and 24,491 as recipient only. 419 NPIs have a research record that names a CAR-T product in a product field (11,587 links); 397 of them as investigator.
-- 160 of the 173 centers received General payments as a teaching hospital (124,749 records, $5.69 billion, of which $4.56 billion is royalty or licence and $1.48 billion falls in program years 2024 and 2025); 145 of them have records in all seven years. 158 received research payments (625,224 records, $9.63 billion); 62 have research records naming a CAR-T product (4,400 records, $95.2 million).
-- For the 500 core HCPs, General rows, dollars, CAR-T rows and dollars, brands, active years and the three nature classes equal the 2026-11-11 General tables for all 500. Research rows, dollars, active years and the product-or-text CAR-T rows and dollars equal `hcp_research_payment_features.csv` of 2026-11-11 for all 500.
-
-### How to read zeros and blanks
-
-- Counts and General dollar columns are never blank. Zero means the full scan of this publication found no such record. `general_data_status` and `research_data_status` say `published_records` or `no_published_records`.
-- In the per-NPI research table, dollar sums are blank when the count beside them is zero, as in the 2026-11-11 research table. The center table is zero-filled throughout, research dollars included.
-- `cart_products` is blank on a row-level record that is in the table only because of its payer. `products` is blank when the manufacturer named no product.
-- In the center table, `no_published_records` means the CCN never appears as a teaching hospital in the file. The files do not say whether the hospital is absent from the CMS teaching-hospital list, listed and unpaid, or registered under a sibling CCN. This applies to 13 centers for General and 15 for Research payments.
-- `direct_median_usd_per_paid_npi` is blank when no NPI in the cell has a direct payment.
-
-### Limits
-
-- Amounts are reported by manufacturers and not verified by CMS. They are not payer reimbursement, product volume or evidence of Medical Science Liaison contact.
-- Every CAR-T figure is a floor. Kite Pharma leaves the product fields blank on 9,150 of its 22,323 records to universe NPIs, Legend Biotech on 587 of 2,371 and Autolus on all 166. The `pure_play_payer` rule recovers those, but it cannot see CAR-T payments by Bristol Myers Squibb, Novartis or Janssen that name no product. It also counts 2 Kite Pharma records that name only a product that is not a CAR-T therapy.
-- `any_slot` includes 6,187 records ($4.59 million) that name a CAR-T product beside another product. 6,167 are Janssen-group records naming Carvykti, and 4,212 of the 6,187 fall in 2025. Use `cart_only` or `lymphoma_only` for CAR-T totals.
-- `lymphoma_only` is a product rule, not an indication rule. The four products are also used for other diseases.
-- Direct figures leave out payments routed to a third party. On CAR-T-only services these add 7.6% for core, 10.7% for affiliates and 4.9% for referring.
-- Division labels are proxies. Some `referring_proxy` NPIs practise at treating sites.
-- Research amounts are whole-record amounts, mostly paid to institutions and repeated for every investigator. They are not personal income and must not be added across NPIs. Recent years are a floor because publication can be delayed up to four years.
-- The center table counts only payments to the hospital as a covered teaching hospital. Research paid to a university or research institute is a separate record type and is not in it; in the whole file such records naming a CAR-T product number 7,062 ($115.7 million), more than the 5,019 ($108.2 million) paid to teaching hospitals.
-- The manufacturer's free-text context and the name of any third-party payee are not published.
-- Zero is an observed count for the 2026-06-30 publication only. CMS revises records at each refresh.
-
-### Validation
-
-`kolproject.volume_billing.industry_payments.check` reads only `Data/processed` and runs 30 checks: keys and joins to the universe and center tables, cell formats, record flags recomputed from the published fields, class and direct-plus-third-party sums, the division table recomputed from the row-level table, equality with the 2026-11-11 tables for the 500 core HCPs, the totals quoted above, and a fingerprint of every cell of each table. The totals and fingerprints belong to the 2026-06-30 publication and must be replaced when the tables are rebuilt on a later one.
-
-Source: CMS Open Payments, General Payment and Research Payment detail files, program years 2019–2025, publication of 2026-06-30, retrieved 2026-11-12. United States Government work, public domain.
 
 ## Medicare Part B payments by division, 2019–2024
 

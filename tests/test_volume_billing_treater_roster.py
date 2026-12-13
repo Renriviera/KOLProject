@@ -15,7 +15,7 @@ CORE, REFERRING, OTHER, KITE_ONLY, THERAPIST, NURSE, FALSE = (npi(f'10000000{k}'
 MEMBERS = {CORE: {'npi': CORE, 'is_core': '1', 'division': 'core'},
            REFERRING: {'npi': REFERRING, 'is_core': '0', 'division': 'referring_proxy'},
            OTHER: {'npi': OTHER, 'is_core': '0', 'division': 'hemonc_other'},
-           KITE_ONLY: {'npi': KITE_ONLY, 'is_core': '0', 'division': 'affiliate_A'}}
+           KITE_ONLY: {'npi': KITE_ONLY, 'is_core': '0', 'division': 'referring_proxy'}}
 NCT1, NCT2, NCT3 = 'NCT00000001', 'NCT00000002', 'NCT00000003'
 TRIALS = {NCT1: 'cart_product_trial', NCT2: 'cart_context_trial', NCT3: 'cart_product_trial'}
 
@@ -47,12 +47,8 @@ def inputs():
                 NURSE: {'npi': NURSE, 'first': 'KIM', 'last': 'ROE', 'state': 'TN', 'tax': [['363L00000X', 'Nurse Practitioner', True]]}}
     return {
         'programs': {'10': 'Adult Program', '20': 'Pediatric Program'}, 'positive_counts': {'10': True, '20': False},
-        'research': t.research_pi([{'cart_products': 'YESCARTA', 'pi_npis': CORE, 'total_amount_of_payment_usdollars': '100.50',
-                                    'clinicaltrials_gov_identifier': NCT1, 'name_of_study': 'S'}]),
-        'tier': {CORE: {'lymphoma_only_services_usd': '12000'}, OTHER: {'lymphoma_only_services_usd': '0'}},
-        'recipients': {NURSE: {'cart_only_services_usd': '500', 'primary_type': 'Nurse Practitioner', 'specialty': 'x|Nurse Practitioner'}},
-        'company_years': t.company_service_years({2023: [['legend biotech', 'other', 'services', 'no_product', 1, 9.0, [OTHER]]]}),
-        'medicare_0540t': defaultdict(list, {CORE: ['2023:11']}), 'medicare_specialty': defaultdict(list, {REFERRING: ['2022', '2021']}),
+        'medicare_0540t': defaultdict(list, {CORE: ['2023:11']}), 
+        'medicare_specialty': defaultdict(list, {REFERRING: ['2022', '2021'], OTHER: ['2024'], NURSE: ['2023']}),
         'registry': registry, 'by_number': {},
     }
 
@@ -77,23 +73,6 @@ def test_link_confidence_uses_best_status_per_source_and_separates_npi_keyed_row
     assert t.link_confidence({'ctgov_site': 'nppes_outside_universe_national'}) == (['ctgov_site'], 'low_name_based')
 
 
-def test_company_service_years_count_distinct_years_not_product_naming_groups():
-    groups = {2023: [['kite', 'core', 'services', 'cart_named', 2, 9.0, ['1']], ['kite', 'core', 'services', 'no_product', 1, 5.0, ['1']],
-                     ['kite', 'core', 'in_kind_other', 'cart_named', 3, 1.0, ['1', '2']]],
-              2024: [['legend biotech', 'core', 'services', 'no_product', 1, 5.0, ['1']]]}
-    years = t.company_service_years(groups)
-    assert {c: sorted(y) for c, y in years['1'].items()} == {'kite': [2023], 'legend_biotech': [2024]} and '2' not in years
-
-
-def test_research_pi_counts_a_record_once_per_listed_investigator():
-    records = [{'cart_products': 'CARVYKTI;YESCARTA', 'pi_npis': '1;2', 'total_amount_of_payment_usdollars': '10', 'clinicaltrials_gov_identifier': 'NCT9', 'name_of_study': 'A'},
-               {'cart_products': 'CARVYKTI', 'pi_npis': '1', 'total_amount_of_payment_usdollars': '5', 'clinicaltrials_gov_identifier': '', 'name_of_study': 'B' * 60},
-               {'cart_products': '', 'pi_npis': '1', 'total_amount_of_payment_usdollars': '99', 'clinicaltrials_gov_identifier': '', 'name_of_study': 'C'}]
-    out = t.research_pi(records)
-    assert (out['1']['records'], out['1']['lymphoma'], out['1']['usd'], out['1']['studies']) == (2, 1, 15.0, {'NCT9', 'B' * 40})
-    assert out['2']['records'] == 1 and out['2']['brands'] == {'CARVYKTI', 'YESCARTA'}
-
-
 def test_taxonomy_class_fixes():
     assert t.taxonomy_class([['235Z', 'Speech-Language Pathologist,  ', True]]) == 'other:Speech-Language Pathologist'
     assert t.taxonomy_class([['207Z', 'Pathology, Clinical Pathology', True]]) == 'pathology'
@@ -101,21 +80,6 @@ def test_taxonomy_class_fixes():
     assert t.taxonomy_class([['208D', 'General Practice', True], ['207R', 'Internal Medicine, Hematology & Oncology', False]]) == 'adult_hematology_oncology'
     assert t.taxonomy_class([['363L', 'Nurse Practitioner', True], ['207R', 'Internal Medicine, Medical Oncology', False]]) == 'nurse_practitioner'
     assert t.taxonomy_class([]) == 'unknown' and t.primary_class('Pharmacist') == 'pharmacist'
-    assert t.open_payments_class('Medical Doctor', 'Allopathic|Internal Medicine|Hematology & Oncology') == 'adult_hematology_oncology'
-    assert t.open_payments_class('Medical Doctor', 'Allopathic|Obstetrics & Gynecology') == 'other:Obstetrics & Gynecology'
-    assert t.open_payments_class('Medical Doctor', '') == 'unknown'
-
-
-def test_open_payments_class_uses_the_registry_labels():
-    physicians = 'Allopathic & Osteopathic Physicians'
-    for specialty, registry_wording in [('Internal Medicine', 'Internal Medicine'), ('Internal Medicine|Nephrology', 'Internal Medicine, Nephrology'),
-                                        ('Pediatrics', 'Pediatrics'), ('Radiology|Diagnostic Radiology', 'Radiology, Diagnostic Radiology'),
-                                        ('Pathology|Anatomic Pathology', 'Pathology, Anatomic Pathology')]:
-        assert t.open_payments_class('Medical Doctor', f'{physicians}|{specialty}') == t.primary_class(registry_wording)
-    assert t.open_payments_class('Medical Doctor', f'{physicians}|Internal Medicine') == 'internal_medicine_other'
-    assert t.open_payments_class('Medical Doctor', f'{physicians}|Radiology|Diagnostic Radiology') == 'other:Radiology, Diagnostic Radiology'
-    assert t.open_payments_class('Nurse Practitioner', 'Physician Assistants & Advanced Practice Nursing Providers|Clinical Nurse Specialist|Oncology') == 'nurse_practitioner'
-    assert t.open_payments_class('Medical Doctor', f'{physicians}|Pediatrics|Pediatric Hematology-Oncology') == 'pediatric_hematology_oncology'
 
 
 def test_false_links_are_dropped_and_unmatched_mentions_ignored():
@@ -127,13 +91,13 @@ def test_false_links_are_dropped_and_unmatched_mentions_ignored():
 def test_public_counts_and_score_leave_kite_out_and_kite_only_rows_are_never_tracked():
     rows, _ = build_rows()
     core = rows[CORE]
-    assert (core['ev_kite_team'], core['n_evidence_types'], core['n_evidence_types_public']) == ('1', '7', '6')
-    assert core['n_evidence_types_excl_services_public'] == '5'
-    # public sort aid: roster 3, director 3, trials 2*1+1, research 2, dollars 1+1, 0540T 3; Kite (+3) and the role point stay local
-    assert core['evidence_score_public'] == '16' and core['evidence_score'] == '20'
+    assert (core['ev_kite_team'], core['n_evidence_types'], core['n_evidence_types_public']) == ('1', '5', '4')
+    assert [flag for flag in t.PUBLIC_FLAGS if core[flag] == '1'] == t.PUBLIC_FLAGS and len(t.PUBLIC_FLAGS) == 4
+    # public sort aid: roster 3, director 3, trials 2*1+1, 0540T 3; Kite (+3) and the role point stay local
+    assert core['evidence_score_public'] == '12' and core['evidence_score'] == '16'
     assert core['bmt_match_status'] == 'exact_first_last_state' and core['ctgov_overall_official_match_status'] == 'fuzzy_first_last_state'
     assert (core['name_link_weak_sources_public'], core['npi_link_confidence_public']) == ('ctgov_overall', 'mixed')
-    assert core['n_evidence_types_excl_services_strict_links_public'] == '5'
+    assert core['n_evidence_types_strict_links_public'] == '4' and core['n_evidence_types_strict_links'] == '5'
     assert (core['ctgov_product_trials_overall_official'], core['ctgov_product_trials_site_investigator'], core['ctgov_product_trials_any_role']) == ('1', '2', '2')
     assert core['needs_review_reasons'] == 'mixed_name_link' and core['fact_program_ccns'] == '330101'
     tracked, local = t.split_kite_only(list(rows.values()))
@@ -144,37 +108,37 @@ def test_public_counts_and_score_leave_kite_out_and_kite_only_rows_are_never_tra
     assert t.kite_dependent(tracked, MEMBERS, linked, inputs(), public + ['n_evidence_types']) == sorted([CORE, NURSE, OTHER])
     assert t.kite_dependent(tracked + local, MEMBERS, linked, inputs(), public) == [KITE_ONLY]
     restricted = {c['column'] for c in t.columns() if c['restricted']}
-    assert {'ev_kite_team', 'kite_centers', 'kite_match_status', 'n_evidence_types', 'evidence_score', 'npi_link_confidence',
-            'bmt_centers', 'bmt_roles', 'fact_programs'} <= restricted
+    assert {'ev_kite_team', 'kite_centers', 'kite_match_status', 'n_evidence_types', 'n_evidence_types_strict_links', 'evidence_score',
+            'npi_link_confidence', 'flag_medicare_specialty_only', 'bmt_centers', 'bmt_roles', 'fact_programs'} <= restricted
     assert all(c['restricted'] for c in t.columns() if c['source'] == 'kite')
 
 
-def test_blank_rules_identity_and_over_inclusion_flags():
+def test_identity_rules_and_over_inclusion_flags():
     rows, _ = build_rows()
     other, referring, therapist, nurse = rows[OTHER], rows[REFERRING], rows[THERAPIST], rows[NURSE]
-    assert (other['op_lymphoma_only_cart_services_usd_2019_2025'], other['op_cart_only_services_usd_2019_2025_outside_universe']) == ('0.00', '')
-    assert (other['ev_op_cart_services'], other['flag_services_company_arm_only'], other['flag_services_legend_autolus_only']) == ('1', '1', '1')
-    assert other['op_kite_legend_autolus_service_years'] == 'legend_biotech:1' and other['npi_link_confidence_public'] == 'npi_keyed_only'
+    # the Medicare provider type is the only published evidence of this NPI; its Kite listing counts only in the local twin
+    assert (other['ev_medicare_cell_therapy'], other['flag_medicare_specialty_only_public'], other['flag_medicare_specialty_only']) == ('1', '1', '0')
+    assert (other['npi_link_confidence_public'], other['npi_link_confidence'], other['evidence_score_public']) == ('npi_keyed_only', 'high', '2')
     assert (referring['flag_bmt_pediatric_program_only'], referring['flag_medicare_specialty_only_public']) == ('1', '0')
     assert referring['medicare_hct_specialty_years'] == '2021;2022' and referring['identity_source'] == 'universe_table'
+    assert (referring['n_evidence_types_public'], referring['n_evidence_types_strict_links_public']) == ('2', '2')
     assert not any(referring[c] for c in ['nppes_last_name', 'nppes_first_name', 'nppes_state', 'nppes_primary_taxonomy'])
     assert (therapist['identity_source'], therapist['nppes_last_name'], therapist['division']) == ('nppes_name_query', 'LEE', 'outside_universe')
     assert (therapist['flag_ctgov_context_only'], therapist['flag_non_physician_taxonomy_class']) == ('1', '1')
     assert therapist['needs_review_reasons'] == 'outside_universe_name_link_not_hematology_class'
-    assert (therapist['op_lymphoma_only_cart_services_usd_2019_2025'], therapist['op_cart_only_services_usd_2019_2025_outside_universe']) == ('', '0.00')
-    # the registry record of this NPI was reached only through a restricted source, so its name stays out
-    assert (nurse['identity_source'], nurse['nppes_last_name'], nurse['taxonomy_class']) == ('no_registry_lookup', '', 'nurse_practitioner')
-    assert nurse['ev_op_cart_services'] == '1' and nurse['n_evidence_types_public'] == '1' and nurse['n_evidence_types'] == '2'
+    # the registry record of this NPI was reached only through a restricted source, so its name and class stay out
+    assert (nurse['identity_source'], nurse['nppes_last_name'], nurse['taxonomy_class']) == ('no_registry_lookup', '', 'unknown')
+    assert nurse['ev_medicare_cell_therapy'] == '1' and nurse['n_evidence_types_public'] == '1' and nurse['n_evidence_types'] == '2'
 
 
 def test_relabel_candidates_follow_the_public_rule_and_order():
     rows, _ = build_rows()
     tracked, _ = t.split_kite_only(list(rows.values()))
     candidates = t.relabel_candidates(tracked)
-    # OTHER has only service payments in public evidence; its Kite listing does not make it a published candidate
-    assert [row['npi'] for row in candidates] == [REFERRING]
-    assert candidates[0]['evidence_flags'] == 'bmt_roster+medicare_cell_therapy' and 'division' not in candidates[0]
-    assert list(candidates[0]) == [c['column'] for c in t.relabel_columns()]
+    # KITE_ONLY is in a reviewed division, but a Kite listing alone never makes a published candidate
+    assert [row['npi'] for row in candidates] == [REFERRING, OTHER]
+    assert [row['evidence_flags'] for row in candidates] == ['bmt_roster+medicare_cell_therapy', 'medicare_cell_therapy']
+    assert 'division' not in candidates[0] and list(candidates[0]) == [c['column'] for c in t.relabel_columns()]
     assert not any(c['restricted'] for c in t.relabel_columns())
 
 
@@ -196,11 +160,12 @@ def test_check_passes_on_a_clean_tree_and_catches_broken_tables(tmp_path):
     candidates = t.relabel_candidates(tracked)
     write_tree(tmp_path / 'ok', tracked, candidates)
     assert failures(tmp_path / 'ok') == set()
-    assert failures(tmp_path / 'ok', {'rows': len(tracked), 'relabel_candidates': 1, 'relabel_by_division': {'referring_proxy': 1}}) == set()
+    assert failures(tmp_path / 'ok', {'rows': len(tracked), 'relabel_candidates': 2, 'relabel_by_division': {'hemonc_other': 1, 'referring_proxy': 1}}) == set()
     assert failures(tmp_path / 'ok', {'rows': 99}) == {'treater_roster_headline_totals_differ'}
     snapshot = {**t.headline(tracked, candidates), 'fingerprints': t.fingerprints(tracked, candidates)}
     assert failures(tmp_path / 'ok', snapshot) == set()
-    assert snapshot['totals']['op_cart_research_pi_record_usd_2019_2025'] == '100.50' and snapshot['totals']['medicare_0540t_services'] == 11
+    assert snapshot['totals'] == {'bmt_center_listings': 2, 'fact_program_links': 1, 'ctgov_trial_links': 3, 'medicare_0540t_services': 11,
+                                  'medicare_hct_specialty_npi_years': 4}
 
     def broken(name, change, relabel=None):
         copies = [dict(row) for row in tracked]
@@ -213,21 +178,20 @@ def test_check_passes_on_a_clean_tree_and_catches_broken_tables(tmp_path):
     assert broken('name', lambda by, _: by[REFERRING].update(nppes_last_name='DOE')) == {'treater_roster_universe_join_or_identity_rule_broken'}
     assert broken('division', lambda by, _: by[OTHER].update(division='core')) >= {'treater_roster_universe_join_or_identity_rule_broken'}
     assert broken('hint', lambda by, _: by[NURSE].update(identity_source='nppes_name_query', nppes_last_name='ROE', nppes_first_name='KIM', nppes_state='TN')) == {'treater_roster_universe_join_or_identity_rule_broken'}
-    assert broken('years', lambda by, _: by[OTHER].update(op_kite_legend_autolus_service_years='legend_biotech:9')) == {'treater_roster_value_format_invalid'}
+    assert broken('years', lambda by, _: by[OTHER].update(medicare_hct_specialty_years='2018')) == {'treater_roster_value_format_invalid'}
     # a required count turned into a blank is counted, not raised
     assert broken('blank_count', lambda by, _: by[OTHER].update(ctgov_product_trials_overall_official='')) == {'treater_roster_value_format_invalid'}
-    assert broken('blank_dollars', lambda by, _: by[OTHER].update(op_cart_research_pi_record_usd_2019_2025='')) == {'treater_roster_value_format_invalid'}
     assert broken('zero_list', lambda by, _: by[OTHER].update(medicare_0540t_year_services='0')) == {'treater_roster_value_format_invalid'}
-    assert broken('twice', lambda by, _: by[OTHER].update(op_kite_legend_autolus_service_years='legend_biotech:1;legend_biotech:1')) == {'treater_roster_detail_columns_inconsistent'}
+    assert broken('twice', lambda by, _: by[NURSE].update(medicare_hct_specialty_years='2023;2023')) == {'treater_roster_detail_columns_inconsistent'}
     assert broken('taxonomy', lambda by, _: by[NURSE].update(nppes_primary_taxonomy='0')) == {'treater_roster_universe_join_or_identity_rule_broken'}
     assert broken('class', lambda by, _: by[THERAPIST].update(taxonomy_class='pathology')) >= {'treater_roster_universe_join_or_identity_rule_broken'}
-    assert broken('zero', lambda by, _: by[THERAPIST].update(op_lymphoma_only_cart_services_usd_2019_2025='0.00')) == {'treater_roster_detail_columns_inconsistent'}
+    assert broken('unlooked', lambda by, _: by[NURSE].update(taxonomy_class='adult_hematology_oncology')) == {'treater_roster_universe_join_or_identity_rule_broken'}
     assert broken('ccn', lambda by, _: by[CORE].update(fact_program_ccns='999999')) == {'treater_roster_fact_ccn_not_in_cart_centers'}
     assert broken('review', lambda by, _: by[CORE].update(needs_review='0', needs_review_reasons='')) == {'treater_roster_needs_review_inconsistent'}
     assert broken('npi', lambda by, _: by[CORE].update(npi=CORE[:-1] + str((int(CORE[-1]) + 1) % 10))) >= {'treater_roster_npi_not_unique_or_invalid'}
     assert broken('false', lambda _, copies: copies.append({**copies[-1], 'npi': '1760815682'})) >= {'treater_roster_known_false_link_present'}
     assert broken('relabel_missing', lambda by, _: None, relabel=[]) == {'treater_roster_relabel_rows_differ_from_rule'}
-    assert broken('relabel_value', lambda by, _: None, relabel=[{**candidates[0], 'evidence_score_public': '99'}]) == {'treater_roster_relabel_values_differ_from_evidence_table'}
+    assert broken('relabel_value', lambda by, _: None, relabel=[{**candidates[0], 'evidence_score_public': '99'}, candidates[1]]) == {'treater_roster_relabel_values_differ_from_evidence_table'}
     assert t.check(tmp_path / 'absent') == {'treater_roster_table_missing_or_empty': 2}
 
     # the directory identifiers join to the site panel of the same snapshot when that table is present
@@ -245,7 +209,6 @@ def test_check_passes_on_a_clean_tree_and_catches_broken_tables(tmp_path):
         return failures(tmp_path / name, snapshot)
 
     both = {'treater_roster_headline_totals_differ', 'treater_roster_content_differs_from_snapshot_fingerprint'}
-    assert drifted('cent', lambda by: by[CORE].update(op_cart_research_pi_record_usd_2019_2025='100.51')) == both
     assert drifted('services', lambda by: by[CORE].update(medicare_0540t_year_services='2023:12')) == both
     assert drifted('center', lambda by: by[REFERRING].update(bmt_center_ids='21')) == {'treater_roster_content_differs_from_snapshot_fingerprint'}
     assert drifted('surname', lambda by: by[THERAPIST].update(nppes_last_name='LEA')) == {'treater_roster_content_differs_from_snapshot_fingerprint'}

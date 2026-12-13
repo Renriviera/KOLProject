@@ -2,7 +2,7 @@
 
 CAR-T / lymphoma HCP research pipeline for Columbia's AI for Life Sciences project.
 The published snapshot includes **500 HCPs**, their publication and coauthorship
-evidence, 2024 CMS Open Payments, separate 2024 Medicare utilization tables, and a
+evidence, separate 2024 Medicare utilization tables, and a
 2026-10-24 extension that labels 17,510 US hem/onc NPIs as core, affiliate, or
 referring around a 173-hospital CAR-T center set.
 
@@ -27,16 +27,14 @@ The evaluation checks the published tables and writes
 
 | Folder/file | Contents |
 |---|---|
-| [`Data/processed/`](Data/README.md) | Dated HCP, publication, payment, network, screening, and utilization CSVs |
+| [`Data/processed/`](Data/README.md) | Dated HCP, publication, network, screening, and utilization CSVs |
 | `Data/manifests/` | Field dictionaries for the cohort, utilization extension, and HCP divisions |
 | [`Data/DIVISIONS_README.md`](Data/DIVISIONS_README.md) | 2026-10-24 CAR-T center set and referring/affiliate HCP division labels around the core 500 |
-| [`Data/RESEARCH_PAYMENTS_README.md`](Data/RESEARCH_PAYMENTS_README.md) | 2026-11-11 Open Payments research records naming core HCPs as principal investigators, 2019–2025 |
-| [`Data/GENERAL_PAYMENTS_README.md`](Data/GENERAL_PAYMENTS_README.md) | 2026-11-11 Open Payments general records for core HCPs across 2019–2025, with nature groups and CAR-T flags |
-| [`Data/VOLUME_BILLING_README.md`](Data/VOLUME_BILLING_README.md) | 2026-11-19 CAR-T site volume panel, 340B status, treater evidence, and Open Payments, Medicare and Medicaid payments for the whole universe |
-| [`Data/EXTENSIONS_README.md`](Data/EXTENSIONS_README.md) | 2026-11-20 extensions of the four dataset categories (publications, payer payments, industry ties, referral flows), with a source log and no entry repeated from earlier snapshots |
+| [`Data/VOLUME_BILLING_README.md`](Data/VOLUME_BILLING_README.md) | 2026-11-19 CAR-T site volume panel, 340B status, treater evidence, and Medicare and Medicaid payments for services for the whole universe |
+| [`Data/EXTENSIONS_README.md`](Data/EXTENSIONS_README.md) | 2026-11-20 extensions of the four dataset categories (publications, payer payments, ties disclosed on papers, referral flows), with a source log and no entry repeated from earlier snapshots |
 | [`agent/`](agent/README.md) | CAR-T KOL Navigator: a local question-and-answer tool (Qwen3.5-9B) that answers with a US map and panels drawn from the published tables; academic, non-commercial demonstration. [`agent/USAGE.md`](agent/USAGE.md) says how to run it and where its datasets come from |
 | `src/kolproject/` | Collection, identity matching, deduplication, preprocessing, analysis, ranking, and evaluation code |
-| `pre-processing/` | Payment prefetch and one-to-one modeling join helpers |
+| `pre-processing/` | One-to-one modeling join helper |
 | `configs/` | Hydra settings, 2024 code definitions, and identity evidence templates; ignored `configs/local/` holds local evidence |
 | [`models/`](models/README.md) | Baseline ranking runs, input hashes, weights, and modeling-input instructions |
 | [`models/kol_runs/`](models/kol_runs/README.md) | Leiden communities, three explainable composite KOL scores, and eleven robustness experiments |
@@ -57,7 +55,7 @@ uv run kolproject stage=edav
 uv run kolproject stage=rank
 uv run python pre-processing/join_utilization.py
 uv run kolproject-kol
-uv run kolproject-kol-site models/kol_runs/b96b018dcf02
+uv run kolproject-kol-site models/kol_runs/74a4b2c53f17
 uv run kolproject-evaluate
 ```
 
@@ -72,11 +70,7 @@ https://renriviera.github.io/KOLProject/ when GitHub Pages is enabled.
 `uv run kolproject-divisions --skip-collect` rebuilds the 2026-10-24 division tables
 from local raw files, and `uv run kolproject-catchment` bundles them into the site's
 Catchment tab; see [`Data/DIVISIONS_README.md`](Data/DIVISIONS_README.md).
-`uv run kolproject-research-payments --skip-collect` rebuilds the 2026-11-11 research-payment
-tables from local archives; see [`Data/RESEARCH_PAYMENTS_README.md`](Data/RESEARCH_PAYMENTS_README.md).
-`uv run kolproject-general-payments --skip-collect` does the same for the 2019–2025 general
-payments; see [`Data/GENERAL_PAYMENTS_README.md`](Data/GENERAL_PAYMENTS_README.md).
-`uv run kolproject-volume-billing` rebuilds the 2026-11-19 volume, billing and payment tables from
+`uv run kolproject-volume-billing` rebuilds the 2026-11-19 volume and billing tables from
 frozen local inputs; see [`Data/VOLUME_BILLING_README.md`](Data/VOLUME_BILLING_README.md).
 `uv run kolproject-extensions` does the same for the 2026-11-20 extension tables; see
 [`Data/EXTENSIONS_README.md`](Data/EXTENSIONS_README.md). CareSet
@@ -140,8 +134,8 @@ not a second working copy, and is not included in a fresh clone.
 
 This is a publication-selected academic cohort, not a representative physician
 census. Coauthorship and unfitted baseline rankings describe academic visibility.
-CMS Open Payments represents industry transfers of value; Medicare utilization is
-published aggregate service activity. Neither establishes prescribing influence,
+Medicare utilization is published aggregate service activity. Neither it nor the
+rankings establish prescribing influence,
 clinical quality, patient copays, individual patient activity, or causal effects.
 2026-observed features must not be used as prospective predictors of 2024 activity.
 Third-party source content retains its original terms.
