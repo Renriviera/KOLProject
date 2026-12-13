@@ -3,13 +3,14 @@
     uv run kolproject-agent-serve            # http://127.0.0.1:8790
 
 It serves the interface, the map layers, and a chat endpoint that streams the agent's steps, the map and the
-panels as each is ready, and then the final view. It reads the pack read-only and talks to the model through a local model
-server (MTPLX, or Ollama with `--engine ollama`); nothing leaves this machine.
+panels as each is ready, and then the final view. It reads the pack read-only and talks to the selected model
+provider (MTPLX, Ollama, or OpenAI).
 """
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import threading
 import traceback
 import urllib.error
@@ -23,7 +24,8 @@ from . import loop, mapdata, prompt
 from .packbase import connect
 from .paths import DB, MANIFEST, WEB
 
-HOST, PORT = '127.0.0.1', 8790
+HOST = os.environ.get('KOL_AGENT_HOST', '127.0.0.1')
+PORT = int(os.environ.get('PORT', '8790'))
 EXAMPLES = [
     {'category': 'Communities', 'questions': [
         'Show me the Moffitt orbit and who leads it.',
@@ -33,14 +35,9 @@ EXAMPLES = [
         'Show me Frederick Locke’s profile.',
         'Who does Caron Jacobson co-author with most?',
     ]},
-    {'category': 'Centers', 'questions': [
-        'Tell me about Moffitt Cancer Center.',
-        'Which CAR-T centers are in Texas?',
-    ]},
-    {'category': 'Payments and disclosures', 'questions': [
-        'Which companies pay the MD Anderson community the most?',
-        'What industry ties has Frederick Locke disclosed?',
-        'Show Yescarta payments to the Stanford orbit by year, with approval dates.',
+    {'category': 'Key Opinion Leader', 'questions': [
+        'Who are the leading KOLs in the Moffitt orbit?',
+        'Show the profile of the leading KOL in the Mayo Clinic orbit.',
     ]},
     {'category': 'Prescribing and shared patients', 'questions': [
         'Who are the top prescribers of ibrutinib in the Moffitt orbit?',
@@ -138,6 +135,8 @@ def chat(request: Question):
                     yield json.dumps(event, ensure_ascii=False, default=str) + '\n'
             except urllib.error.URLError:
                 yield json.dumps({'type': 'error', 'message': f"The model server ({loop.ENGINES[loop.ENGINE]['label']}) is not answering. {loop.ENGINES[loop.ENGINE]['start']} Then ask again."}) + '\n'
+            except loop.ModelConfigurationError as error:
+                yield json.dumps({'type': 'error', 'message': str(error)}) + '\n'
             except Exception as error:  # the interface must always get a final line it can show
                 traceback.print_exc()
                 yield json.dumps({'type': 'error', 'message': f'The agent could not finish this answer ({type(error).__name__}). Ask again or rephrase the question.'}) + '\n'
@@ -159,6 +158,11 @@ class FreshFiles(StaticFiles):
         return response
 
 
+@app.get('/healthz')
+def healthz():
+    return {'ok': True, 'engine': loop.ENGINE, 'model': loop.MODEL}
+
+
 @app.get('/')
 def index():
     return FileResponse(WEB / 'index.html', headers={'Cache-Control': 'no-cache'})
@@ -170,23 +174,34 @@ app.mount('/web', FreshFiles(directory=WEB), name='web')
 def warm_model():
     """Load the model and have it read the prompt before the first question, which then answers at full speed."""
     with model_lock:
-        seconds = loop.warm()
-    print(f'Model {loop.MODEL} is loaded and has read the prompt ({seconds} s).' if seconds is not None
-          else f"The model server is not answering at {loop.SERVER}. {loop.ENGINES[loop.ENGINE]['start']} Questions will fail until then.", flush=True)
+        try:
+            seconds = loop.warm()
+            problem = None
+        except loop.ModelConfigurationError as error:
+            seconds, problem = None, str(error)
+    if problem:
+        print(problem, flush=True)
+    elif loop.ENGINE == 'openai':
+        print(f'OpenAI is configured for model {loop.MODEL}. Questions will be sent to OpenAI.', flush=True)
+    else:
+        print(f'Model {loop.MODEL} is loaded and has read the prompt ({seconds} s).' if seconds is not None
+              else f"The model server is not answering at {loop.SERVER}. {loop.ENGINES[loop.ENGINE]['start']} Questions will fail until then.", flush=True)
 
 
 def main():
     import uvicorn
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('--host', default=HOST, help='interface to bind (default: KOL_AGENT_HOST, else 127.0.0.1)')
     parser.add_argument('--port', type=int, default=PORT)
     parser.add_argument('--engine', choices=list(loop.ENGINES), help='the model server to use (default: KOL_AGENT_ENGINE, else mtplx)')
+    parser.add_argument('--model', help='model name to use (overrides KOL_AGENT_MODEL for OpenAI)')
     args = parser.parse_args()
-    if args.engine:
-        loop.use_engine(args.engine)
+    if args.engine or args.model:
+        loop.use_engine(args.engine or loop.ENGINE, args.model)
     if not DB.exists():
         raise SystemExit('The data pack is missing. Build it first: uv run kolproject-agent-pack')
     threading.Thread(target=warm_model, daemon=True).start()
-    uvicorn.run(app, host=HOST, port=args.port, log_level='warning')
+    uvicorn.run(app, host=args.host, port=args.port, log_level='warning')
 
 
 if __name__ == '__main__':

@@ -185,27 +185,20 @@ def community_coauthor_by_year(con, community_id):
                  (community_id,))
 
 
-@query('hcp_profile', 'One HCP: who and where, division, community and how they are attached to it, primary center, '
-       'PageRank rank in the community (core HCPs only) and publication counts.',
+@query('hcp_profile', 'A concise profile of one HCP: specialty, community, institution, primary center, '
+       'PageRank rank in the community (core HCPs only), publication count and co-authors.',
        {'npi': 'npi'},
-       [('name', 'Name', 'text'), ('credentials', 'Credentials', 'text'), ('specialty', 'Specialty', 'text'), ('city', 'City', 'text'),
-        ('state', 'State', 'text'), ('division', 'Division', 'text'), ('community', 'Community', 'text'),
-        ('community_basis', 'Community attachment', 'text'), ('institution', 'Institution', 'text'),
-        ('center', 'Primary center', 'text'), ('pagerank_rank', 'PageRank rank in community', 'rank'),
-        ('papers_held', 'Papers 2017 to 2025', 'count'), ('papers_new', 'Papers 2026', 'count'),
-        ('first_year', 'First publication year', 'year'), ('last_year', 'Latest publication year', 'year'),
-        ('coauthors', 'Distinct co-authors', 'count'),
-        ('citation_links', 'Citation links received from papers of other HCPs in the database', 'count'),
-        ('npi', 'NPI', 'id'), ('center_ccn', 'Primary center CCN', 'id')],
+       [('name', 'Name', 'text'), ('specialty', 'Specialty', 'text'), ('community', 'Community', 'text'),
+        ('institution', 'Institution', 'text'), ('center', 'Primary center', 'text'),
+        ('pagerank_rank', 'PageRank rank', 'rank'), ('papers_held', 'Papers 2017 to 2025', 'count'),
+        ('coauthors', 'Distinct co-authors', 'count'), ('npi', 'NPI', 'id')],
        ['hcp-profile'], default_panel={'type': 'kpis'}, caveats=CORE_LABELS,
        tables=['dim_hcp', 'dim_community', 'dim_center', 'hcp_pub_summary'], years=f'{SNAPSHOT}; papers {YEARS}')
 def hcp_profile(con, npi):
     need(con, 'dim_hcp', 'npi', npi, 'HCP')
     return fetch(con, f'''
-        select h.name, {CREDENTIALS} as credentials, h.specialty, h.city, h.state, {division('h')} as division,
-          {COMMUNITY} as community, {BASIS} as community_basis, h.institution, c.name as center, h.pagerank_rank,
-          s.papers_held, s.papers_new, s.first_year, s.last_year, s.distinct_coauthors as coauthors,
-          s.citation_links_received as citation_links, h.npi, h.primary_center_ccn as center_ccn
+        select h.name, h.specialty, {COMMUNITY} as community, h.institution, c.name as center,
+          h.pagerank_rank, s.papers_held, s.distinct_coauthors as coauthors, h.npi
         from dim_hcp h left join dim_community m on m.community_id = h.community_id
           left join dim_center c on c.ccn = h.primary_center_ccn left join hcp_pub_summary s on s.npi = h.npi
         where h.npi = ?''', (npi,))

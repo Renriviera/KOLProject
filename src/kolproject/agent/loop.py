@@ -24,11 +24,10 @@ import jsonschema
 
 from . import mapdata, prompt, queries, search, verify
 from .packbase import connect
-from .paths import SCHEMAS
+from .paths import ROOT, SCHEMAS
 
-# The model servers the loop can talk to. Both run the same model on this machine; they differ in how fast they
-# write. MTPLX is the default since 2026-11-22 (faster in every run); KOL_AGENT_ENGINE, or --engine on the serve
-# and eval commands, picks the other.
+# The model providers the loop can talk to. MTPLX remains the default; KOL_AGENT_ENGINE, or --engine on the
+# serve and eval commands, selects OpenAI or one of the local servers.
 DEFAULT_ENGINE = 'mtplx'
 ENGINES = {
     'ollama': {'label': 'Ollama', 'protocol': 'ollama', 'url': 'http://localhost:11434/api/chat', 'model': 'qwen3.5:9b',
@@ -37,18 +36,51 @@ ENGINES = {
               'model': 'mtplx-qwen35-9b-optimized-speed',
               'start': 'Start it with: mtplx serve --model Youssofal/Qwen3.5-9B-MTPLX-Optimized-Speed --yes --no-auth --reasoning off '
                        '--context-window 16384 (or use Ollama: --engine ollama).'},
+    'openai': {'label': 'OpenAI', 'protocol': 'openai', 'url': 'https://api.openai.com/v1/chat/completions',
+               'model': 'gpt-4.1-mini',
+               'start': 'Set OPENAI_API_KEY in .env and run again with --engine openai.'},
 }
 
 
-def use_engine(name):
+class ModelConfigurationError(RuntimeError):
+    """The selected model provider is missing required local configuration."""
+
+
+def load_dotenv(path=ROOT / '.env'):
+    """Load simple KEY=VALUE entries without replacing variables already set in the environment."""
+    try:
+        lines = path.read_text(encoding='utf-8').splitlines()
+    except FileNotFoundError:
+        return
+    for raw in lines:
+        line = raw.strip()
+        if not line or line.startswith('#') or '=' not in line:
+            continue
+        name, value = line.split('=', 1)
+        name = name.strip()
+        value = value.strip()
+        if not re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*', name):
+            continue
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+            value = value[1:-1]
+        os.environ.setdefault(name, value)
+
+
+def use_engine(name, model=None):
     """Choose the model server for every later call; returns its settings."""
     global ENGINE, MODEL, SERVER
     if name not in ENGINES:
         raise SystemExit(f'Unknown engine {name!r}. Choose one of: ' + ', '.join(ENGINES))
-    ENGINE, MODEL, SERVER = name, ENGINES[name]['model'], ENGINES[name]['url']
+    configured_model = os.environ.get('KOL_AGENT_MODEL') if name == 'openai' else None
+    ENGINE = name
+    MODEL = model or configured_model or ENGINES[name]['model']
+    SERVER = ENGINES[name]['url']
+    if name == 'openai' and os.environ.get('OPENAI_BASE_URL'):
+        SERVER = os.environ['OPENAI_BASE_URL'].rstrip('/') + '/chat/completions'
     return ENGINES[name]
 
 
+load_dotenv()
 ENGINE = MODEL = SERVER = None
 use_engine(os.environ.get('KOL_AGENT_ENGINE', DEFAULT_ENGINE))
 MAX_STEPS = 9
@@ -198,12 +230,57 @@ def openai_messages(messages):
 
 
 def openai_body(messages, tools, model, options, stream=True):
-    body = {'model': model, 'stream': stream, 'messages': openai_messages(messages), 'tools': tools,
-            'temperature': options['temperature'], 'top_p': options['top_p'], 'presence_penalty': options['presence_penalty'],
-            'max_tokens': options['num_predict']}
+    body = {'model': model, 'stream': stream, 'messages': openai_messages(messages), 'tools': tools}
+    if ENGINE == 'openai':
+        # Current OpenAI reasoning models use max_completion_tokens and do not accept custom sampling values.
+        body['max_completion_tokens'] = options['num_predict']
+    else:
+        body.update(temperature=options['temperature'], top_p=options['top_p'],
+                    presence_penalty=options['presence_penalty'], max_tokens=options['num_predict'])
     if stream:
         body['stream_options'] = {'include_usage': True}
     return json.dumps(body).encode()
+
+
+def responses_input(messages):
+    """Internal conversation messages in the OpenAI Responses API input format."""
+    out, waiting = [], []
+    for message in messages:
+        if message['role'] == 'assistant' and message.get('tool_calls'):
+            if message.get('content'):
+                out.append({'role': 'assistant', 'content': message['content']})
+            waiting = []
+            for i, call in enumerate(message['tool_calls']):
+                call_id = call.get('id') or f'call_{len(out)}_{i}'
+                waiting.append(call_id)
+                out.append({'type': 'function_call', 'call_id': call_id, 'name': call['function']['name'],
+                            'arguments': json.dumps(call['function'].get('arguments') or {}, ensure_ascii=False)})
+        elif message['role'] == 'tool':
+            out.append({'type': 'function_call_output', 'call_id': waiting.pop(0) if waiting else f'call_{len(out)}',
+                        'output': message['content']})
+        else:
+            waiting = []
+            out.append({'role': message['role'], 'content': message.get('content', '')})
+    return out
+
+
+def responses_body(messages, tools, model, options):
+    functions = [{'type': 'function', 'name': item['function']['name'],
+                  'description': item['function'].get('description', ''),
+                  'parameters': item['function']['parameters']} for item in tools]
+    return json.dumps({'model': model, 'input': responses_input(messages), 'tools': functions,
+                       'max_output_tokens': options['num_predict']}).encode()
+
+
+def openai_headers():
+    """Headers for an OpenAI-compatible request, with the secret kept only in the outbound request."""
+    headers = {'Content-Type': 'application/json'}
+    if ENGINE == 'openai':
+        key = (os.environ.get('OPENAI_API_KEY') or os.environ.get('OPEN_AI_KEY') or '').strip()
+        if not key:
+            raise ModelConfigurationError('The OpenAI key is missing. Add OPENAI_API_KEY to .env or set it in the environment.')
+        headers['Authorization'] = f'Bearer {key}'
+    return headers
 
 
 def openai_events(messages, tools, model, options):
@@ -213,7 +290,10 @@ def openai_events(messages, tools, model, options):
     read so far is a whole JSON object. Arguments that never become one are reported as a reply the server
     could not read, which is what Ollama reports for the same mistake.
     """
-    request = urllib.request.Request(SERVER, data=openai_body(messages, tools, model, options), headers={'Content-Type': 'application/json'})
+    if ENGINE == 'openai' and model.lower().startswith('gpt-6'):
+        yield from responses_events(messages, tools, model, options)
+        return
+    request = urllib.request.Request(SERVER, data=openai_body(messages, tools, model, options), headers=openai_headers())
     content, calls, building, usage, problem, refused = [], [], {}, {}, None, False
     start = time.monotonic()
     first = None
@@ -285,6 +365,47 @@ def openai_events(messages, tools, model, options):
     yield 'reply', reply
 
 
+def responses_events(messages, tools, model, options):
+    """One non-streaming call through OpenAI's Responses API, used by models with GPT-6 function calling."""
+    url = SERVER.replace('/chat/completions', '/responses')
+    request = urllib.request.Request(url, data=responses_body(messages, tools, model, options), headers=openai_headers())
+    content, calls, problem, refused, usage = [], [], None, False, {}
+    start = time.monotonic()
+    try:
+        with urllib.request.urlopen(request, timeout=600) as response:
+            data = json.load(response)
+        usage = data.get('usage') or {}
+        for item in data.get('output') or []:
+            if item.get('type') == 'function_call':
+                try:
+                    arguments = json.loads(item.get('arguments') or '{}')
+                except ValueError:
+                    problem = f"The tool call {item.get('name') or '(unnamed)'} could not be read."
+                    continue
+                call = {'id': item.get('call_id') or item.get('id'),
+                        'function': {'name': item.get('name'), 'arguments': arguments}}
+                calls.append(call)
+                yield 'call', call
+            elif item.get('type') == 'message':
+                for part in item.get('content') or []:
+                    if part.get('type') == 'output_text' and part.get('text'):
+                        content.append(part['text'])
+                        yield 'text', part['text']
+    except urllib.error.HTTPError as error:
+        problem, refused = error.read().decode('utf-8', 'replace')[:400], True
+    total = time.monotonic() - start
+    details = usage.get('input_tokens_details') or {}
+    reply = {'content': ''.join(content), 'tool_calls': calls,
+             'stats': {'prompt_tokens': usage.get('input_tokens', 0), 'output_tokens': usage.get('output_tokens', 0),
+                       'cached_tokens': details.get('cached_tokens', 0), 'load_s': 0.0,
+                       'prompt_s': round(total, 2), 'output_s': 0.0, 'total_s': round(total, 2)}}
+    if problem:
+        reply['server_error'] = problem
+    if refused:
+        reply['refused'] = True
+    yield 'reply', reply
+
+
 def as_events(message):
     """A whole reply as the events `chat_events` yields; for a scripted model in tests."""
     if message.get('content'):
@@ -300,6 +421,9 @@ def warm(model=None):
     The model server keeps what it has read, so every later question only pays for its own words. Returns the
     seconds it took, or None when the model server is not running.
     """
+    if ENGINE == 'openai':
+        openai_headers()
+        return 0.0  # OpenAI loads remotely; do not spend tokens on a separate warm-up request.
     messages = [{'role': 'system', 'content': prompt.system_prompt()}, {'role': 'user', 'content': 'Hello.'}]
     options = {**OPTIONS, 'num_predict': 1}
     if ENGINES[ENGINE]['protocol'] == 'openai':
@@ -307,7 +431,7 @@ def warm(model=None):
     else:
         data = json.dumps({'model': model or MODEL, 'stream': False, 'think': False, 'options': options, 'tools': tool_specs(),
                            'messages': messages, 'keep_alive': KEEP_ALIVE}).encode()
-    request = urllib.request.Request(SERVER, data=data, headers={'Content-Type': 'application/json'})
+    request = urllib.request.Request(SERVER, data=data, headers=openai_headers())
     start = time.monotonic()
     try:
         with urllib.request.urlopen(request, timeout=600) as response:

@@ -579,11 +579,76 @@ def test_a_conversation_is_written_the_same_way_on_every_call_so_the_server_can_
     assert sent[-1]['max_tokens'] == 1 and sent[-1]['stream'] is False and 'stream_options' not in sent[-1]
 
 
+def test_openai_engine_uses_the_key_and_selected_model_without_warming_up(monkeypatch):
+    before = loop.ENGINE
+    requests = []
+    monkeypatch.setenv('OPENAI_API_KEY', 'test-secret')
+
+    def urlopen(request, timeout=None):
+        requests.append(request)
+        return FakeStream([delta(content='Ready.')])
+
+    try:
+        loop.use_engine('openai', 'gpt-test')
+        monkeypatch.setattr(loop.urllib.request, 'urlopen', urlopen)
+        events = list(loop.chat_events([{'role': 'user', 'content': 'q'}], []))
+        assert events[0] == ('text', 'Ready.')
+        body = json.loads(requests[0].data)
+        assert body['model'] == 'gpt-test' and body['max_completion_tokens'] == 800
+        assert 'max_tokens' not in body and 'temperature' not in body
+        assert requests[0].get_header('Authorization') == 'Bearer test-secret'
+        assert loop.warm() == 0.0 and len(requests) == 1
+        assert routing_eval.result_file('working').name == 'agent_routing_openai_gpt-test.json'
+    finally:
+        loop.use_engine(before)
+
+
+def test_gpt6_uses_responses_api_message_and_tool_formats():
+    before = loop.ENGINE
+    try:
+        loop.use_engine('openai', 'gpt-6-test')
+        call = {'id': 'call_a', 'function': {'name': 'find_entity', 'arguments': {'text': 'Texas', 'kind': 'place'}}}
+        history = [{'role': 'user', 'content': 'q'}, {'role': 'assistant', 'tool_calls': [call]},
+                   {'role': 'tool', 'content': '{"candidates": []}'}]
+        body = json.loads(loop.responses_body(history, loop.tool_specs(), loop.MODEL, loop.OPTIONS))
+        assert body['max_output_tokens'] == 800
+        assert body['input'][1] == {'type': 'function_call', 'call_id': 'call_a', 'name': 'find_entity',
+                                    'arguments': '{"text": "Texas", "kind": "place"}'}
+        assert body['input'][2] == {'type': 'function_call_output', 'call_id': 'call_a',
+                                    'output': '{"candidates": []}'}
+        assert body['tools'][0]['type'] == 'function' and 'function' not in body['tools'][0]
+    finally:
+        loop.use_engine(before)
+
+
+def test_openai_engine_reports_a_missing_key(monkeypatch):
+    before = loop.ENGINE
+    monkeypatch.delenv('OPENAI_API_KEY', raising=False)
+    monkeypatch.delenv('OPEN_AI_KEY', raising=False)
+    try:
+        loop.use_engine('openai')
+        with pytest.raises(loop.ModelConfigurationError, match='OpenAI key'):
+            list(loop.chat_events([{'role': 'user', 'content': 'q'}], []))
+    finally:
+        loop.use_engine(before)
+
+
+def test_openai_engine_accepts_the_existing_open_ai_key_name(monkeypatch):
+    before = loop.ENGINE
+    monkeypatch.delenv('OPENAI_API_KEY', raising=False)
+    monkeypatch.setenv('OPEN_AI_KEY', 'test-legacy-secret')
+    try:
+        loop.use_engine('openai')
+        assert loop.openai_headers()['Authorization'] == 'Bearer test-legacy-secret'
+    finally:
+        loop.use_engine(before)
+
+
 def test_an_unknown_engine_is_refused_and_the_default_is_mtplx_with_ollama_one_flag_away():
     assert loop.DEFAULT_ENGINE == 'mtplx' and loop.ENGINE == 'mtplx' and loop.SERVER.endswith('/v1/chat/completions')
     with pytest.raises(SystemExit) as stop:
         loop.use_engine('nope')
-    assert 'ollama, mtplx' in str(stop.value) and loop.ENGINE == 'mtplx'
+    assert 'ollama, mtplx, openai' in str(stop.value) and loop.ENGINE == 'mtplx'
     try:
         assert loop.use_engine('ollama')['protocol'] == 'ollama' and loop.SERVER.endswith('/api/chat') and loop.MODEL == 'qwen3.5:9b'
         assert routing_eval.result_file('holdout').name == 'agent_routing_holdout.json'
