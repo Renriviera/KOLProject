@@ -28,19 +28,15 @@ HOST = os.environ.get('KOL_AGENT_HOST', '127.0.0.1')
 PORT = int(os.environ.get('PORT', '8790'))
 EXAMPLES = [
     {'category': 'Communities', 'questions': [
-        'Show me the Moffitt orbit and who leads it.',
         'Compare the Mayo Clinic and Memorial Sloan Kettering orbits.',
     ]},
     {'category': 'Clinicians', 'questions': [
         'Show me Frederick Locke’s profile.',
-        'Who does Caron Jacobson co-author with most?',
     ]},
     {'category': 'Key Opinion Leader', 'questions': [
-        'Who are the leading KOLs in the Moffitt orbit?',
         'Show the profile of the leading KOL in the Mayo Clinic orbit.',
     ]},
     {'category': 'Prescribing and shared patients', 'questions': [
-        'Who are the top prescribers of ibrutinib in the Moffitt orbit?',
         'Where does MD Anderson get its shared patients from, and how has that changed since 2017?',
     ]},
     {'category': 'CAR-T products', 'questions': [

@@ -251,7 +251,6 @@ function renderExamples(groups) {
 
 async function start() {
   state.meta = await fetch('/api/meta').then((r) => r.json());
-  $('notice').textContent = `${state.meta.notice} Data as of ${state.meta.data_as_of || 'the latest build'}.` + (state.meta.products_verified ? '' : ' Product dates not yet verified.');
   renderExamples(state.meta.examples);
   networks(state.meta.networks || []);
   menus();
